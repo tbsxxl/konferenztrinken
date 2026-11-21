@@ -429,6 +429,20 @@ function extractTransfermarktProfileUrls(markdown) {
   return urls;
 }
 
+// Vereinsstationen aus Wikidata über unseren Server (/api/clubs). Ohne Server oder bei
+// Fehlern: leere Liste – die Prüfung fällt dann einfach auf Transfermarkt allein zurück.
+async function wikidataClubs(name){
+  if (!tmProxyAvailable) return [];
+  try {
+    const res = await fetchWithTimeout(`/api/clubs?name=${encodeURIComponent(name)}`, 8000);
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data.filter((p) => p && Array.isArray(p.clubs)) : [];
+  } catch {
+    return [];
+  }
+}
+
 async function searchTransfermarktPlayer(name) {
   const md = await fetchTmText(tmSearchPath(name), 22000);
   const candidates = extractPlayerCandidates(md, name);
@@ -648,6 +662,20 @@ async function tryAutoCheck(name, teamA, teamB){
     };
     if (!hasA) hasA = requestedTeamHit(teamA);
     if (!hasB) hasB = requestedTeamHit(teamB);
+
+    // Zweite Quelle: Transfermarkt liefert die Karriere manchmal unvollständig
+    // (z. B. Goretzka ohne Schalke). Hat Transfermarkt genau einen der beiden Vereine
+    // bestätigt, fragen wir Wikidata. Ein Wikidata-Spieler zählt nur, wenn er den schon
+    // bestätigten Verein ebenfalls führt – so ist sicher, dass derselbe Spieler gemeint ist.
+    if (hasA !== hasB) {
+      const wd = await wikidataClubs(best.name || name);
+      const same = wd.find((p) => p.clubs.some((c) => clubNameMatchesTeam(c, hasA ? teamA : teamB)));
+      if (same) {
+        if (!hasA && same.clubs.some((c) => clubNameMatchesTeam(c, teamA))) hasA = true;
+        if (!hasB && same.clubs.some((c) => clubNameMatchesTeam(c, teamB))) hasB = true;
+        same.clubs.forEach((c) => { if (!careerClubs.some((x) => normalizeName(x) === normalizeName(c))) careerClubs.push(c); });
+      }
+    }
 
     const photoUrl = extractPortraitUrl(transfersMd, best.id);
 

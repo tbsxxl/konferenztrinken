@@ -15,7 +15,7 @@
 
 const TM_ORIGIN = "https://www.transfermarkt.de";
 const READER = "https://r.jina.ai/";
-const CACHE_VERSION = "v3"; // erhöht: verwirft evtl. leer gecachte Suchergebnisse aus v2
+const CACHE_VERSION = "v4"; // erhöht: verwirft evtl. unvollständig gecachte Karrieredaten aus v3
 
 const DIRECT_TIMEOUT_MS = 4000;
 const READER_TIMEOUT_MS = 15000;
@@ -308,6 +308,70 @@ async function handleNames(request, ctx) {
   return res;
 }
 
+/* ---------- Vereinsstationen aus Wikidata (zweite Quelle für die Prüfung) ----------
+   Transfermarkt liefert die Karriere manchmal unvollständig (Seiten werden per JS
+   nachgeladen oder vom Reader gekürzt). Wikidata führt die Vereine eines Spielers als
+   strukturierte Daten (Eigenschaft P54 „Mitglied der Sportmannschaft“, CC0).
+   Antwort: bis zu drei passende Fußballspieler mit ihren Vereinsnamen – welcher davon
+   gemeint ist, entscheidet der Client durch Abgleich mit Transfermarkt. */
+
+const WD_API = "https://www.wikidata.org/w/api.php";
+const WD_HEADERS = { "User-Agent": "BundesligaTicTacToe/2.0 (Cloudflare Worker; career check)", "Accept": "application/json" };
+
+async function wdGet(params) {
+  const res = await fetch(`${WD_API}?${new URLSearchParams({ format: "json", ...params })}`, { headers: WD_HEADERS, signal: AbortSignal.timeout(5000) });
+  if (!res.ok) throw new Error(`wikidata ${res.status}`);
+  return res.json();
+}
+
+// Reine Datenaufbereitung, getrennt testbar: Spieler-Entities -> Vereins-IDs je Spieler
+export function wdTeamIds(entities, ids) {
+  return ids.map((id) => {
+    const claims = (entities[id] && entities[id].claims && entities[id].claims.P54) || [];
+    const teams = claims.map((c) => c && c.mainsnak && c.mainsnak.datavalue && c.mainsnak.datavalue.value && c.mainsnak.datavalue.value.id).filter(Boolean);
+    return { id, teams: [...new Set(teams)] };
+  });
+}
+export function wdLabel(entity) {
+  const l = entity && entity.labels;
+  return (l && ((l.de && l.de.value) || (l.en && l.en.value))) || "";
+}
+
+async function handleClubs(request, ctx) {
+  const url = new URL(request.url);
+  const name = (url.searchParams.get("name") || "").trim().slice(0, 80);
+  if (name.length < 3) return jsonResponse([]);
+
+  const cacheKey = new Request(`${url.origin}/api/clubs/${CACHE_VERSION}?name=${encodeURIComponent(name.toLowerCase())}`, { method: "GET" });
+  const cache = caches.default;
+  const cached = await cache.match(cacheKey);
+  if (cached) return cached;
+
+  let players;
+  try {
+    const found = await wdGet({ action: "wbsearchentities", type: "item", limit: "15", language: "de", uselang: "de", search: name });
+    const ids = (found.search || [])
+      .filter((hit) => FOOTBALL_DESC_RE.test(hit.description || (hit.display && hit.display.description && hit.display.description.value) || ""))
+      .map((hit) => hit.id).filter((id) => /^Q\d+$/.test(id)).slice(0, 3);
+    if (!ids.length) return jsonResponse([], 200, { "Cache-Control": "public, max-age=3600" });
+
+    const people = await wdGet({ action: "wbgetentities", ids: ids.join("|"), props: "claims|labels", languages: "de|en" });
+    const withTeams = wdTeamIds(people.entities || {}, ids);
+    const teamIds = [...new Set(withTeams.flatMap((p) => p.teams))];
+    const labels = {};
+    for (let i = 0; i < teamIds.length; i += 50) {
+      const chunk = await wdGet({ action: "wbgetentities", ids: teamIds.slice(i, i + 50).join("|"), props: "labels", languages: "de|en" });
+      for (const [id, ent] of Object.entries(chunk.entities || {})) labels[id] = wdLabel(ent);
+    }
+    players = withTeams.map((p) => ({ id: p.id, name: wdLabel((people.entities || {})[p.id]), clubs: p.teams.map((t) => labels[t]).filter(Boolean) }));
+  } catch (err) {
+    return jsonResponse({ error: String(err && err.message || err) }, 502);
+  }
+  const res = jsonResponse(players, 200, { "Cache-Control": "public, max-age=86400" });
+  ctx.waitUntil(cache.put(cacheKey, res.clone()));
+  return res;
+}
+
 function jsonResponse(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), {
     status,
@@ -369,5 +433,6 @@ export function handleTicTacToe(request, env, ctx, url) {
   if (url.pathname === "/api/tm-diagnose") return handleDiagnose(request, env);
   if (url.pathname === "/api/img") return handleImage(request, ctx);
   if (url.pathname === "/api/names") return handleNames(request, ctx);
+  if (url.pathname === "/api/clubs") return handleClubs(request, ctx);
   return null;
 }
