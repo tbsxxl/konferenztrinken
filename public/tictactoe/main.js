@@ -466,7 +466,9 @@ async function fetchTransfermarktTransfers(playerId, slug = "") {
   // Parallel statt nacheinander laden – das ist der größte Geschwindigkeitshebel,
   // da drei serielle Requests sich sonst zu bis zu ~30s aufaddieren können.
   const prefix = slug ? `/${slug}` : "";
-  const paths = ["transfers", "rueckennummern", "profil"].map(kind => `${prefix}/${kind}/spieler/${playerId}`);
+  // "leistungsdatenverein" listet alle Vereine mit Einsätzen und wird ohne JavaScript
+  // ausgeliefert – dort fehlen frühere Stationen nicht wie in der nachgeladenen Wechselhistorie.
+  const paths = ["transfers", "rueckennummern", "leistungsdatenverein", "profil"].map(kind => `${prefix}/${kind}/spieler/${playerId}`);
   const results = await Promise.allSettled(paths.map(path => fetchTmText(path, 22000)));
   const chunks = [];
   results.forEach((r, i) => {

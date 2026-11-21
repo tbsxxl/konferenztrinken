@@ -34,7 +34,7 @@ const BROWSER_HEADERS = {
 const ROUTES = [
   { kind: "search", re: /^\/schnellsuche\/ergebnis\/schnellsuche\?query=[^&]{1,200}$/, ttl: 60 * 60 * 6, readerScheme: "http" },
   { kind: "transfers", re: /^\/(?:[a-z0-9-]{1,80}\/)?transfers\/spieler\/(\d{1,9})$/i, ttl: 60 * 60 * 24, readerScheme: "https" },
-  { kind: "page", re: /^\/(?:[a-z0-9-]{1,80}\/)?(?:rueckennummern|profil)\/spieler\/\d{1,9}$/i, ttl: 60 * 60 * 24, readerScheme: "https" },
+  { kind: "page", re: /^\/(?:[a-z0-9-]{1,80}\/)?(?:rueckennummern|profil|leistungsdatenverein)\/spieler\/\d{1,9}$/i, ttl: 60 * 60 * 24, readerScheme: "https" },
 ];
 
 function corsHeaders() {
