@@ -351,7 +351,13 @@
   <script src="/dumm-fragen-3.js"></script>
 <script>
   const $ = (id) => document.getElementById(id);
-  const el = (tag, props = {}, ...children) => { const n = Object.assign(document.createElement(tag), props); n.append(...children.filter((c) => c !== null && c !== undefined && c !== false)); return n; };
+  // Eigenschaften mit Bindestrich (aria-label, aria-modal …) sind Attribute, keine JS-Eigenschaften
+  const el = (tag, props = {}, ...children) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) { if (k.includes('-')) n.setAttribute(k, v); else n[k] = v; }
+    n.append(...children.filter((c) => c !== null && c !== undefined && c !== false));
+    return n;
+  };
   const store = {
     get(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; } },
     set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} },

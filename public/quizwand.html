@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="darkreader-lock" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#14121f" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7f6fb" media="(prefers-color-scheme: light)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <title>Quizwand · Klirr</title>
+  <meta name="description" content="Fünf Kategorien, 25 Felder, je schwerer desto mehr Punkte – wer zuerst die Antwort weiß, punktet." />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="stylesheet" href="/app.css" />
+  <link rel="stylesheet" href="/apple.css" />
+  <script src="/klirr.js" defer></script>
+  <style>
+    /* Eigener Akzent: Orange mit dunkler Schrift */
+    :root { --accent: #ff8a3d; --accent-fill: #ff8a3d; --accent-ink: #1f0d00; --tint: #ff9f5a; }
+    @media (prefers-color-scheme: light) { :root { --tint: #b04a00; } }
+    :root[data-drink="off"] .drink-only { display: none !important; }
+    .cell .sub { display: block; color: var(--secondary); font-size: 0.8rem; margin-top: 2px; }
+    .mode-info { padding: 0 16px 16px; color: var(--secondary); font-size: 0.9rem; line-height: 1.4; }
+    .cell.wrap .seg { flex: 1 1 100%; }
+    .seg { display: flex; gap: 4px; background: var(--fill); border-radius: 14px; padding: 3px; }
+    .seg button { flex: 1; min-width: 44px; min-height: 44px; border: 0; border-radius: 11px; background: transparent; color: var(--label); font: inherit; font-weight: 600; font-size: 0.9rem; }
+    .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+    .cta-bar { position: sticky; bottom: 0; z-index: 5; margin: 16px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(10, 10, 16, 0.85) 30%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    @media (prefers-color-scheme: light) { .cta-bar { background: linear-gradient(rgba(242, 242, 247, 0), rgba(242, 242, 247, 0.9) 30%); } }
+    .cta-bar .btn { margin-top: 0; }
+    .mini { display: flex; gap: 8px; margin-top: 16px; }
+    .mini button { flex: 1; min-height: 44px; border: 0; border-radius: 999px; background: var(--fill); color: var(--label); font: inherit; font-weight: 600; }
+    .teams { display: grid; gap: 8px; padding: 16px; }
+    .team { border-radius: 18px; padding: 12px 16px; background: color-mix(in srgb, var(--c) 18%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent); }
+    .team b { display: block; color: var(--label); margin-bottom: 8px; }
+    .team .who { display: flex; flex-wrap: wrap; gap: 8px; }
+    .team .who span { padding: 4px 12px; border-radius: 999px; background: var(--c); color: #fff; font-weight: 600; font-size: 0.9rem; }
+
+    /* Punktestand */
+    .scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; }
+    .sc { position: relative; padding: 8px 12px; border-radius: 16px; background: var(--c); color: #fff; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease; }
+    .sc small { display: block; font-weight: 600; font-size: 0.8rem; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 18px; }
+    .sc b { display: block; font: 600 1.5rem/1.1 -apple-system, "SF Pro Rounded", ui-rounded, Inter, sans-serif; font-variant-numeric: tabular-nums; }
+    .sc.pick { transform: translateY(-3px); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 12px 26px color-mix(in srgb, var(--c) 55%, transparent); }
+    .sc.pick::after { content: ""; position: absolute; right: 8px; top: 8px; width: 16px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CclipPath id='a'%3E%3Ccircle cx='9.5' cy='13.5' r='7'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='9.5' cy='13.5' r='7' fill='%23ffffff' fill-opacity='.35'/%3E%3Ccircle cx='14.5' cy='9.5' r='6' fill='%23ffffff' fill-opacity='.35'/%3E%3Ccircle cx='14.5' cy='9.5' r='6' fill='%23ffb340' clip-path='url(%23a)'/%3E%3C/svg%3E") center / contain no-repeat; }
+    .sc .delta { position: absolute; right: 10px; bottom: 8px; font: 600 1rem/1 -apple-system, ui-rounded, Inter, sans-serif; animation: delta 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; pointer-events: none; }
+    @keyframes delta { 0% { opacity: 0; translate: 0 8px; } 15% { opacity: 1; translate: 0 0; } 70% { opacity: 1; } 100% { opacity: 0; translate: 0 -22px; } }
+    .sc.bump b { animation: bump 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes bump { 40% { scale: 1.18; } }
+    .hint-line { margin: 16px 0 8px; color: var(--secondary); font-weight: 600; text-align: center; }
+    .hint-line b { color: var(--label); }
+
+    /* Die Wand */
+    .wall { display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: 6px; }
+    .wh { display: grid; place-items: center; min-height: 52px; padding: 6px 4px; border-radius: 12px; text-align: center; background: color-mix(in srgb, var(--k) 26%, var(--cell)); color: var(--label); font-weight: 600; font-size: 0.7rem; line-height: 1.15; hyphens: auto; -webkit-hyphens: auto; }
+    .wt { position: relative; aspect-ratio: 5 / 4; border: 0; border-radius: 12px; padding: 0; display: grid; place-items: center; color: #fff; font: 600 1.15rem/1 -apple-system, "SF Pro Rounded", ui-rounded, Inter, sans-serif; font-variant-numeric: tabular-nums;
+      background: linear-gradient(160deg, color-mix(in srgb, var(--k) 88%, #fff 12%), color-mix(in srgb, var(--k) 80%, #000 20%));
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22); transition: transform 0.15s ease, filter 0.15s ease; cursor: pointer; }
+    .wt:active { transform: scale(0.94); }
+    @media (hover: hover) { .wt:not(.done):hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.1); } }
+    .wt.done { cursor: default; box-shadow: none; }
+    .wt.done.none { background: transparent; box-shadow: inset 0 0 0 1.5px var(--sep); color: transparent; }
+    .wt.done.won { background: color-mix(in srgb, var(--p) 85%, #000 15%); color: rgba(255, 255, 255, 0.95); font-size: 0.85rem; }
+    .wt.done.won::before { content: attr(data-ini); position: absolute; inset: auto 0 12% 0; text-align: center; font-size: 0.68rem; opacity: 0.8; }
+    .wall.intro .wh, .wall.intro .wt { animation: tile-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--d) * 28ms); }
+    @keyframes tile-in { from { opacity: 0; transform: translateY(-14px) rotateX(70deg); } }
+    .wt.claim { animation: claim 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes claim { 0% { transform: scale(0.6) rotate(-8deg); } }
+
+    /* Frage im Vollbild, öffnet sich aus der Kachel */
+    .qv { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; overflow-y: auto; color: #fff;
+      background: radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--k) 90%, #fff 10%), color-mix(in srgb, var(--k) 55%, #000 45%)) var(--k);
+      padding: calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px); }
+    .qv.open { animation: qv-open 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .qv.closing { animation: qv-close 0.38s cubic-bezier(0.55, 0, 0.75, 0.2) both; }
+    @keyframes qv-open { from { clip-path: circle(0 at var(--ox, 50%) var(--oy, 50%)); } to { clip-path: circle(150vmax at var(--ox, 50%) var(--oy, 50%)); } }
+    @keyframes qv-close { from { clip-path: circle(150vmax at var(--ox, 50%) var(--oy, 50%)); } to { clip-path: circle(0 at var(--ox, 50%) var(--oy, 50%)); } }
+    .qv-in { width: 100%; max-width: 900px; margin: auto; display: grid; gap: 16px; }
+    .qv-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 600; }
+    .qv-head .cat { padding: 8px 14px; border-radius: 999px; background: rgba(0, 0, 0, 0.25); }
+    .qv-head .val { font: 600 1.6rem/1 -apple-system, "SF Pro Rounded", ui-rounded, Inter, sans-serif; font-variant-numeric: tabular-nums; }
+    .qv-q { font: 600 clamp(1.7rem, 5.4vw, 3.4rem)/1.18 -apple-system, "SF Pro Display", Inter, sans-serif; letter-spacing: -0.01em; text-wrap: balance; margin: 8px 0; }
+    .qv-q .w { display: inline-block; animation: word-in 0.5s calc(0.25s + var(--i) * 45ms) cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes word-in { from { opacity: 0; translate: 0 0.45em; filter: blur(6px); } }
+    .qv-a { border-radius: 20px; padding: 16px 20px; background: rgba(0, 0, 0, 0.28); font: 600 clamp(1.5rem, 4.4vw, 2.6rem)/1.15 -apple-system, "SF Pro Rounded", ui-rounded, Inter, sans-serif; }
+    .qv-a small { display: block; font: 600 0.8rem/1.2 Inter, system-ui, sans-serif; opacity: 0.75; margin-bottom: 4px; }
+    .qv-a.enter { animation: ans-in 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) both; transform-origin: 50% 0; }
+    @keyframes ans-in { from { opacity: 0; transform: perspective(600px) rotateX(-75deg); } }
+    .qv .label { font-weight: 600; opacity: 0.85; }
+    .qv .buzz { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+    .qv .buzz button { min-height: 56px; border: 0; border-radius: 16px; background: var(--c); color: #fff; font-family: inherit; font-weight: 600; font-size: 1.15rem; line-height: 1.1; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55), 0 6px 16px rgba(0, 0, 0, 0.25); }
+    .qv .buzz button:disabled { opacity: 0.35; box-shadow: none; text-decoration: line-through; }
+    .qv .judge { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .qv .judge button { min-height: 64px; border: 0; border-radius: 18px; color: #fff; font-family: inherit; font-weight: 600; font-size: 1.25rem; line-height: 1.1; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+    .qv .judge .yes { background: linear-gradient(180deg, #23a04c, #157535); }
+    .qv .judge .no { background: linear-gradient(180deg, #ef2a37, #b3000f); }
+    .qv .soft { min-height: 48px; border: 0; border-radius: 999px; background: rgba(0, 0, 0, 0.28); color: #fff; font-family: inherit; font-size: 1rem; font-weight: 600; }
+    .qv .judge .soft { min-height: 48px; font-size: 1rem; box-shadow: none; }
+    .qv .main { min-height: 56px; border: 0; border-radius: 999px; background: #fff; color: #111; font: inherit; font-weight: 600; font-size: 1.1rem; }
+    .qv .res { border-radius: 20px; padding: 16px 20px; background: var(--c); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6); animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    .qv .res b { display: block; font: 600 1.8rem/1.1 -apple-system, "SF Pro Rounded", ui-rounded, Inter, sans-serif; }
+    .qv .res p { margin: 6px 0 0; font-weight: 600; opacity: 0.92; }
+    .qv.shake .qv-in { animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+    @keyframes shake { 10%, 90% { translate: -2px 0; } 20%, 80% { translate: 4px 0; } 30%, 50%, 70% { translate: -8px 0; } 40%, 60% { translate: 8px 0; } }
+    .spark { position: fixed; left: var(--x); top: var(--y); width: 12px; height: 12px; border-radius: 3px; background: var(--sc); pointer-events: none; z-index: 40; animation: spark 1s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+    @keyframes spark { from { transform: translate(-50%, -50%) scale(0.4); opacity: 1; } to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--r)) scale(1); opacity: 0; } }
+    .stake { text-align: center; }
+    .stake .big { font: 600 clamp(2.4rem, 9vw, 4.6rem)/1 -apple-system, "SF Pro Rounded", ui-rounded, Inter, sans-serif; animation: stake-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    @keyframes stake-in { from { scale: 0.3; rotate: -12deg; opacity: 0; } }
+    .stepper2 { display: flex; align-items: center; justify-content: center; gap: 16px; }
+    .stepper2 button { width: 56px; height: 56px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.3); color: #fff; font-size: 1.6rem; font-weight: 600; }
+    .stepper2 output { min-width: 5ch; text-align: center; font: 600 2.4rem/1 -apple-system, ui-rounded, Inter, sans-serif; font-variant-numeric: tabular-nums; }
+
+    /* Finale */
+    .fin { margin-top: 16px; border-radius: 26px; padding: 24px 20px; color: #fff; background: radial-gradient(120% 90% at 50% 0%, #ff8a3d, #8a2b00); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3); }
+    .fin h2 { margin: 0; font: 600 2rem/1.1 -apple-system, "SF Pro Rounded", ui-rounded, Inter, sans-serif; }
+    .fin p { margin: 8px 0 0; font-weight: 600; opacity: 0.92; }
+    .bets { display: grid; gap: 8px; margin-top: 16px; }
+    .bet { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 16px; background: var(--c); color: #fff; }
+    .bet small { display: block; opacity: 0.85; font-weight: 600; }
+    .bet .ctl { display: flex; align-items: center; gap: 8px; }
+    .bet .ctl button { width: 44px; height: 44px; border: 0; border-radius: 12px; background: rgba(0, 0, 0, 0.28); color: #fff; font-size: 1.3rem; font-weight: 600; }
+    .bet .ctl output { min-width: 4.5ch; text-align: center; font: 600 1.3rem/1 -apple-system, ui-rounded, Inter, sans-serif; font-variant-numeric: tabular-nums; }
+    .bet .ctl button[aria-pressed="true"].y { background: #1f8a4c; box-shadow: 0 0 0 2px #fff; }
+    .bet .ctl button[aria-pressed="true"].n { background: #c4001a; box-shadow: 0 0 0 2px #fff; }
+    .rank { display: grid; gap: 8px; margin-top: 16px; }
+    .rank .r { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 16px; border-radius: 16px; background: var(--c); color: #fff; animation: kl-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i) * 90ms); }
+    .rank .r .n { font: 600 1.4rem/1 -apple-system, ui-rounded, Inter, sans-serif; opacity: 0.85; }
+    .rank .r b { font-size: 1.1rem; }
+    .rank .r .pts { font: 600 1.4rem/1 -apple-system, ui-rounded, Inter, sans-serif; font-variant-numeric: tabular-nums; }
+    .winner { margin-top: 8px; border-radius: 26px; padding: 24px 16px; text-align: center; color: #fff; background: var(--c); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3); animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    .winner b { display: block; font: 600 2.2rem/1.1 -apple-system, "SF Pro Rounded", ui-rounded, Inter, sans-serif; }
+    .winner p { margin: 8px 0 0; font-weight: 600; }
+
+    /* iPad und größer: Wand wächst mit */
+    @media (min-width: 700px) {
+      main:has(#game:not([hidden])) { max-width: 980px; }
+      .wall { gap: 10px; }
+      .wh { min-height: 70px; font-size: 0.95rem; border-radius: 16px; }
+      .wt { font-size: 2rem; border-radius: 16px; aspect-ratio: auto; height: clamp(56px, calc((100dvh - 430px) / 5), 150px); }
+      .wt.done.won { font-size: 1.2rem; }
+      .wt.done.won::before { font-size: 0.9rem; }
+      .sc b { font-size: 1.9rem; }
+      .sc small { font-size: 0.95rem; }
+      .qv .buzz button { min-height: 68px; font-size: 1.35rem; }
+      .qv .judge button { min-height: 80px; font-size: 1.5rem; }
+    }
+    @media (min-width: 1100px) {
+      main:has(#game:not([hidden])) { max-width: 1200px; }
+      .wt { font-size: 2.6rem; }
+      .wh { font-size: 1.05rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wall.intro .wh, .wall.intro .wt, .wt.claim, .qv.open, .qv.closing, .qv-q .w, .qv-a.enter, .qv.shake .qv-in, .spark, .sc .delta, .sc.bump b, .stake .big, .rank .r { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back-link" href="/">‹ Alle Spiele</a>
+
+  <!-- EINRICHTEN -->
+  <section id="setup" hidden>
+    <header class="lt"><div><div class="eyebrow">5 Kategorien · 25 Felder</div><h1>Quizwand</h1></div></header>
+    <div class="list"><div class="mode-info" style="padding-top:14px">Wer dran ist, wählt ein Feld – je weiter unten, desto schwerer und desto mehr Punkte. Die Frage gilt für alle: Wer zuerst die Antwort ruft, wird angetippt. Richtig bringt die Punkte und das nächste Feld. Irgendwo versteckt sich ein Einsatzfeld, und am Ende kommt das Finale.</div></div>
+
+    <h2 class="sec">Gespielt wird <small id="teamInfo"></small></h2>
+    <div class="list">
+      <div class="cell wrap"><div class="seg" id="modeSeg" role="group" aria-label="Gespielt wird"></div></div>
+      <div class="cell wrap" id="rowTeams"><span>Anzahl Teams</span><div class="seg" id="teamSeg" role="group" aria-label="Anzahl Teams"></div></div>
+      <div class="teams" id="teams"></div>
+      <button class="cell action" id="shuffle">Teams neu mischen</button>
+    </div>
+    <p class="foot">Mitspieler kommen aus dem Hub. <a href="/" style="color:var(--tint)">Dort ändern</a></p>
+
+    <h2 class="sec">Regeln</h2>
+    <div class="list">
+      <label class="cell"><span>Falsch kostet Punkte<small class="sub">Eine falsche Antwort zieht den Wert des Feldes ab.</small></span><input type="checkbox" class="switch" id="optMinus" /></label>
+      <label class="cell"><span>Finale mit Einsatz<small class="sub">Alle setzen Punkte auf eine letzte, schwere Frage.</small></span><input type="checkbox" class="switch" id="optFinal" /></label>
+      <label class="cell drink-only"><span>Trinkmodus<small class="sub">Ausschalten geht auch über das Logo im Hub.</small></span><input type="checkbox" class="switch" data-klirr-drink /></label>
+      <div class="mode-info drink-only" style="padding-top:10px">Trinken: Falsche Antwort = 1 Schluck pro 100 Punkte des Feldes. Am Ende ext der letzte Platz.</div>
+    </div>
+
+    <div class="cta-bar">
+      <button class="btn" id="start">Wand aufbauen</button>
+      <button class="btn ghost" id="resume" hidden>Laufendes Spiel fortsetzen</button>
+    </div>
+    <div class="error" id="setupError" role="alert"></div>
+  </section>
+
+  <!-- SPIEL -->
+  <section id="game" hidden>
+    <header class="lt"><div><div class="eyebrow" id="roundLabel"></div><h1 id="stageTitle">Quizwand</h1></div></header>
+    <div class="scores" id="scores"></div>
+    <div id="stage"></div>
+    <div class="mini" id="gameMini"><button id="quit">Spiel beenden</button></div>
+  </section>
+</main>
+<div id="overlay"></div>
+
+<script src="/quizwand-fragen.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  // Eigenschaften mit Bindestrich (aria-label, aria-modal …) sind Attribute, keine JS-Eigenschaften
+  const el = (tag, props = {}, ...children) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) { if (k.includes('-')) n.setAttribute(k, v); else n[k] = v; }
+    n.append(...children.filter((c) => c !== null && c !== undefined && c !== false));
+    return n;
+  };
+  const store = {
+    get(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; } },
+    set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} },
+  };
+  const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const lines = (text) => String(text || '').split('\n').map((s) => s.trim()).filter(Boolean);
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = (n) => n.toLocaleString('de-DE');
+  const signed = (n) => (n > 0 ? `+${fmt(n)}` : n < 0 ? `−${fmt(-n)}` : '0');
+  const PALETTE = ['#0a6ed1', '#8e44c9', '#b85400', '#0b7285', '#4c4cdb', '#946800', '#c2185b', '#7a5a35'];
+  const TEAMS = [['Team Blau', '#0a6ed1'], ['Team Orange', '#b85400'], ['Team Violett', '#8e44c9'], ['Team Türkis', '#0b7285']];
+  // Farben der Kategorie-Spalten (eigene Palette, damit Spalten und Spieler sich unterscheiden)
+  const KCOL = ['#3b5bdb', '#0c8599', '#7048e8', '#d6336c', '#2f9e44', '#e8590c', '#1c7ed6', '#ae3ec9'];
+  const VALUES = [100, 200, 300, 400, 500];
+
+  // ---------- Einstellungen ----------
+  const settings = { mode: 'solo', teams: 2, minus: true, final: true, ...store.get('wand-settings', {}) };
+  let roster = lines(store.get('kt-names', ''));
+  let split = store.get('wand-split', null);
+  function makeSplit() {
+    const n = Math.max(2, Math.min(settings.teams, Math.max(2, roster.length)));
+    const out = Array.from({ length: n }, () => []);
+    shuffle(roster).forEach((name, i) => out[i % n].push(name));
+    split = out; store.set('wand-split', split);
+  }
+  const splitValid = () => split && split.length === settings.teams && split.flat().length === roster.length && roster.every((n) => split.flat().includes(n));
+  const saveSettings = () => { store.set('wand-settings', settings); renderSetup(); };
+  const segButtons = (box, options, current, onPick) => box.replaceChildren(...options.map(([v, label]) => {
+    const b = el('button', { textContent: label, onclick: () => onPick(v) });
+    b.setAttribute('aria-pressed', String(current === v));
+    return b;
+  }));
+
+  function renderSetup() {
+    roster = lines(store.get('kt-names', ''));
+    if (!splitValid()) makeSplit();
+    segButtons($('modeSeg'), [['solo', 'Jeder für sich'], ['teams', 'In Teams']], settings.mode, (v) => { settings.mode = v; saveSettings(); });
+    segButtons($('teamSeg'), [[2, '2'], [3, '3'], [4, '4']], settings.teams, (v) => { settings.teams = v; makeSplit(); saveSettings(); });
+    const teams = settings.mode === 'teams';
+    $('rowTeams').hidden = !teams;
+    $('shuffle').hidden = !teams;
+    $('teams').replaceChildren(...(teams
+      ? split.map((names, i) => el('div', { className: 'team', style: `--c: ${TEAMS[i][1]}` }, el('b', { textContent: TEAMS[i][0] }),
+          el('div', { className: 'who' }, ...(names.length ? names.map((n) => el('span', { textContent: n })) : [el('small', { textContent: 'noch leer' })]))))
+      : [el('div', { className: 'team', style: '--c: var(--accent)' }, el('b', { textContent: 'Alle spielen einzeln' }),
+          el('div', { className: 'who' }, ...roster.map((n, i) => el('span', { textContent: n, style: `background: ${PALETTE[i % PALETTE.length]}` }))))]));
+    $('teamInfo').textContent = `${roster.length} Mitspieler`;
+    $('optMinus').checked = settings.minus;
+    $('optFinal').checked = settings.final;
+    $('resume').hidden = !(S && S.phase !== 'end');
+  }
+  $('shuffle').addEventListener('click', () => { makeSplit(); renderSetup(); });
+  $('optMinus').addEventListener('change', (e) => { settings.minus = e.target.checked; saveSettings(); });
+  $('optFinal').addEventListener('change', (e) => { settings.final = e.target.checked; saveSettings(); });
+
+  // ---------- Spielzustand ----------
+  // phase: board → q (Frage offen) / stake (Einsatzfeld) → board … → final-bet → final-q → end
+  let S = store.get('wand-state', null);
+  const save = () => store.set('wand-state', S);
+  const show = (id) => { ['setup', 'game'].forEach((s) => { $(s).hidden = s !== id; }); };
+  const drinkOn = () => !!S?.cfg?.drink;
+  let introWall = false;           // Kacheln beim Aufbau einfliegen lassen
+  let origin = null;               // Mittelpunkt der angetippten Kachel (für das Aufklappen)
+  let claimed = null;              // Kachel, die gerade eingefärbt wurde
+  let answerFresh = false;         // Antwort gerade aufgedeckt
+  let peek = false;                // Lösung für die Spielleitung eingeblendet
+  let wordsFresh = false;          // Frage Wort für Wort einblenden
+
+  // Fragen ohne Wiederholung über mehrere Spiele
+  function buildWall() {
+    let used = store.get('wand-used', []);
+    const cats = [...new Set(WAND.map((q) => q.k))];
+    const freshness = (k) => WAND.filter((q, i) => q.k === k && !used.includes(i)).length;
+    const pickCats = shuffle(cats).sort((a, b) => freshness(b) - freshness(a)).slice(0, 5);
+    const cols = shuffle(pickCats).map((k, c) => ({ k, color: KCOL[c % KCOL.length], cells: VALUES.map((v, r) => {
+      let pool = WAND.map((q, i) => i).filter((i) => WAND[i].k === k && WAND[i].s === r + 1);
+      const fresh = pool.filter((i) => !used.includes(i));
+      if (!fresh.length) used = used.filter((i) => !pool.includes(i)); // alle schon dran gewesen: wieder freigeben
+      const q = shuffle(fresh.length ? fresh : pool)[0];
+      used.push(q);
+      return { q, v, done: false, by: null, stake: false };
+    }) }));
+    // Ein Einsatzfeld, nie in der obersten Reihe
+    const c = Math.floor(Math.random() * cols.length), r = 1 + Math.floor(Math.random() * 4);
+    cols[c].cells[r].stake = true;
+    store.set('wand-used', used.slice(-WAND.length));
+    return cols;
+  }
+  function pickFinal() {
+    let used = store.get('wand-final-used', []);
+    let pool = WAND_FINALE.map((_, i) => i).filter((i) => !used.includes(i));
+    if (!pool.length) { used = []; pool = WAND_FINALE.map((_, i) => i); }
+    const i = shuffle(pool)[0];
+    store.set('wand-final-used', [...used, i]);
+    return i;
+  }
+
+  function startGame() {
+    roster = lines(store.get('kt-names', ''));
+    $('setupError').textContent = '';
+    if (roster.length < 2) { $('setupError').textContent = 'Mindestens zwei Mitspieler im Hub eintragen.'; return; }
+    const teams = settings.mode === 'teams';
+    if (teams && !splitValid()) makeSplit();
+    if (teams && split.some((t) => !t.length)) { $('setupError').textContent = 'Jedes Team braucht mindestens eine Person.'; return; }
+    const players = teams
+      ? split.map((names, i) => ({ name: TEAMS[i][0], color: TEAMS[i][1], members: names, score: 0, sips: 0 }))
+      : roster.map((name, i) => ({ name, color: PALETTE[i % PALETTE.length], members: [name], score: 0, sips: 0 }));
+    S = { phase: 'board', cfg: { ...settings, drink: window.Klirr ? Klirr.drink() : false }, players, picker: Math.floor(Math.random() * players.length), wall: buildWall(), cur: null, final: null, opened: 0 };
+    introWall = true;
+    save();
+    render();
+  }
+  $('start').addEventListener('click', startGame);
+  $('resume').addEventListener('click', () => { if (S) { S.aborted = false; save(); render(); } });
+  // Beenden: Spiel bleibt gespeichert und lässt sich in den Einstellungen fortsetzen
+  $('quit').addEventListener('click', () => { S.aborted = true; save(); render(); });
+
+  // ---------- Aktionen ----------
+  const cellAt = (c, r) => S.wall[c].cells[r];
+  const allDone = () => S.wall.every((col) => col.cells.every((x) => x.done));
+  function snapshot(label) {
+    const before = JSON.stringify(S);
+    window.Klirr?.undoToast(label, () => { S = JSON.parse(before); origin = null; save(); render(); });
+  }
+  function openCell(c, r, tile) {
+    const cell = cellAt(c, r);
+    if (cell.done || S.phase !== 'board') return;
+    if (tile) { const b = tile.getBoundingClientRect(); origin = { x: b.left + b.width / 2, y: b.top + b.height / 2 }; }
+    const p = S.players[S.picker];
+    S.cur = { c, r, tried: [], who: null, result: null, stake: cell.stake, bet: cell.stake ? Math.min(Math.max(p.score, 500), Math.max(100, Math.round(p.score / 2 / 100) * 100 || 100)) : 0, betDone: !cell.stake };
+    S.phase = 'q';
+    S.opened++;
+    peek = false;
+    save();
+    render();
+  }
+  function choose(i) { S.cur.who = i; save(); render(); }
+  function judge(ok) {
+    const cur = S.cur, cell = cellAt(cur.c, cur.r);
+    const i = cur.stake ? S.picker : cur.who;
+    if (i === null || i === undefined) return;
+    snapshot(ok ? 'Punkte vergeben' : 'Als falsch gewertet');
+    const p = S.players[i];
+    const pts = cur.stake ? cur.bet : cell.v;
+    if (ok) {
+      p.score += pts;
+      cell.done = true; cell.by = i; S.picker = i;
+      cur.result = { ok: true, by: i, pts };
+      claimed = `${cur.c}-${cur.r}`;
+      burst();
+    } else {
+      if (S.cfg.minus || cur.stake) p.score -= pts;
+      if (drinkOn()) { const n = Math.max(1, Math.round(cell.v / 100)); p.sips += n; window.Klirr?.moment(); }
+      cur.tried.push(i);
+      cur.who = null;
+      const left = S.players.filter((_, j) => !cur.tried.includes(j));
+      if (cur.stake || !left.length) { cell.done = true; cur.result = { ok: false, by: i, pts, none: !cur.stake }; }
+      else cur.lastWrong = { by: i, pts: S.cfg.minus ? pts : 0 };
+      shakeNext = true;
+    }
+    flashScore(i, ok ? pts : (S.cfg.minus || cur.stake ? -pts : 0));
+    answerFresh = !!cur.result;
+    save();
+    render();
+  }
+  function nobody() {
+    const cur = S.cur, cell = cellAt(cur.c, cur.r);
+    snapshot('Niemand wusste es');
+    cell.done = true;
+    cur.result = { none: true };
+    answerFresh = true;
+    save();
+    render();
+  }
+  function closeCard() {
+    const finish = () => {
+      S.cur = null;
+      S.phase = allDone() ? (S.cfg.final ? 'final-bet' : 'end') : 'board';
+      if (S.phase === 'final-bet') S.final = { q: pickFinal(), bets: Object.fromEntries(S.players.map((p, i) => [i, 0])), res: {} };
+      save();
+      render();
+    };
+    const ov = document.querySelector('.qv');
+    if (ov && !reduced()) { ov.classList.remove('open'); ov.classList.add('closing'); setTimeout(finish, 360); } else finish();
+  }
+  function revealFinal() { S.phase = 'final-q'; save(); render(); }
+  function scoreFinal() {
+    snapshot('Finale gewertet');
+    S.players.forEach((p, i) => {
+      const bet = S.final.bets[i] || 0;
+      const ok = S.final.res[i];
+      p.score += ok ? bet : -bet;
+      if (!ok && drinkOn() && bet) p.sips += Math.max(1, Math.round(bet / 200));
+    });
+    S.phase = 'end';
+    save();
+    render();
+  }
+
+  // ---------- Effekte ----------
+  let shakeNext = false;
+  const flashes = new Map();       // Spieler → Punktänderung, die beim nächsten Zeichnen hochsteigt
+  function flashScore(i, d) { if (d) flashes.set(i, d); }
+  function burst(x = innerWidth / 2, y = innerHeight * 0.4, colors = ['#30d158', '#ffd60a', '#ffffff']) {
+    if (reduced()) return;
+    for (let i = 0; i < 36; i++) {
+      const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 260;
+      const s = el('i', { className: 'spark', style: `--x: ${x}px; --y: ${y}px; --sc: ${colors[i % colors.length]}; --dx: ${Math.cos(a) * d}px; --dy: ${Math.sin(a) * d}px; --r: ${Math.random() * 720 - 360}deg; animation-delay: ${Math.random() * 90}ms` });
+      document.body.append(s);
+      setTimeout(() => s.remove(), 1200);
+    }
+  }
+  const words = (t) => t.split(' ').flatMap((w, i) => [el('span', { className: 'w', style: `--i: ${i}`, textContent: w }), ' ']);
+
+  // ---------- Darstellung ----------
+  function render() {
+    if (!S || S.aborted) { show('setup'); $('overlay').replaceChildren(); renderSetup(); return; }
+    show('game');
+    $('gameMini').hidden = S.phase === 'end';
+    renderScores();
+    const done = S.wall.flatMap((c) => c.cells).filter((x) => x.done).length;
+    $('roundLabel').textContent = S.phase.startsWith('final') ? 'Finale' : S.phase === 'end' ? 'Spielende' : `${done} von 25 Feldern`;
+    $('stageTitle').textContent = 'Quizwand';
+    const stage = S.phase === 'final-bet' ? stageFinalBet() : S.phase === 'final-q' ? stageFinalQ() : S.phase === 'end' ? stageEnd() : stageBoard();
+    $('stage').replaceChildren(...stage);
+    renderOverlay();
+  }
+  function renderScores() {
+    const lead = Math.max(...S.players.map((p) => p.score));
+    $('scores').replaceChildren(...S.players.map((p, i) => {
+      const d = flashes.get(i);
+      const box = el('div', { className: 'sc' + (i === S.picker && S.phase === 'board' ? ' pick' : '') + (d ? ' bump' : ''), style: `--c: ${p.color}` },
+        el('small', { textContent: `${p.name}${lead > 0 && p.score === lead ? ' ★' : ''}` }),
+        el('b', { textContent: fmt(p.score) }),
+        drinkOn() && p.sips ? el('small', { textContent: `${p.sips} Schl.` }) : null,
+        d ? el('span', { className: 'delta', textContent: signed(d) }) : null);
+      return box;
+    }));
+    flashes.clear();
+  }
+  function stageBoard() {
+    const p = S.players[S.picker];
+    const wall = el('div', { className: 'wall' + (introWall && !reduced() ? ' intro' : '') });
+    S.wall.forEach((col, c) => wall.append(el('div', { className: 'wh', style: `--k: ${col.color}; --d: ${c}`, textContent: col.k })));
+    for (let r = 0; r < 5; r++) {
+      S.wall.forEach((col, c) => {
+        const cell = col.cells[r];
+        const owner = cell.by !== null ? S.players[cell.by] : null;
+        const t = el('button', {
+          className: 'wt' + (cell.done ? (owner ? ' done won' : ' done none') : '') + (claimed === `${c}-${r}` ? ' claim' : ''),
+          style: `--k: ${col.color}; --d: ${5 + r * 5 + c}${owner ? `; --p: ${owner.color}` : ''}`,
+          textContent: cell.done ? (owner ? fmt(cell.v) : '') : fmt(cell.v),
+          disabled: cell.done,
+          onclick: (e) => openCell(c, r, e.currentTarget),
+        });
+        if (owner) t.dataset.ini = owner.name;
+        t.setAttribute('aria-label', cell.done ? `${col.k}, ${cell.v}: ${owner ? `geholt von ${owner.name}` : 'niemand'}` : `${col.k} für ${cell.v}`);
+        wall.append(t);
+      });
+    }
+    introWall = false;
+    claimed = null;
+    return [
+      el('p', { className: 'hint-line' }, el('b', { textContent: p.name }), ' wählt ein Feld'),
+      wall,
+    ];
+  }
+
+  function renderOverlay() {
+    const box = $('overlay');
+    if (S.phase !== 'q' || !S.cur) { box.replaceChildren(); return; }
+    const cur = S.cur, col = S.wall[cur.c], cell = col.cells[cur.r], q = WAND[cell.q];
+    const existing = box.querySelector('.qv');
+    const fresh = !existing || existing.dataset.key !== `${cur.c}-${cur.r}`;
+    const qv = el('div', { className: 'qv' + (fresh && !reduced() ? ' open' : '') + (shakeNext && !reduced() ? ' shake' : ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': `${col.k} für ${cell.v}`, style: `--k: ${col.color}${origin ? `; --ox: ${origin.x}px; --oy: ${origin.y}px` : ''}` });
+    qv.dataset.key = `${cur.c}-${cur.r}`;
+    shakeNext = false;
+    const inner = el('div', { className: 'qv-in' });
+    const picker = S.players[S.picker];
+    inner.append(el('div', { className: 'qv-head' }, el('span', { className: 'cat', textContent: col.k }), el('span', { className: 'val', textContent: cur.stake ? (cur.betDone ? `Einsatz ${fmt(cur.bet)}` : 'Einsatzfeld') : fmt(cell.v) })));
+
+    // Einsatzfeld: erst setzen, dann Frage
+    if (cur.stake && !cur.betDone) {
+      const max = Math.max(picker.score, 500);
+      const out = el('output', { textContent: fmt(cur.bet) });
+      const step = (d) => { cur.bet = Math.min(max, Math.max(100, cur.bet + d)); out.textContent = fmt(cur.bet); save(); };
+      inner.append(el('div', { className: 'stake' },
+        el('div', { className: 'big', textContent: 'Einsatzfeld!' }),
+        el('p', { className: 'label', textContent: `Nur ${picker.name} antwortet. Wie viel setzt ${S.cfg.mode === 'teams' ? 'ihr' : picker.name}? (100 bis ${fmt(max)})` })),
+        el('div', { className: 'stepper2' }, el('button', { textContent: '−', 'aria-label': 'Weniger setzen', onclick: () => step(-100) }), out, el('button', { textContent: '+', 'aria-label': 'Mehr setzen', onclick: () => step(100) })),
+        el('button', { className: 'main', textContent: 'Frage zeigen', onclick: () => { cur.betDone = true; wordsFresh = true; save(); render(); } }));
+      qv.append(inner);
+      box.replaceChildren(qv);
+      return;
+    }
+
+    inner.append(fresh || wordsFresh ? el('div', { className: 'qv-q', 'aria-label': q.f }, ...words(q.f)) : el('div', { className: 'qv-q', textContent: q.f }));
+    wordsFresh = false;
+    const showAnswer = !!cur.result || peek;
+    if (showAnswer) inner.append(el('div', { className: 'qv-a' + (answerFresh ? ' enter' : '') }, el('small', { textContent: 'Richtige Antwort' }), q.a));
+    answerFresh = false;
+
+    if (cur.result) {
+      const r = cur.result;
+      const who = r.by !== undefined && r.by !== null ? S.players[r.by] : null;
+      inner.append(r.ok
+        ? el('div', { className: 'res', style: `--c: ${who.color}` }, el('b', { textContent: `${who.name} ${signed(r.pts)}` }), el('p', { textContent: `${who.name} wählt das nächste Feld.` }))
+        : el('div', { className: 'res', style: '--c: rgba(0,0,0,0.35)' }, el('b', { textContent: cur.stake ? `${who.name} ${signed(-r.pts)}` : 'Niemand hat’s gewusst' }),
+            el('p', { textContent: `${picker.name} wählt weiter.` })));
+      inner.append(el('button', { className: 'main', textContent: allDone() ? (S.cfg.final ? 'Zum Finale' : 'Zur Auswertung') : 'Zurück zur Wand', onclick: closeCard }));
+    } else if (cur.stake) {
+      inner.append(el('p', { className: 'label', textContent: `${picker.name} antwortet` }),
+        el('div', { className: 'judge' },
+          el('button', { className: 'yes', textContent: `✓ Richtig ${signed(cur.bet)}`, onclick: () => judge(true) }),
+          el('button', { className: 'no', textContent: `✗ Falsch ${signed(-cur.bet)}`, onclick: () => judge(false) })));
+    } else if (cur.who === null) {
+      if (cur.lastWrong) inner.append(el('p', { className: 'label', textContent: `${S.players[cur.lastWrong.by].name} lag daneben${cur.lastWrong.pts ? ` (${signed(-cur.lastWrong.pts)})` : ''} – noch jemand?` }));
+      else inner.append(el('p', { className: 'label', textContent: 'Wer war zuerst?' }));
+      inner.append(el('div', { className: 'buzz' }, ...S.players.map((p, i) => el('button', { style: `--c: ${p.color}`, textContent: p.name, disabled: cur.tried.includes(i), onclick: () => choose(i) }))));
+    } else {
+      const p = S.players[cur.who];
+      inner.append(el('p', { className: 'label', textContent: `${p.name} antwortet` }),
+        el('div', { className: 'judge' },
+          el('button', { className: 'yes', textContent: `✓ Richtig ${signed(cell.v)}`, onclick: () => judge(true) }),
+          el('button', { className: 'no', textContent: `✗ Falsch${S.cfg.minus ? ` ${signed(-cell.v)}` : ''}`, onclick: () => judge(false) })),
+        el('button', { className: 'soft', textContent: 'Doch jemand anderes', onclick: () => choose(null) }));
+    }
+    if (!cur.result) {
+      inner.append(el('div', { className: 'judge' },
+        el('button', { className: 'soft', textContent: peek ? 'Lösung verbergen' : 'Lösung zeigen', onclick: () => { peek = !peek; answerFresh = peek; render(); } }),
+        cur.stake ? null : el('button', { className: 'soft', textContent: 'Niemand weiß es', onclick: nobody })));
+    }
+    qv.append(inner);
+    box.replaceChildren(qv);
+    if (fresh) setTimeout(() => qv.querySelector('button')?.focus({ preventScroll: true }), 60);
+  }
+
+  function stageFinalBet() {
+    const f = S.final;
+    const rows = S.players.map((p, i) => {
+      const max = Math.max(0, p.score);
+      const out = el('output', { textContent: fmt(f.bets[i] || 0) });
+      const step = (d) => { f.bets[i] = Math.min(max, Math.max(0, (f.bets[i] || 0) + d)); out.textContent = fmt(f.bets[i]); save(); };
+      return el('div', { className: 'bet', style: `--c: ${p.color}` },
+        el('div', {}, el('b', { textContent: p.name }), el('small', { textContent: max ? `${fmt(p.score)} Punkte · höchstens ${fmt(max)}` : 'Keine Punkte zum Setzen' })),
+        el('div', { className: 'ctl' }, el('button', { textContent: '−', disabled: !max, 'aria-label': `${p.name} weniger`, onclick: () => step(-100) }), out, el('button', { textContent: '+', disabled: !max, 'aria-label': `${p.name} mehr`, onclick: () => step(100) })));
+    });
+    return [
+      el('div', { className: 'fin' }, el('h2', { textContent: 'Finale' }), el('p', { textContent: 'Eine letzte, schwere Frage. Jeder setzt einen Teil seiner Punkte: richtig verdoppelt den Einsatz, falsch kostet ihn.' })),
+      el('div', { className: 'bets' }, ...rows),
+      el('button', { className: 'btn', textContent: 'Finalfrage zeigen', onclick: revealFinal }),
+    ];
+  }
+  function stageFinalQ() {
+    const f = S.final, q = WAND_FINALE[f.q];
+    const ready = S.players.every((_, i) => typeof f.res[i] === 'boolean');
+    const mark = (i, val, cls, label) => {
+      const b = el('button', { className: cls, textContent: val ? '✓' : '✗', onclick: () => { f.res[i] = val; save(); render(); } });
+      b.setAttribute('aria-label', label);
+      b.setAttribute('aria-pressed', String(f.res[i] === val));
+      return b;
+    };
+    const rows = S.players.map((p, i) => el('div', { className: 'bet', style: `--c: ${p.color}` },
+      el('div', {}, el('b', { textContent: p.name }), el('small', { textContent: `Einsatz ${fmt(f.bets[i] || 0)}` })),
+      el('div', { className: 'ctl' }, mark(i, true, 'y', `${p.name} richtig`), mark(i, false, 'n', `${p.name} falsch`))));
+    return [
+      el('div', { className: 'fin' }, el('p', { textContent: 'Finalfrage – alle schreiben ihre Antwort auf' }), el('h2', { textContent: q.f, style: 'margin-top:8px' }),
+        peek ? el('p', { textContent: `Antwort: ${q.a}`, style: 'font-size:1.3rem' }) : null),
+      el('button', { className: 'btn ghost', textContent: peek ? 'Lösung verbergen' : 'Lösung zeigen', onclick: () => { peek = !peek; render(); } }),
+      el('div', { className: 'bets' }, ...rows),
+      el('button', { className: 'btn', textContent: ready ? 'Auswerten' : 'Bei allen ✓ oder ✗ wählen', disabled: !ready, onclick: scoreFinal }),
+    ];
+  }
+  let endCelebrated = false;
+  function stageEnd() {
+    const ranked = S.players.map((p, i) => ({ ...p, i })).sort((a, b) => b.score - a.score);
+    const top = ranked[0], tie = ranked.filter((p) => p.score === top.score);
+    const last = ranked.filter((p) => p.score === ranked[ranked.length - 1].score);
+    if (!endCelebrated) { endCelebrated = true; setTimeout(() => burst(innerWidth / 2, innerHeight * 0.3, [top.color, '#ffd60a', '#ffffff']), 250); }
+    return [
+      el('div', { className: 'winner', style: `--c: ${top.color}` },
+        el('b', { textContent: tie.length > 1 ? `Gleichstand: ${tie.map((p) => p.name).join(' & ')}` : `${top.name} gewinnt` }),
+        el('p', { textContent: `${fmt(top.score)} Punkte${S.cfg.mode === 'teams' && tie.length === 1 ? ` · ${top.members.join(', ')}` : ''}` }),
+        drinkOn() ? el('p', { textContent: `Exen: ${last.map((p) => p.name).join(', ')}` }) : null),
+      el('div', { className: 'rank' }, ...ranked.map((p, n) => el('div', { className: 'r', style: `--c: ${p.color}; --i: ${n}` },
+        el('span', { className: 'n', textContent: `${n + 1}.` }), el('b', { textContent: p.name }), el('span', { className: 'pts', textContent: fmt(p.score) })))),
+      el('button', { className: 'btn', textContent: 'Neue Wand, gleiche Spieler', onclick: () => { endCelebrated = false; if (S.cfg.mode === 'teams') { split = S.players.map((p) => p.members); store.set('wand-split', split); } startGame(); } }),
+      el('button', { className: 'btn ghost', textContent: 'Spieler & Regeln', onclick: () => { endCelebrated = false; S.aborted = true; save(); render(); } }),
+    ];
+  }
+
+  window.addEventListener('DOMContentLoaded', () => { window.Klirr?.moreMenu(document.querySelector('#game .lt'), $('gameMini'), [{ label: 'Datenschutz', href: '/datenschutz.html' }]); render(); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S?.phase === 'q' && S.cur?.result) closeCard(); });
+  render();
+</script>
+</body>
+</html>
