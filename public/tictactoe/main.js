@@ -466,9 +466,9 @@ async function fetchTransfermarktTransfers(playerId, slug = "") {
   // Parallel statt nacheinander laden – das ist der größte Geschwindigkeitshebel,
   // da drei serielle Requests sich sonst zu bis zu ~30s aufaddieren können.
   const prefix = slug ? `/${slug}` : "";
-  // "leistungsdatenverein" listet alle Vereine mit Einsätzen und wird ohne JavaScript
-  // ausgeliefert – dort fehlen frühere Stationen nicht wie in der nachgeladenen Wechselhistorie.
-  const paths = ["transfers", "rueckennummern", "leistungsdatenverein", "profil"].map(kind => `${prefix}/${kind}/spieler/${playerId}`);
+  // Bewusst nur drei Seiten: jede weitere Abfrage zählt gegen das Limit des Readers.
+  // Fehlende frühere Vereine ergänzt stattdessen Wikidata (siehe tryAutoCheck).
+  const paths = ["transfers", "rueckennummern", "profil"].map(kind => `${prefix}/${kind}/spieler/${playerId}`);
   const results = await Promise.allSettled(paths.map(path => fetchTmText(path, 22000)));
   const chunks = [];
   results.forEach((r, i) => {
@@ -601,7 +601,18 @@ function renderMatchSummary(result, teamA, teamB){
   el.append(title, row);
 }
 
+// Wikidata allein entscheidet nur, wenn Transfermarkt ausfällt oder nichts findet –
+// und nur, wenn ein Spieler dieses Namens dort BEIDE Vereine führt.
+async function wikidataOnly(wdJob, name, teamA, teamB, fallback){
+  const wd = await wdJob;
+  const both = wd.find((p) => p.clubs.some((c) => clubNameMatchesTeam(c, teamA)) && p.clubs.some((c) => clubNameMatchesTeam(c, teamB)));
+  if (!both) return fallback;
+  return { status: "valid", id: null, displayName: both.name || name, hasA: true, hasB: true, matchedTeams: [teamA, teamB], clubs: both.clubs, transfers: both.clubs, photoUrl: null, source: "wikidata" };
+}
+
 async function tryAutoCheck(name, teamA, teamB){
+  // Wikidata gleich parallel starten – kostet keine Wartezeit, falls es gebraucht wird.
+  const wdJob = wikidataClubs(name);
   try {
     // Wenn der Nutzer einen Autocomplete-Treffer ausgewählt hat, kennen wir ID und
     // Namen bereits. Dadurch entfällt eine zweite Schnellsuche und die Prüfung startet
@@ -612,7 +623,7 @@ async function tryAutoCheck(name, teamA, teamB){
     } else {
       best = await searchTransfermarktPlayer(name);
     }
-    if (!best || !best.id) return { status: "not_found" };
+    if (!best || !best.id) return wikidataOnly(wdJob, name, teamA, teamB, { status: "not_found" });
 
     const transfersMd = await fetchTransfermarktTransfers(best.id, best.slug || "");
 
@@ -670,13 +681,20 @@ async function tryAutoCheck(name, teamA, teamB){
     // bestätigt, fragen wir Wikidata. Ein Wikidata-Spieler zählt nur, wenn er den schon
     // bestätigten Verein ebenfalls führt – so ist sicher, dass derselbe Spieler gemeint ist.
     if (hasA !== hasB) {
-      const wd = await wikidataClubs(best.name || name);
+      const wd = normalizeName(best.name || name) === normalizeName(name) ? await wdJob : await wikidataClubs(best.name || name);
       const same = wd.find((p) => p.clubs.some((c) => clubNameMatchesTeam(c, hasA ? teamA : teamB)));
       if (same) {
         if (!hasA && same.clubs.some((c) => clubNameMatchesTeam(c, teamA))) hasA = true;
         if (!hasB && same.clubs.some((c) => clubNameMatchesTeam(c, teamB))) hasB = true;
         same.clubs.forEach((c) => { if (!careerClubs.some((x) => normalizeName(x) === normalizeName(c))) careerClubs.push(c); });
       }
+    }
+
+    // Transfermarkt hat den Spieler, aber keinen der beiden Vereine geliefert (meist
+    // unvollständige Daten): Wikidata darf allein entscheiden, wenn es beide führt.
+    if (!hasA && !hasB) {
+      const wdResult = await wikidataOnly(wdJob, name, teamA, teamB, null);
+      if (wdResult) return wdResult;
     }
 
     const photoUrl = extractPortraitUrl(transfersMd, best.id);
@@ -687,7 +705,7 @@ async function tryAutoCheck(name, teamA, teamB){
     }
     return { status: "checked_no_match", id: best.id, displayName: best.name || name, hasA, hasB, clubs: careerClubs, transfers: careerClubs, photoUrl };
   } catch (err) {
-    return { status: "error" };
+    return wikidataOnly(wdJob, name, teamA, teamB, { status: "error" });
   }
 }
 
@@ -1064,7 +1082,7 @@ async function checkAnswer(){
   checkBtn.disabled = false;
 
   if (result.status === "valid") {
-    setModalFeedback(`✓ ${result.displayName}: automatisch bestätigt (laut Transfermarkt-Karriere für beide Vereine).`, "success");
+    setModalFeedback(`✓ ${result.displayName}: automatisch bestätigt (laut ${result.source === "wikidata" ? "Wikidata" : "Transfermarkt"}-Karriere für beide Vereine).`, "success");
     showManualConfirm(false);
     showTransfermarktLink(true, result.displayName, result.id);
     showTransferHistory(result.transfers, true, pending.teamA, pending.teamB);
