@@ -838,7 +838,7 @@
   let processed = new Set(store.get('kt-processed', []));
 
   // Kräftig genug, dass weiße Schrift überall mindestens 4,5 : 1 Kontrast hat.
-  const PALETTE = ['#78cdd0', '#f99d1b', '#b5b1d8', '#f9c1ce', '#f8ed43', '#a7d4e4', '#eea78c', '#c59f6b']; // ohne Rot/Grün: die bedeuten „trinken“/„verteilen“
+  const PALETTE = ['#78cdd0', '#f99d1b', '#b5b1d8', '#f9c1ce', '#f8ed43', '#b09f36', '#eea78c', '#b7c2a9', '#f27291', '#fdbf68']; // ohne Rot/Grün: die bedeuten „trinken“/„verteilen“
   const colorOf = (p) => PALETTE[Math.max(0, players.indexOf(p)) % PALETTE.length];
   function whoBadge(p) {
     const b = el('span', { className: 'who', textContent: p.name });

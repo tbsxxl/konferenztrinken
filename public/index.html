@@ -299,7 +299,7 @@
   const el = (tag, props = {}, ...children) => { const n = Object.assign(document.createElement(tag), props); n.append(...children.filter(Boolean)); return n; };
   const read = (k, f = null) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch { return f; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-  const PALETTE = ['#78cdd0', '#f99d1b', '#b5b1d8', '#f9c1ce', '#f8ed43', '#a7d4e4', '#eea78c', '#c59f6b']; // ohne Rot/Grün: die bedeuten „trinken“/„verteilen“
+  const PALETTE = ['#78cdd0', '#f99d1b', '#b5b1d8', '#f9c1ce', '#f8ed43', '#b09f36', '#eea78c', '#b7c2a9', '#f27291', '#fdbf68']; // ohne Rot/Grün: die bedeuten „trinken“/„verteilen“
   const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
   // Laufende Runden auf diesem Gerät

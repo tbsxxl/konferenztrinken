@@ -235,11 +235,11 @@
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fmt = (n) => n.toLocaleString('de-DE');
   const signed = (n) => (n > 0 ? `+${fmt(n)}` : n < 0 ? `−${fmt(-n)}` : '0');
-  const PALETTE = ['#78cdd0', '#f99d1b', '#b5b1d8', '#f9c1ce', '#f8ed43', '#a7d4e4', '#eea78c', '#c59f6b'];
+  const PALETTE = ['#78cdd0', '#f99d1b', '#b5b1d8', '#f9c1ce', '#f8ed43', '#b09f36', '#eea78c', '#b7c2a9', '#f27291', '#fdbf68'];
   const TEAMS = [['Team Blau', '#78cdd0'], ['Team Orange', '#f99d1b'], ['Team Violett', '#b5b1d8'], ['Team Gelb', '#f8ed43']];
   // Farben der Kategorie-Spalten (eigene Palette, damit Spalten und Spieler sich unterscheiden)
   // Spaltenfarben: helle Wada-Töne (G4-Spielfarben); die Kacheln mischen sie gedämpft mit dem Grund
-  const KCOL = ['#78cdd0', '#f99d1b', '#b5b1d8', '#f9c1ce', '#f8ed43', '#a7d4e4', '#eea78c', '#c59f6b'];
+  const KCOL = ['#78cdd0', '#f99d1b', '#b5b1d8', '#f9c1ce', '#f8ed43', '#b09f36', '#eea78c', '#b7c2a9', '#f27291', '#fdbf68'];
   const VALUES = [100, 200, 300, 400, 500];
 
   // ---------- Einstellungen ----------
@@ -310,11 +310,13 @@
   const OLD_PALETTES = [
     ['#0a6ed1', '#8e44c9', '#b85400', '#0b7285', '#4c4cdb', '#946800', '#c2185b', '#7a5a35'],
     ['#006eb8', '#6450a1', '#ae5224', '#547076', '#6b7140', '#986f2d', '#b73f74', '#8c4c62'],
+    ['#78cdd0', '#f99d1b', '#b5b1d8', '#f9c1ce', '#f8ed43', '#a7d4e4', '#eea78c', '#c59f6b'],
   ];
   const OLD_TEAM_COLORS = [['#0a6ed1', '#b85400', '#8e44c9', '#0b7285'], ['#006eb8', '#ae5224', '#6450a1', '#547076']];
   const OLD_COLUMNS = [
     ['#3b5bdb', '#0c8599', '#7048e8', '#d6336c', '#2f9e44', '#e8590c', '#1c7ed6', '#ae3ec9'],
     ['#006eb8', '#00939b', '#6450a1', '#b73f74', '#437742', '#ae5224', '#40456a', '#986f2d'],
+    ['#78cdd0', '#f99d1b', '#b5b1d8', '#f9c1ce', '#f8ed43', '#a7d4e4', '#eea78c', '#c59f6b'],
   ];
   function newColor(c, olds, now) {
     for (const old of olds) { const k = old.indexOf(String(c).toLowerCase()); if (k >= 0) return now[k % now.length]; }

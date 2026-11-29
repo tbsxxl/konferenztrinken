@@ -83,7 +83,7 @@ vom Grund abheben; Grün- und Grenadine-Töne sind ausgenommen.
 
 | Rolle | Wada | Hex |
 |---|---|---|
-| Spieler 1–8 | Calamine Blue, Yellow Orange, Grayish Lavender A, Hermosa Pink, Lemon Yellow, Pale King’s Blue, Vinaceous Cinnamon, Maple | #78cdd0 #f99d1b #b5b1d8 #f9c1ce #f8ed43 #a7d4e4 #eea78c #c59f6b |
+| Spieler 1–10 | Calamine Blue, Yellow Orange, Grayish Lavender A, Hermosa Pink, Lemon Yellow, Citrine, Vinaceous Cinnamon, Dark Greenish Glaucous, Spinel Red, Cream Yellow | #78cdd0 #f99d1b #b5b1d8 #f9c1ce #f8ed43 #b09f36 #eea78c #b7c2a9 #f27291 #fdbf68 |
 | Teams | Blau, Orange, Violett, Gelb (vorher Petrol) | Spieler 1, 2, 3, 5 |
 | Richtig / Falsch | Light Green Yellow / Coral Red | #c7d14f / #f58e84 |
 | Quizwand-Spalten | offene Felder voll in der Spaltenfarbe (Slate-Zahlen); gespielte Felder auf Fläche 1 mit Streifen in der Spielerfarbe | – |
@@ -92,3 +92,7 @@ vom Grund abheben; Grün- und Grenadine-Töne sind ausgenommen.
 (hell: Slate). **Unverändert:** geheime Imposter-Karte für alle Rollen gleich; Hub ohne Spielerfarben.
 
 **Nachtrag:** Im Dunkelmodus waren die gedämpften Quizwand-Felder zu dunkel (Besitzer, Screenshot). Seitdem leuchten offene Felder voll; ältere Spielstände werden beim Laden auf die neuen Farben umgestellt.
+
+**Nachtrag Spielerfarben (Besitzer: „Braucht man mehr Variation?“ → „Jo“):** Gemessen waren Calamine Blue/Pale King’s Blue (ΔE 15)
+und Vinaceous Cinnamon/Maple (ΔE 19) zu ähnlich. Pale King’s Blue und Maple sind ersetzt, die Palette hat jetzt 10 Farben;
+jedes Paar liegt bei ΔE ≥ 24,8, alle mit Slate-Schrift ≥ 5:1. Gespeicherte Quizwand-Stände werden beim Laden umgestellt.
