@@ -44,12 +44,12 @@ versteckbarem Trinkmodus (per Tipp auf das Logo) und Fernseher-Ansicht über ein
 
 ## Brand Commitments
 
-- Name „Klirr“, Logo aus zwei sich überschneidenden Glaslinsen; die Schnittmenge ist orange gefärbt
-  und zeigt als Signatur an, wer am Zug ist.
+- Name „Klirr“, Logo aus zwei sich überschneidenden Glaslinsen; die Schnittmenge ist farbig
+  (seit G4 Grenadine Pink) und zeigt als Signatur an, wer am Zug ist.
 - Der Besitzer will Apple-ähnliches Design-Gefühl (keine Kopie), Liquid-Glass-Anmutung ohne Ränder.
-- Farbgebung nach Sanzo Wadas „A Dictionary of Color Combinations“ (ausdrücklicher Wunsch, verbindlich).
-- Spielfiguren/Spieler werden über Farben unterschieden; Rot und Grün sind für „falsch/trinken“
-  und „richtig“ reserviert (erschlossen aus bisherigen Entscheidungen).
+- Farbgebung nach Sanzo Wadas „A Dictionary of Color Combinations“ (ausdrücklicher Wunsch, verbindlich); festgelegte Richtung G4 = Kombination 166 (siehe ROUND-2-CONTEXT.md, STYLEGUIDE.html).
+- Seit G4 werden Menschen auf den Klirr-Seiten über die Kursive erkannt, nicht über eigene Farben;
+  Richtig/Falsch über Füllung und Beschriftung (vom Besitzer bestätigt, siehe ROUND-2-CONTEXT.md).
 
 ## Evidence on Hand
 

@@ -724,7 +724,7 @@
     const dark = prefs.theme === "dark" || (prefs.theme === "system" && darkMq.matches);
     if (dark) document.documentElement.dataset.theme = "dark";
     else delete document.documentElement.dataset.theme;
-    document.querySelector('meta[name="theme-color"]').content = dark ? "#15131c" : "#f7f4ee";
+    document.querySelector('meta[name="theme-color"]').content = dark ? "#112f2c" : "#fbe6a0";
     for (const b of el.themeSeg.children) b.setAttribute("aria-checked", String(b.dataset.theme === prefs.theme));
   }
   darkMq.addEventListener("change", applyTheme);

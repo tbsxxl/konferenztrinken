@@ -47,3 +47,27 @@ Alle Farben aus **einer** Wada-Kombination, **Nr. 166**:
 2. „Der Dümmste fliegt“, Spielbildschirm (`public/dumm.html`) – Gebrauch.
 
 Erst nach Zustimmung des Besitzers werden die übrigen Seiten übertragen und die Regeln eingefroren.
+
+## Freigabe und Übertragung (2026-11-29)
+
+Der Besitzer hat nach den Prüfstücken (Hub, „Der Dümmste fliegt“) und dem App-Icon mit „Mach alles“ geantwortet.
+Das gilt als Freigabe der Prüfstücke einschließlich der drei vorgeschlagenen Abweichungen und als Auftrag, G4 auf alle
+Seiten zu übertragen und live zu bringen.
+
+**Übertragen auf:** Hub, Der Dümmste fliegt, Quizwand, Imposter, Zeig’s!, Konferenztrinken, TV, Datenschutz
+(über `public/klirr-g4.css`) sowie Wizard, Flip 7, Tic Tac Toe (über den G4-Block in `public/klirr-game.css`).
+
+**Bestätigte Abweichungen:** Spieler werden über die Kursive erkannt, nicht über eigene Farben (Klirr-Seiten);
+Richtig/Falsch über Füllung und Beschriftung statt Grün/Rot; im hellen Modus ist Deep Slate Green die Hervorhebung.
+
+**Funktionale Ausnahmen (bleiben bewusst farbig):** Kartenfarben in Wizard; Spielerfarben und „Bust“-Rot in Flip 7
+(Spielerfarben aus Wada, aber nicht aus Kombination 166); X/O-Farben und Vereinswappen in Tic Tac Toe (X-Rot und Grün
+nur für Lesbarkeit angepasst); Vereinsfarben in Konferenztrinken; das Linsen-Logo (Form unverändert, per CSS in G4 gefärbt).
+
+**App-Icon:** `brand/klirr-icon.html` → PNG 512/192/180; gleiche Geometrie wie bisher, Grund Deep Slate Green,
+Linsen Naples Yellow transparent, Schnittmenge und Perlen Grenadine Pink. `public/icon.svg` bleibt unverändert, wird aber
+nicht mehr eingebunden.
+
+**Eingefroren:** diese Datei, `STYLEGUIDE.html`, `public/klirr-g4.css`, der G4-Block in `public/klirr-game.css`.
+Wieder geöffnet wird die Richtung nur bei neuer Evidenz, Barrierefreiheits- oder Umsetzungsproblemen, geänderter
+Anforderung oder ausdrücklichem Wunsch des Besitzers.

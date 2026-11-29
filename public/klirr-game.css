@@ -47,3 +47,46 @@ html[data-theme="dark"] body {
 .seat__x { position: relative; }
 .seat__x::after, .quickBust::after { content: ""; position: absolute; inset: -5px; }
 .quickBust { min-height: 44px; }
+
+/* ---------- Klirr G4 (ROUND-2-CONTEXT.md): Wada-Kombination 166, Overused Grotesk ----------
+   Für die übernommenen Apps (Wizard, Flip 7, Tic Tac Toe). Funktionale Farben bleiben:
+   Kartenfarben (Wizard), Bust/Spielerfarben (Flip 7), X/O und Vereinswappen (Tic Tac Toe). */
+@font-face { font-family: "Overused Grotesk"; src: url(/fonts/overused-grotesk-vf.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+:root[data-theme="dark"] {
+  --bg: #112f2c !important; --surface: #243e35 !important; --surface-2: #32493c !important; --fill: rgba(251, 230, 160, 0.12) !important; --fill-2: rgba(251, 230, 160, 0.18) !important; --fill-strong: rgba(251, 230, 160, 0.2) !important;
+  --ink: #fbe6a0 !important; --ink-2: rgba(251, 230, 160, 0.74) !important; --ink-3: rgba(251, 230, 160, 0.68) !important;
+  --label: #fbe6a0 !important; --label-2: rgba(251, 230, 160, 0.74) !important; --label-3: rgba(251, 230, 160, 0.68) !important;
+  --line: rgba(251, 230, 160, 0.14) !important; --line-strong: rgba(251, 230, 160, 0.26) !important; --separator: rgba(251, 230, 160, 0.16) !important;
+  --primary: #fbe6a0 !important; --primary-bg: #fbe6a0 !important; --primary-ink: #112f2c !important; --primary-soft: rgba(251, 230, 160, 0.14) !important;
+  --sheet-bg: rgba(36, 62, 53, 0.96) !important; --glass: rgba(36, 62, 53, 0.86) !important; --glass-strong: rgba(36, 62, 53, 0.94) !important; --glass-bg: rgba(36, 62, 53, 0.86) !important;
+  --klirr-tint: #fbe6a0 !important;
+}
+:root:not([data-theme="dark"]) {
+  --bg: #fbe6a0 !important; --surface: #efd994 !important; --surface-2: #e3cd8a !important; --fill: rgba(17, 47, 44, 0.1) !important; --fill-2: rgba(17, 47, 44, 0.16) !important; --fill-strong: rgba(17, 47, 44, 0.18) !important;
+  --ink: #112f2c !important; --ink-2: rgba(17, 47, 44, 0.78) !important; --ink-3: rgba(17, 47, 44, 0.74) !important;
+  --label: #112f2c !important; --label-2: rgba(17, 47, 44, 0.78) !important; --label-3: rgba(17, 47, 44, 0.74) !important;
+  --line: rgba(17, 47, 44, 0.14) !important; --line-strong: rgba(17, 47, 44, 0.26) !important; --separator: rgba(17, 47, 44, 0.16) !important;
+  --primary: #112f2c !important; --primary-bg: #112f2c !important; --primary-ink: #fbe6a0 !important; --primary-soft: rgba(17, 47, 44, 0.12) !important;
+  --sheet-bg: rgba(239, 217, 148, 0.97) !important; --glass: rgba(239, 217, 148, 0.9) !important; --glass-strong: rgba(239, 217, 148, 0.96) !important; --glass-bg: rgba(239, 217, 148, 0.9) !important;
+  --klirr-tint: #112f2c !important;
+}
+:root { --font: "Overused Grotesk", system-ui, sans-serif !important; --font-display: "Overused Grotesk", system-ui, sans-serif !important; --font-round: "Overused Grotesk", system-ui, sans-serif !important; --font-rounded: "Overused Grotesk", system-ui, sans-serif !important; }
+html, body, html[data-theme] body, :root[data-theme="dark"] body.ios, :root:not([data-theme="dark"]) body.ios { background: var(--bg) !important; }
+body { font-family: "Overused Grotesk", system-ui, sans-serif; }
+/* Laute Momente: Seitentitel in schweren Versalien */
+.topbar h1, .header h1, .title h1, h1.title, .app-title, header h1 { font-family: "Overused Grotesk", system-ui, sans-serif !important; font-weight: 900 !important; text-transform: uppercase; letter-spacing: -0.035em !important; line-height: 0.86 !important; }
+.klirr-back { color: var(--klirr-tint) !important; font-weight: 600; }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root[data-theme="dark"] :is(.glass, .toolbar, .bottombar__row, .toast, .sheet) { background: #243e35 !important; }
+  :root:not([data-theme="dark"]) :is(.glass, .toolbar, .bottombar__row, .toast, .sheet) { background: #efd994 !important; }
+}
+
+/* G4: Schrift auf Akzentflächen folgt der Akzentschrift (Flip 7 setzte fest Weiß) */
+.toast__btn, .modCard--x2[aria-pressed="true"], .badge--primary, .numCard.is-picked::after { color: var(--primary-ink) !important; }
+.dealerBtn[aria-pressed="true"] { background: var(--primary-bg) !important; color: var(--primary-ink) !important; border-color: transparent !important; }
+:root[data-theme="dark"] .seg button[aria-checked="true"], :root[data-theme="dark"] .tabs button[aria-selected="true"] { background: var(--primary-bg) !important; color: var(--primary-ink) !important; }
+/* Tic Tac Toe: X-Rot und Grün lesbar halten (funktionale Farben, nur aufgehellt bzw. abgedunkelt) */
+:root[data-theme="dark"] { --red: #f58e84 !important; }
+:root:not([data-theme="dark"]) { --red: #a72144 !important; --green: #1a7444 !important; --tint: #112f2c !important; }
+:root[data-theme="dark"] { --tint: #fbe6a0 !important; }
+.back-link, :root:not([data-theme="dark"]) .back-link { color: var(--klirr-tint) !important; }
