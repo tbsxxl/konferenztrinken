@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="darkreader-lock" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#0c1a3a" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f8f9fb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#112f2c" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fbe6a0" media="(prefers-color-scheme: light)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <title>Der Dümmste fliegt</title>
   <meta name="description" content="Quiz: klassisch mit Leben oder mit Abstimmung – auf einem Handy oder jeder auf seinem eigenen." />
-  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
   <link rel="preload" href="/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/app.css" />
   <style>
@@ -234,6 +234,52 @@
       #game .qtext { font-size: clamp(2.4rem, 3vw, 3.4rem); }
       #game .qanswer { font-size: 2.6rem; }
     }
+  </style>
+  <link rel="stylesheet" href="/klirr-g4.css" />
+  <style>
+  /* G4 Spiel: ruhige Flächen, Menschen in Kursive, „… ist dran“ gerufen; nur Wada-Kombination 166 */
+  body.dumm-play::before { display: none !important; }
+  .dp, .dp.out { background: var(--cell) !important; color: var(--label) !important; box-shadow: none !important; }
+  .dp::before { display: none !important; }
+  .dp .ini { display: none !important; }
+  .dp { grid-template-columns: minmax(0, 1fr) !important; padding: 10px 14px !important; transform: none !important; }
+  .dp b { font-family: var(--g-person) !important; font-style: italic; font-weight: 560 !important; font-size: 1.45rem !important; line-height: 1.1 !important; color: var(--person); }
+  .dp .meta { color: var(--secondary); opacity: 1 !important; }
+  .dp.now { background: var(--g-grenadine) !important; color: var(--g-slate) !important; }
+  .dp.now b, .dp.now .meta { color: var(--g-slate) !important; }
+  .dp.now::after { display: none !important; }
+  .dp.out b { color: var(--tertiary); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .dp.out::after { color: var(--secondary) !important; font-family: var(--g-loud) !important; }
+  .turn { background: transparent !important; box-shadow: none !important; padding: 6px 0 !important; color: var(--label) !important; }
+  .turn .ini { display: none !important; }
+  .turn b { font: 900 clamp(2.4rem, 11vw, 4.2rem)/0.86 var(--g-loud) !important; text-transform: uppercase; letter-spacing: -0.035em !important; color: var(--g-grenadine); }
+  .turn span { color: var(--secondary) !important; opacity: 1 !important; font-size: 0.95rem !important; margin-top: 6px !important; }
+  .qcard { background: var(--cell) !important; }
+  .qcat { background: var(--fill) !important; font-family: var(--g-loud) !important; font-weight: 700 !important; }
+  .qtext { font-family: var(--g-loud) !important; font-weight: 650 !important; letter-spacing: -0.01em !important; }
+  .qanswer small { color: var(--secondary) !important; }
+  .qanswer { background: var(--fill) !important; border: 0 !important; font-family: var(--g-loud) !important; font-weight: 800 !important; }
+  .judge button { border: 0; font-family: var(--g-loud) !important; font-weight: 900 !important; text-transform: uppercase; letter-spacing: -0.02em; box-shadow: none !important; }
+  .judge .right { background: var(--g-naples) !important; color: var(--g-slate) !important; }
+  .judge .wrong { background: var(--fill) !important; color: var(--label) !important; box-shadow: inset 0 0 0 2px var(--label) !important; }
+  .verdict { background: var(--cell) !important; color: var(--label) !important; box-shadow: none !important; }
+  .verdict b { font: 900 clamp(2rem, 9vw, 3rem)/0.9 var(--g-loud) !important; text-transform: uppercase; letter-spacing: -0.03em; }
+  .vote .grid button { background: var(--cell2) !important; color: var(--person) !important; font-family: var(--g-person) !important; font-style: italic; font-weight: 560 !important; box-shadow: none !important; }
+  .vote .grid button small { color: var(--secondary); font-family: var(--g-loud); font-style: normal; }
+  .bar i { background: var(--g-grenadine) !important; box-shadow: none !important; }
+  .fx { background: var(--g-grenadine) !important; color: var(--g-slate) !important; }
+  .winner { background: var(--g-grenadine) !important; color: var(--g-slate) !important; }
+  .winner .ini { background: var(--g-slate) !important; color: var(--g-grenadine) !important; }
+  .wheel-pin { border-top-color: var(--label) !important; }
+  .hist-row.ok .hist-mark, .hist-row.bad .hist-mark { color: var(--label) !important; }
+  @media (prefers-color-scheme: light) {
+    .dp.now { background: var(--g-slate) !important; }
+    .dp.now b, .dp.now .meta { color: var(--g-naples) !important; }
+    .turn b { color: var(--g-slate); }
+    .fx, .winner { background: var(--g-slate) !important; color: var(--g-naples) !important; }
+    .bar i { background: var(--g-slate) !important; }
+    .judge .right { background: var(--g-slate) !important; color: var(--g-naples) !important; }
+  }
   </style>
 </head>
 <body>
@@ -1012,7 +1058,7 @@
           el('button', { className: 'btn', textContent: `Ich bin ${voter.name}`, onclick: () => { localVoteOpen = true; renderAny(); } }));
       } else {
         box.append(el('h3', { textContent: 'Wer war der Dümmste?' }), el('p', { textContent: 'Deine Stimme ist geheim. Tipp oben auf einen Namen, um seine Antworten zu sehen' }),
-          voteGrid(voter.name, (t) => { localVoteOpen = false; castVote(voter.name, t); }), safeNote());
+          voteGrid(voter.name, (t) => { localVoteOpen = false; castVote(voter.name, t); }), ...[safeNote()].filter(Boolean));
       }
       return [box];
     }

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="darkreader-lock" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#0c1a3a" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f8f9fb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#112f2c" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fbe6a0" media="(prefers-color-scheme: light)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Klirr" />
@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <title>Klirr</title>
   <meta name="description" content="Klirr – Spiele für deine Runde: Quiz, Imposter, Zeig’s!, Tic Tac Toe und Punktezähler." />
-  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
   <link rel="stylesheet" href="/app.css" />
   <style>
     /* Hub im Stil von Apple Music: große Titel, Cover-Kacheln, schlichte Listen, Glas-Kapsel für „Läuft gerade“ */
@@ -199,6 +199,45 @@
     .links .chev { font-size: 1.5rem; }
     .shelf-title { margin-top: 32px; }
   </style>
+  <link rel="stylesheet" href="/klirr-g4.css" />
+  <style>
+
+  /* G4 Hub: die Spiele werden gerufen – schwere Versalien, Versatz links / eingerückt; Menschen in Kursive */
+  .brand { display: flex; align-items: center; gap: 12px; margin: 8px 0 0; }
+  .brand-mark { width: 40px; height: 40px; border-radius: 10px; flex: none; }
+  /* Logo in G4-Farben – nur per CSS umgefärbt, das eingebettete SVG bleibt unverändert */
+  .brand-mark { box-shadow: none !important; }
+  .brand-mark svg rect { fill: #112f2c; }
+  .brand-mark svg > circle, .brand-mark svg > g.bm-move:not(.bm-perls) > circle { fill: #fbe6a0; fill-opacity: 0.22; }
+  .brand-mark .bm-lens circle { fill: #f48067; }
+  .brand-mark .bm-perls { fill: rgba(251, 230, 160, 0.35) !important; }
+  .brand-mark[data-on="true"] .bm-perls { fill: #f48067 !important; }
+  .wordmark { font: 800 1.55rem/1 var(--g-loud) !important; text-transform: none !important; letter-spacing: -0.01em !important; margin: 0 !important; }
+  .hero-sub { margin: 6px 0 28px 52px !important; font-weight: 300; font-size: 1.02rem; color: var(--secondary); }
+  .shout { list-style: none; margin: 0 -2px; padding: 0; }
+  .shout li { font: 900 clamp(3rem, 14.5vw, 6.5rem)/0.82 var(--g-loud); text-transform: uppercase; letter-spacing: -0.035em; hyphens: manual; overflow-wrap: break-word; }
+  :root[data-drink="on"] .shout li:nth-child(even), :root:not([data-drink="on"]) .shout li:nth-child(even of :not(.drink-only)) { margin-left: 18vw; }
+  .shout a.gm { display: inline-block; padding: 0.05em 0; color: var(--label); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: color 0.15s; }
+  .shout a.gm:active, .shout a.gm:hover { color: var(--person); }
+  .shout .live { font-size: 0.3em; vertical-align: 0.95em; margin-left: 0.15em; letter-spacing: 0; text-transform: none; }
+  #games li { animation: kl-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+  @media (prefers-reduced-motion: reduce) { #games li { animation: none; } }
+  .shelf-title { font: 900 1.9rem/0.9 var(--g-loud) !important; text-transform: uppercase; letter-spacing: -0.03em; margin: 44px 0 10px !important; }
+  .shelf-title span { font-weight: 300; color: var(--secondary); }
+  /* Mitspieler: nur Namen, in der Kursive */
+  .rows .prow { grid-template-columns: minmax(0, 1fr) 44px !important; min-height: 56px; gap: 8px; }
+  .rows .prow .av { display: none; }
+  .rows .prow b { font-family: var(--g-person); font-style: italic; font-weight: 560; font-size: 1.9rem; line-height: 1.1; color: var(--person); }
+  .rows .prow + .prow::before { left: 0 !important; border-top-color: var(--sep) !important; }
+  .rows .prow button { color: var(--secondary); }
+  .rows .prow.add input { font-size: 1.1rem; color: var(--label); }
+  .rows .prow.add input::placeholder { color: var(--secondary); }
+  .foot { color: var(--secondary); }
+  .links .prow { color: var(--label); }
+  .links .ico svg { stroke: var(--person) !important; }
+  .links .prow small { color: var(--secondary); }
+  footer { color: var(--secondary); }
+  </style>
 </head>
 <body>
 <main>
@@ -226,72 +265,18 @@
   </div>
   <p class="hero-sub" id="heroSub">Spiele für deine Runde</p>
 
-  <div class="covers" aria-label="Spiele">
-    <a class="cover-card drink-only" href="/konferenz.html">
-      <div class="cover art-konf">
-        <span class="badge-live" id="liveKonferenz" hidden>Läuft</span>
-        <svg class="ball" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="5"/><path d="M50 30 L66 42 L60 61 L40 61 L34 42 Z" fill="#fff"/></svg>
-        <div class="scoreboard" aria-hidden="true"><span class="team"><svg class="shield" viewBox="0 0 24 28"><path d="M12 1.5 L22 5 V13 C22 20 17.5 24.5 12 26.5 C6.5 24.5 2 20 2 13 V5 Z"/></svg></span><span class="score">2:1</span><span class="team"><svg class="shield alt" viewBox="0 0 24 28"><path d="M12 1.5 L22 5 V13 C22 20 17.5 24.5 12 26.5 C6.5 24.5 2 20 2 13 V5 Z"/></svg></span><span class="min">67'</span></div>
-      </div>
-      <b>Konferenz&shy;trinken</b>
-    </a>
-    <a class="cover-card" href="/dumm.html">
-      <div class="cover art-dumm">
-        <span class="badge-live" id="liveDumm" hidden>Läuft</span>
-        <span class="spark" style="left:16%;top:18%" aria-hidden="true">✦</span><span class="spark" style="right:18%;top:30%;font-size:1rem" aria-hidden="true">✦</span>
-        <span class="q" aria-hidden="true">?</span>
-        <span class="hearts" aria-hidden="true">♥♥♡</span>
-      </div>
-      <b>Der Dümmste fliegt</b>
-    </a>
-    <a class="cover-card" href="/quizwand.html">
-      <div class="cover art-wand">
-        <span class="badge-live" id="liveWand" hidden>Läuft</span>
-        <div class="wand" aria-hidden="true"><span class="a"></span><span>100</span><span>100</span><span>200</span><span class="on">200</span><span class="b"></span><span>300</span><span>300</span><span>300</span></div>
-      </div>
-      <b>Quizwand</b>
-    </a>
-    <a class="cover-card" href="/imposter.html">
-      <div class="cover art-imp">
-        <span class="badge-live" id="liveImp" hidden>Läuft</span>
-        <div class="imp" aria-hidden="true"><span class="pa"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="4.3"/><path d="M3.8 21.5c0-4.6 3.7-7.6 8.2-7.6s8.2 3 8.2 7.6z"/></svg></span><span class="pq">?</span><span class="pa"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="4.3"/><path d="M3.8 21.5c0-4.6 3.7-7.6 8.2-7.6s8.2 3 8.2 7.6z"/></svg></span></div>
-      </div>
-      <b>Imposter</b>
-    </a>
-    <a class="cover-card" href="/zeigs.html">
-      <div class="cover art-zeigs">
-        <span class="badge-live" id="liveZeigs" hidden>Läuft</span>
-        <svg class="zg" viewBox="0 0 100 100" aria-hidden="true">
-          <path class="bubble" d="M18 22h52a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10H42l-14 12v-12H18A10 10 0 0 1 8 58V32a10 10 0 0 1 10-10z"/>
-          <circle cx="29" cy="45" r="4.5"/><circle cx="44" cy="45" r="4.5"/><circle cx="59" cy="45" r="4.5"/>
-          <g class="pen" transform="rotate(40 72 66)"><rect x="66" y="40" width="12" height="40" rx="3"/><path d="M66 80h12l-6 11z"/></g>
-        </svg>
-      </div>
-      <b>Zeig’s!</b>
-    </a>
-    <a class="cover-card" href="/tictactoe/">
-      <div class="cover art-ttt">
-        <span class="badge-live" id="liveTtt" hidden>Läuft</span>
-        <div class="ttt" aria-hidden="true"><span class="pa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="4.3"/><path d="M3.8 21.5c0-4.6 3.7-7.6 8.2-7.6s8.2 3 8.2 7.6z"/></svg></span><span></span><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="4.3"/><path d="M3.8 21.5c0-4.6 3.7-7.6 8.2-7.6s8.2 3 8.2 7.6z"/></svg></span><span></span><span class="pa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="4.3"/><path d="M3.8 21.5c0-4.6 3.7-7.6 8.2-7.6s8.2 3 8.2 7.6z"/></svg></span><span></span><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="4.3"/><path d="M3.8 21.5c0-4.6 3.7-7.6 8.2-7.6s8.2 3 8.2 7.6z"/></svg></span><span></span><span class="pa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="4.3"/><path d="M3.8 21.5c0-4.6 3.7-7.6 8.2-7.6s8.2 3 8.2 7.6z"/></svg></span></div>
-      </div>
-      <b>Tic Tac Toe</b>
-    </a>
-    <a class="cover-card" href="/wizard/">
-      <div class="cover art-wiz">
-        <span class="badge-live" id="liveWizard" hidden>Läuft</span>
-        <span class="spark" style="left:14%;top:16%" aria-hidden="true">✦</span><span class="spark" style="right:16%;top:24%;font-size:8cqw" aria-hidden="true">✦</span>
-        <div class="fan" aria-hidden="true"><i></i><i></i><b>✦</b></div>
-      </div>
-      <b>Wizard</b>
-    </a>
-    <a class="cover-card" href="/flip7/">
-      <div class="cover art-flip">
-        <span class="badge-live" id="liveFlip" hidden>Läuft</span>
-        <div class="flip" aria-hidden="true"><i></i><b>7</b></div>
-      </div>
-      <b>Flip 7</b>
-    </a>
-  </div>
+  <section aria-label="Spiele">
+  <ul class="shout" id="games">
+    <li class="drink-only"><a class="gm" href="/konferenz.html"><span class="name">Konferenz&shy;trinken</span> <span class="live g-person" id="liveKonferenz" hidden>läuft</span></a></li>
+    <li class=""><a class="gm" href="/dumm.html"><span class="name">Der Dümmste fliegt</span> <span class="live g-person" id="liveDumm" hidden>läuft</span></a></li>
+    <li class=""><a class="gm" href="/quizwand.html"><span class="name">Quizwand</span> <span class="live g-person" id="liveWand" hidden>läuft</span></a></li>
+    <li class=""><a class="gm" href="/imposter.html"><span class="name">Imposter</span> <span class="live g-person" id="liveImp" hidden>läuft</span></a></li>
+    <li class=""><a class="gm" href="/zeigs.html"><span class="name">Zeig’s!</span> <span class="live g-person" id="liveZeigs" hidden>läuft</span></a></li>
+    <li class=""><a class="gm" href="/tictactoe/"><span class="name">Tic Tac Toe</span> <span class="live g-person" id="liveTtt" hidden>läuft</span></a></li>
+    <li class=""><a class="gm" href="/wizard/"><span class="name">Wizard</span> <span class="live g-person" id="liveWizard" hidden>läuft</span></a></li>
+    <li class=""><a class="gm" href="/flip7/"><span class="name">Flip 7</span> <span class="live g-person" id="liveFlip" hidden>läuft</span></a></li>
+  </ul>
+  </section>
 
   <h2 class="shelf-title">Mitspieler <span id="count"></span></h2>
   <div class="list rows" id="players" style="padding: 0 6px 0 14px"></div>
@@ -424,7 +409,7 @@
 
   // Bereits installiert? Dann keinen Installationshinweis zeigen.
   if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) $('installRow').hidden = true;
-  document.querySelectorAll('.cover-card').forEach((c, i) => c.style.setProperty('--i', i));
+  document.querySelectorAll('#games li').forEach((c, i) => c.style.setProperty('--i', i));
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('/sw.js').catch(() => {});
 </script>
 </body>

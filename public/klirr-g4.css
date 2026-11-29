@@ -1,0 +1,91 @@
+/* Klirr G4 – festgelegte Richtung (ROUND-2-CONTEXT.md).
+   Farben: nur Sanzo Wada Kombination 166 – Deep Slate Green, Naples Yellow, Grenadine Pink.
+   Schrift: Overused Grotesk (laut und ruhig), Junicode Kursive (Menschen). Beide SIL OFL 1.1.
+   Wird als letztes Stylesheet geladen. */
+
+@font-face { font-family: "Overused Grotesk"; src: url(/fonts/overused-grotesk-vf.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Junicode"; src: url(/fonts/junicode-italic-vf.woff2) format("woff2"); font-weight: 300 700; font-style: italic; font-stretch: 75% 125%; font-display: swap; }
+
+:root {
+  --g-slate: #112f2c;      /* Deep Slate Green – Grund */
+  --g-naples: #fbe6a0;     /* Naples Yellow – Versalien, Text, Bedienung */
+  --g-grenadine: #f48067;  /* Grenadine Pink – Menschen (Kursive), „… ist dran“ */
+  --g-surface: #243e35;    /* Slate + 8 % Naples */
+  --g-surface-2: #32493c;  /* Slate + 14 % Naples */
+  --g-loud: "Overused Grotesk", system-ui, sans-serif;
+  --g-person: "Junicode", Georgia, serif;
+
+  --night: var(--g-slate); --night-deep: var(--g-slate); --bg: var(--g-slate);
+  --cell: var(--g-surface); --cell2: var(--g-surface-2);
+  --label: var(--g-naples);
+  --secondary: rgba(251, 230, 160, 0.74);
+  --tertiary: rgba(251, 230, 160, 0.48);
+  --sep: rgba(251, 230, 160, 0.16);
+  --fill: rgba(251, 230, 160, 0.12);
+  --accent: var(--g-naples); --accent-fill: var(--g-naples); --accent-ink: var(--g-slate);
+  --tint: var(--g-naples); --accent-text: var(--g-naples);
+  --amber: var(--g-grenadine); --amber-ink: var(--g-grenadine); --violet: var(--g-grenadine);
+  --person: var(--g-grenadine);
+  --focus: var(--g-naples);
+  --display: var(--g-loud);
+}
+/* Karten und Listen setzen in app.css eigene Textfarben – hier auf G4 zurückholen */
+.list, .empty, .game, .ticker, .todo, .surface, .sheet, .qcard {
+  --label: var(--g-naples); --secondary: rgba(251, 230, 160, 0.74); --tertiary: rgba(251, 230, 160, 0.48);
+  --sep: rgba(251, 230, 160, 0.16); --fill: rgba(251, 230, 160, 0.12);
+}
+/* Heller Modus (Vorschlag): Grund Naples, Schrift Slate. Grenadine trägt auf Naples keine Schrift (2,1:1). */
+@media (prefers-color-scheme: light) {
+  :root {
+    --night: var(--g-naples); --night-deep: var(--g-naples); --bg: var(--g-naples);
+    --cell: #efd994; --cell2: #e3cd8a;   /* Naples + 6 % / 12 % Slate */
+    --label: var(--g-slate);
+    --secondary: rgba(17, 47, 44, 0.78); --tertiary: rgba(17, 47, 44, 0.52);
+    --sep: rgba(17, 47, 44, 0.18); --fill: rgba(17, 47, 44, 0.1);
+    --accent: var(--g-slate); --accent-fill: var(--g-slate); --accent-ink: var(--g-naples);
+    --tint: var(--g-slate); --accent-text: var(--g-slate);
+    --amber: var(--g-slate); --amber-ink: var(--g-slate); --violet: var(--g-slate);
+    --person: var(--g-slate);
+    --focus: var(--g-slate);
+  }
+  .list, .empty, .game, .ticker, .todo, .surface, .sheet, .qcard {
+    --label: var(--g-slate); --secondary: rgba(17, 47, 44, 0.78); --tertiary: rgba(17, 47, 44, 0.52);
+    --sep: rgba(17, 47, 44, 0.18); --fill: rgba(17, 47, 44, 0.1);
+  }
+}
+
+/* Flacher Grund, keine Verläufe */
+html, body { background: var(--bg) !important; }
+body { color: var(--label); font-family: var(--g-loud); font-weight: 450; letter-spacing: 0; }
+::selection { background: var(--g-grenadine); color: var(--g-slate); }
+
+/* Laute Momente: schwere Versalien, enge Zeilen */
+.lt h1, .hero-title, .g-shout { font-family: var(--g-loud); font-weight: 900; text-transform: uppercase; letter-spacing: -0.035em; line-height: 0.82; }
+.lt h1 { font-size: clamp(2.6rem, 12vw, 4.6rem); }
+/* Unterzeile steht unter dem Titel, nicht darüber */
+.lt > div { display: flex; flex-direction: column-reverse; gap: 8px; }
+.eyebrow { font-family: var(--g-loud); font-weight: 500; font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--secondary); margin: 0; }
+
+/* Menschen: Kursive in der Personenfarbe */
+.g-person { font-family: var(--g-person); font-style: italic; font-weight: 560; color: var(--person); letter-spacing: 0; text-transform: none; }
+
+/* Bedienung bleibt ruhig und vertraut */
+.btn { font-family: var(--g-loud); font-weight: 700; letter-spacing: 0; text-transform: none; border-radius: 999px; }
+.btn:not(.ghost) { background: var(--accent-fill); color: var(--accent-ink); }
+.btn.ghost { background: var(--fill); color: var(--label); }
+.list, .surface { background: var(--cell); }
+.sec { font-family: var(--g-loud); font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; font-size: 1.5rem; line-height: 0.9; }
+.seg button[aria-pressed="true"] { background: var(--accent-fill) !important; color: var(--accent-ink) !important; box-shadow: none !important; }
+input, select, textarea, button { font-family: inherit; }
+.switch:checked { background: var(--g-grenadine); }
+@media (prefers-color-scheme: light) { .switch:checked { background: var(--g-slate); } }
+.back-link { color: var(--label); font-weight: 600; }
+.glass { background: rgba(36, 62, 53, 0.86) !important; border-color: rgba(251, 230, 160, 0.14) !important; }
+@media (prefers-color-scheme: light) { .glass { background: rgba(239, 217, 148, 0.92) !important; border-color: rgba(17, 47, 44, 0.12) !important; } }
+:focus-visible { outline: 3px solid var(--focus) !important; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* Hinweise und Rückgängig-Leiste (klirr.js) in G4 */
+.kl-note, .kl-undo { background: rgba(36, 62, 53, 0.95) !important; color: var(--g-naples) !important; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important; font-family: var(--g-loud) !important; }
+@media (prefers-color-scheme: light) { .kl-note, .kl-undo { background: rgba(17, 47, 44, 0.95) !important; color: var(--g-naples) !important; } }
+.kl-undo button { color: var(--g-grenadine) !important; background: rgba(251, 230, 160, 0.12) !important; }

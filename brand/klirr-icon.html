@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Klirr App-Icon (G4)</title>
+<style>
+  /* Quelle des App-Icons, Richtung G4 (ROUND-2-CONTEXT.md). Gleiche Geometrie wie das bisherige Linsen-Logo,
+     Farben nur aus Sanzo Wada Kombination 166. Export: 1024 × 1024 PNG, daraus 512/192/180. */
+  html, body { margin: 0; background: #112f2c; }
+  .icon { position: relative; width: 1024px; height: 1024px; background: #112f2c; overflow: hidden; }
+  .lens { position: absolute; border-radius: 50%; }
+  /* große Linse: Mittelpunkt (450, 585), Radius 260 */
+  .big { left: 190px; top: 325px; width: 520px; height: 520px; background: rgba(251, 230, 160, 0.22); overflow: hidden; }
+  /* kleine Linse: Mittelpunkt (623, 412), Radius 161 */
+  .small { left: 462px; top: 251px; width: 322px; height: 322px; background: rgba(251, 230, 160, 0.22); }
+  /* Schnittmenge: die kleine Linse, beschnitten von der großen – Grenadine Pink */
+  .cut { position: absolute; left: 272px; top: -74px; width: 322px; height: 322px; border-radius: 50%; background: #f48067; }
+  /* Perlen: (789, 246) r 44 und (878, 157) r 22 */
+  .p1 { left: 745px; top: 202px; width: 88px; height: 88px; background: #f48067; }
+  .p2 { left: 856px; top: 135px; width: 44px; height: 44px; background: #f48067; opacity: 0.75; }
+</style>
+</head>
+<body>
+<div class="icon" role="img" aria-label="Klirr">
+  <div class="lens small"></div>
+  <div class="lens big"><div class="cut"></div></div>
+  <div class="lens p1"></div>
+  <div class="lens p2"></div>
+</div>
+</body>
+</html>
