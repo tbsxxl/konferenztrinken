@@ -172,3 +172,13 @@ input, select, textarea, button { font-family: inherit; }
 /* Konferenztrinken: Rot/Grün als Schrift */
 :root { --red: #a72144; --green: #155c37; }
 @media (prefers-color-scheme: dark) { :root { --red: #f58e84; --green: #c7d14f; } }
+
+/* Knopfleiste unten (Dümmste, Quizwand, Imposter, Zeig’s): Grund statt altem Nachtblau */
+.cta-bar { background: linear-gradient(rgba(17, 47, 44, 0), var(--g-slate) 32%) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.cta-bar .btn.ghost { background: var(--cell) !important; color: var(--label) !important; border: 0 !important; }
+@media (prefers-color-scheme: light) { .cta-bar { background: linear-gradient(rgba(251, 230, 160, 0), var(--g-naples) 32%) !important; } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .glass, .nowplaying, .cta-bar, .tabbar, .kl-undo, .sheet { background: var(--g-slate) !important; } }
+@media (prefers-color-scheme: light) and (prefers-reduced-transparency: reduce), (prefers-color-scheme: light) and (prefers-contrast: more) { .glass, .nowplaying, .cta-bar, .tabbar, .sheet { background: var(--g-naples) !important; } }
+/* „Alle spielen einzeln“: neutrale Fläche statt Mischton aus Akzentfarbe */
+.team[style*="var(--accent)"] { background: var(--cell2) !important; box-shadow: none !important; }
+.team[style*="var(--accent)"] > b { color: var(--label) !important; }
