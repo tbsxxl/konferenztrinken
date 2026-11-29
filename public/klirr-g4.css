@@ -88,7 +88,7 @@ input, select, textarea, button { font-family: inherit; }
 /* Hinweise und Rückgängig-Leiste (klirr.js) in G4 */
 .kl-note, .kl-undo { background: rgba(36, 62, 53, 0.95) !important; color: var(--g-naples) !important; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important; font-family: var(--g-loud) !important; }
 @media (prefers-color-scheme: light) { .kl-note, .kl-undo { background: rgba(17, 47, 44, 0.95) !important; color: var(--g-naples) !important; } }
-.kl-undo button { color: var(--g-grenadine) !important; background: rgba(251, 230, 160, 0.12) !important; }
+.kl-undo button { color: var(--g-slate) !important; background: var(--g-grenadine) !important; }
 
 /* ---------- Spielfarben (G4, wieder geöffnet wegen Bedienbarkeit – siehe ROUND-2-CONTEXT.md) ----------
    Grund, Schrift und laute Versalien bleiben G4. Farbe kehrt zurück, wo sie Information trägt:
@@ -96,7 +96,7 @@ input, select, textarea, button { font-family: inherit; }
    schiefergrüner Schrift (≥ 4,5:1) und heben sich vom Grund ab. */
 :root { --ok: #c7d14f; --bad: #f58e84; }       /* Light Green Yellow / Coral Red */
 [style*="--c:"] { color: var(--g-slate) !important; }
-[style*="--c:"] .meta, [style*="--c:"] small { color: rgba(17, 47, 44, 0.82) !important; }
+[style*="--c:"] .meta, [style*="--c:"] small { color: var(--g-slate) !important; opacity: 1 !important; }
 @media (prefers-color-scheme: light) { [style*="--c:"] { box-shadow: inset 0 0 0 1.5px rgba(17, 47, 44, 0.22) !important; } }
 
 /* Richtig / Falsch */
@@ -157,3 +157,18 @@ input, select, textarea, button { font-family: inherit; }
 .bar, .p, .turn, .board .t { box-shadow: none !important; }
 .qv .stepper2 button { background: rgba(17, 47, 44, 0.22) !important; color: inherit !important; }
 @media (prefers-color-scheme: light) { .qv .stepper2 button { background: rgba(17, 47, 44, 0.12) !important; } }
+
+/* Kontrastprüfung (alle Seiten, hell und dunkel): letzte Lücken */
+/* Quizwand-Finale: Einsatz-Knöpfe auf Spielerfarben mit Slate-Schrift */
+.bet { color: var(--g-slate) !important; }
+.bet .ctl button { background: rgba(251, 230, 160, 0.55) !important; color: var(--g-slate) !important; }
+.bet .ctl button[aria-pressed="true"].y { background: var(--ok) !important; box-shadow: 0 0 0 2px var(--g-slate) !important; }
+.bet .ctl button[aria-pressed="true"].n { background: var(--bad) !important; box-shadow: 0 0 0 2px var(--g-slate) !important; }
+/* Quizwand: Antwortfeld */
+.qv-a small { opacity: 1 !important; }
+@media (prefers-color-scheme: light) { .qv-a { background: rgba(251, 230, 160, 0.5) !important; } }
+/* Imposter: Tipp auf der Grenadine-Karte */
+.card .tip { background: rgba(251, 230, 160, 0.55) !important; color: var(--g-slate) !important; }
+/* Konferenztrinken: Rot/Grün als Schrift */
+:root { --red: #a72144; --green: #155c37; }
+@media (prefers-color-scheme: dark) { :root { --red: #f58e84; --green: #c7d14f; } }
