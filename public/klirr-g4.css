@@ -90,58 +90,70 @@ input, select, textarea, button { font-family: inherit; }
 @media (prefers-color-scheme: light) { .kl-note, .kl-undo { background: rgba(17, 47, 44, 0.95) !important; color: var(--g-naples) !important; } }
 .kl-undo button { color: var(--g-grenadine) !important; background: rgba(251, 230, 160, 0.12) !important; }
 
-/* ---------- Farbträger aus dem HTML (Spieler-, Team-, Spaltenfarben) ----------
-   G4: Menschen erkennt man an der Kursive, nicht an einer eigenen Farbe. Alles, was seine Farbe
-   inline als --c / --k / --p / --sc mitbringt, wird ruhige G4-Fläche mit G4-Schrift. */
-[style*="--c:"], [style*="--k:"] { --c: var(--cell2) !important; --k: var(--cell2) !important; color: var(--label) !important; }
-[style*="--p:"] { --p: var(--g-grenadine) !important; }
-.spark { --sc: var(--g-grenadine) !important; }
+/* ---------- Spielfarben (G4, wieder geöffnet wegen Bedienbarkeit – siehe ROUND-2-CONTEXT.md) ----------
+   Grund, Schrift und laute Versalien bleiben G4. Farbe kehrt zurück, wo sie Information trägt:
+   Spieler, Teams, Quizwand-Spalten, Richtig/Falsch. Alle Spielfarben sind helle Wada-Töne mit
+   schiefergrüner Schrift (≥ 4,5:1) und heben sich vom Grund ab. */
+:root { --ok: #c7d14f; --bad: #f58e84; }       /* Light Green Yellow / Coral Red */
+[style*="--c:"] { color: var(--g-slate) !important; }
+[style*="--c:"] .meta, [style*="--c:"] small { color: rgba(17, 47, 44, 0.82) !important; }
+@media (prefers-color-scheme: light) { [style*="--c:"] { box-shadow: inset 0 0 0 1.5px rgba(17, 47, 44, 0.22) !important; } }
 
-/* Richtig / Falsch: Füllung und Beschriftung statt Grün und Rot */
-.judge .yes, .judge .right, .guess .yes { background: var(--accent-fill) !important; color: var(--accent-ink) !important; box-shadow: none !important; }
-.judge .no, .judge .wrong, .guess .no { background: transparent !important; color: var(--label) !important; box-shadow: inset 0 0 0 2px var(--label) !important; }
+/* Richtig / Falsch */
+.judge .yes, .judge .right, .guess .yes { background: var(--ok) !important; color: var(--g-slate) !important; box-shadow: none !important; }
+.judge .no, .judge .wrong, .guess .no { background: var(--bad) !important; color: var(--g-slate) !important; box-shadow: none !important; }
 .judge button, .guess button { font-family: var(--g-loud) !important; font-weight: 900 !important; text-transform: uppercase; letter-spacing: -0.02em; }
 
-/* Quizwand */
-.wt { background: var(--cell2) !important; color: var(--label) !important; box-shadow: none !important; font-family: var(--g-loud) !important; font-weight: 900 !important; letter-spacing: -0.03em; }
+/* Quizwand: Spalten gedämpft in ihrer Farbe, geholte Felder voll in der Spielerfarbe */
+.wt { background: color-mix(in srgb, var(--k) 26%, var(--g-slate)) !important; color: var(--g-naples) !important; box-shadow: none !important; font-family: var(--g-loud) !important; font-weight: 900 !important; letter-spacing: -0.03em; }
 .wt.done.none { background: transparent !important; box-shadow: inset 0 0 0 1.5px var(--sep) !important; }
-.wt.done.won { background: var(--g-grenadine) !important; color: var(--g-slate) !important; }
+.wt.done.won { background: var(--p) !important; color: var(--g-slate) !important; }
 .wt.done.won::before { font-family: var(--g-person); font-style: italic; text-transform: none; }
-.wh { background: transparent !important; font-family: var(--g-loud) !important; font-weight: 900 !important; text-transform: uppercase; letter-spacing: -0.02em; }
-.qv { background: var(--g-slate) !important; color: var(--g-naples) !important; }
-@media (prefers-color-scheme: light) { .qv { background: var(--g-naples) !important; color: var(--g-slate) !important; } }
-.qv .buzz button, .qv .who button { background: var(--cell2) !important; color: var(--person) !important; font-family: var(--g-person) !important; font-style: italic; font-weight: 560 !important; font-size: 1.5rem !important; box-shadow: none !important; }
+.wh { background: transparent !important; color: var(--k) !important; font-family: var(--g-loud) !important; font-weight: 900 !important; text-transform: uppercase; letter-spacing: -0.02em; }
+@media (prefers-color-scheme: light) {
+  .wt { background: color-mix(in srgb, var(--k) 55%, var(--g-naples)) !important; color: var(--g-slate) !important; box-shadow: inset 0 0 0 1.5px rgba(17, 47, 44, 0.18) !important; }
+  .wh { color: var(--g-slate) !important; }
+}
+.qv { background: color-mix(in srgb, var(--k) 22%, var(--g-slate)) !important; color: var(--g-naples) !important; }
+.qv .cat { background: var(--k) !important; color: var(--g-slate) !important; }
+@media (prefers-color-scheme: light) { .qv { background: color-mix(in srgb, var(--k) 40%, var(--g-naples)) !important; color: var(--g-slate) !important; } }
+.qv .buzz button, .qv .who button { color: var(--g-slate) !important; font-family: var(--g-person) !important; font-style: italic; font-weight: 600 !important; font-size: 1.5rem !important; box-shadow: none !important; }
 .qv .main { background: var(--accent-fill) !important; color: var(--accent-ink) !important; }
-.qv .soft { background: var(--fill) !important; color: var(--label) !important; }
+.qv .soft { background: var(--fill) !important; color: inherit !important; }
 .qv-q, .qv .res b { font-family: var(--g-loud) !important; }
 .qv .res b, .winner b { font-weight: 900 !important; text-transform: uppercase; letter-spacing: -0.03em; }
-.sc { background: var(--cell) !important; box-shadow: none !important; }
-.sc small { font-family: var(--g-person); font-style: italic; font-weight: 560; font-size: 1.05rem !important; color: var(--person); }
+.sc { box-shadow: none !important; }
+.sc small { font-family: var(--g-person); font-style: italic; font-weight: 600; font-size: 1.05rem !important; }
 .sc b { font-family: var(--g-loud) !important; font-weight: 900 !important; }
-.sc.pick { background: var(--g-grenadine) !important; color: var(--g-slate) !important; transform: none !important; }
-.sc.pick small, .sc.pick b { color: var(--g-slate) !important; }
-@media (prefers-color-scheme: light) { .sc.pick { background: var(--g-slate) !important; color: var(--g-naples) !important; } .sc.pick small, .sc.pick b { color: var(--g-naples) !important; } }
+.sc.pick, .dp.now { outline: 3px solid var(--g-naples); outline-offset: 2px; transform: translateY(-3px); }
+@media (prefers-color-scheme: light) { .sc.pick, .dp.now { outline-color: var(--g-slate); } }
 .sc.pick::after { display: none !important; }
 
-/* Teams und Namen-Pillen (Zeig’s!, Quizwand, Konferenz) */
-.team { background: var(--cell2) !important; box-shadow: none !important; }
-.team .who span, .prow .av, .roster .chip { background: transparent !important; color: var(--person) !important; font-family: var(--g-person); font-style: italic; font-weight: 560; padding-left: 0 !important; }
-
-/* Zeig’s!: Zugkarte – der Moment, in dem jemand dran ist */
-.turnbox { background: var(--g-grenadine) !important; color: var(--g-slate) !important; box-shadow: none !important; }
+/* Teams und Namens-Chips in ihrer Farbe, Namen kursiv */
+.team { background: color-mix(in srgb, var(--c) 30%, var(--g-slate)) !important; color: var(--g-naples) !important; box-shadow: none !important; }
+.team b { color: var(--g-naples) !important; }
+.team .who span { background: var(--c); color: var(--g-slate) !important; font-family: var(--g-person); font-style: italic; font-weight: 600; }
+@media (prefers-color-scheme: light) { .team { background: color-mix(in srgb, var(--c) 45%, var(--g-naples)) !important; color: var(--g-slate) !important; } .team b { color: var(--g-slate) !important; } }
+.rchip { color: var(--g-slate) !important; font-family: var(--g-person); font-style: italic; font-weight: 600; }
+.rchip .ini { background: rgba(17, 47, 44, 0.16) !important; color: var(--g-slate) !important; font-family: var(--g-loud); font-style: normal; }
+.turnbox { color: var(--g-slate) !important; box-shadow: none !important; }
 .turnbox b { font-family: var(--g-loud) !important; font-weight: 900 !important; text-transform: uppercase; letter-spacing: -0.03em; }
-@media (prefers-color-scheme: light) { .turnbox { background: var(--g-slate) !important; color: var(--g-naples) !important; } }
 
-/* Imposter: geheime Karte – gleich für alle Rollen */
+/* Imposter: geheime Karte – bewusst gleich für alle Rollen, sonst verrät die Farbe die Rolle */
 .card { background: var(--g-grenadine) !important; color: var(--g-slate) !important; box-shadow: none !important; }
 @media (prefers-color-scheme: light) { .card { background: var(--g-slate) !important; color: var(--g-naples) !important; } }
 
 /* TV: Verbinden */
 .join button { background: var(--accent-fill) !important; color: var(--accent-ink) !important; }
-@media (prefers-color-scheme: light) { .wt.done.won { background: var(--g-slate) !important; color: var(--g-naples) !important; } .turn b { color: var(--g-slate); } }
+@media (prefers-color-scheme: light) { .turn b { color: var(--g-slate); } }
 
-/* Kleine Namen: Kursive bleibt, Farbe Naples (Grenadine nur ab großer Schrift auf der helleren Fläche) */
-.team .who span, .team .who small { color: var(--label) !important; }
-/* Namens-Chips: Initiale ruhig auf Füllung, Name in Kursive */
-.rchip { background: var(--cell2) !important; color: var(--label) !important; }
-.rchip .ini { background: var(--fill) !important; color: var(--label) !important; }
+/* Zeig’s!: Punktetafel liegt auf der Fläche – Schrift bleibt G4, die Teamfarbe zeigt der Punkt und der Balken */
+.board .t { color: var(--label) !important; }
+.board .t small { color: var(--secondary) !important; }
+/* Farbträger ohne farbigen Hintergrund: Schrift bleibt G4 (Abstimmungsbalken, Konferenz-Spielerkarte unterhalb der Kopfzeile) */
+.bar { color: var(--label) !important; }
+.p { color: var(--label) !important; }
+.p .row-main { color: var(--g-slate) !important; }
+.bar, .p, .turn, .board .t { box-shadow: none !important; }
+.qv .stepper2 button { background: rgba(17, 47, 44, 0.22) !important; color: inherit !important; }
+@media (prefers-color-scheme: light) { .qv .stepper2 button { background: rgba(17, 47, 44, 0.12) !important; } }

@@ -68,4 +68,5 @@ Gerufene Listen abwechselnd bündig und 18vw eingerückt; Unterzeile unter dem T
 ## Do's and Don'ts
 
 - Do: Menschen immer in Kursive; „… ist dran“ als einzige Grenadine-Fläche.
-- Don't: Spielerfarben auf Klirr-Seiten, Grün/Rot für Richtig/Falsch, Verläufe, farbige Schatten, neues SVG.
+- Do: in Spielen die festgelegten hellen Wada-Spielfarben mit Slate-Schrift; Richtig Light Green Yellow, Falsch Coral Red.
+- Don't: andere Spielfarben, weiße Schrift auf Spielfarben, Verläufe, farbige Schatten, neues SVG.

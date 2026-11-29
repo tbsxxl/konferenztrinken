@@ -71,3 +71,22 @@ nicht mehr eingebunden.
 **Eingefroren:** diese Datei, `STYLEGUIDE.html`, `public/klirr-g4.css`, der G4-Block in `public/klirr-game.css`.
 Wieder geöffnet wird die Richtung nur bei neuer Evidenz, Barrierefreiheits- oder Umsetzungsproblemen, geänderter
 Anforderung oder ausdrücklichem Wunsch des Besitzers.
+
+## Wiederöffnung: Spielfarben (2026-11-29)
+
+**Anlass (Besitzer):** „Bei einigen Spielen macht es keinen Sinn, alles so eintönig zu haben, das schadet der Usability
+und dem Spielgefühl.“ – Bedienbarkeitsproblem und ausdrücklicher Wunsch; ein zulässiger Grund zur Wiederöffnung.
+
+**Entscheidung:** G4 bleibt Bühne (Grund, Schrift, laute Versalien, Hub, Menschen in Kursive). In den Spielen kehrt Farbe
+zurück, wo sie Information trägt. Alle Spielfarben sind helle Wada-Töne mit schiefergrüner Schrift (≥ 4,5:1), die sich
+vom Grund abheben; Grün- und Grenadine-Töne sind ausgenommen.
+
+| Rolle | Wada | Hex |
+|---|---|---|
+| Spieler 1–8 | Calamine Blue, Yellow Orange, Grayish Lavender A, Hermosa Pink, Lemon Yellow, Pale King’s Blue, Vinaceous Cinnamon, Maple | #78cdd0 #f99d1b #b5b1d8 #f9c1ce #f8ed43 #a7d4e4 #eea78c #c59f6b |
+| Teams | Blau, Orange, Violett, Gelb (vorher Petrol) | Spieler 1, 2, 3, 5 |
+| Richtig / Falsch | Light Green Yellow / Coral Red | #c7d14f / #f58e84 |
+| Quizwand-Spalten | Spielerfarben, gedämpft mit dem Grund gemischt; geholte Felder voll in der Spielerfarbe | – |
+
+**Wer dran ist:** Karte angehoben mit Ring (dunkel Naples, hell Slate), darunter „… IST DRAN“ in der Spielerfarbe
+(hell: Slate). **Unverändert:** geheime Imposter-Karte für alle Rollen gleich; Hub ohne Spielerfarben.

@@ -166,7 +166,7 @@
   };
   const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const lines = (text) => String(text || '').split('\n').map((s) => s.trim()).filter(Boolean);
-  const TEAMS = [['Team Blau', '#006eb8'], ['Team Orange', '#ae5224'], ['Team Violett', '#6450a1'], ['Team Petrol', '#547076']];
+  const TEAMS = [['Team Blau', '#78cdd0'], ['Team Orange', '#f99d1b'], ['Team Violett', '#b5b1d8'], ['Team Gelb', '#f8ed43']];
   const MODES = { talk: ['talk', 'Erklären', 'Ohne den Begriff oder Teile davon zu sagen.'], draw: ['draw', 'Zeichnen', 'Keine Buchstaben, keine Zahlen.'], act: ['act', 'Vormachen', 'Ohne Worte und Geräusche.'] };
   const LEVELS = { 1: 'leicht', 2: 'mittel', 3: 'schwer' };
 

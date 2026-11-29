@@ -235,12 +235,11 @@
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fmt = (n) => n.toLocaleString('de-DE');
   const signed = (n) => (n > 0 ? `+${fmt(n)}` : n < 0 ? `−${fmt(-n)}` : '0');
-  const PALETTE = ['#006eb8', '#6450a1', '#ae5224', '#547076', '#6b7140', '#986f2d', '#b73f74', '#8c4c62'];
-  const TEAMS = [['Team Blau', '#006eb8'], ['Team Orange', '#ae5224'], ['Team Violett', '#6450a1'], ['Team Petrol', '#547076']];
+  const PALETTE = ['#78cdd0', '#f99d1b', '#b5b1d8', '#f9c1ce', '#f8ed43', '#a7d4e4', '#eea78c', '#c59f6b'];
+  const TEAMS = [['Team Blau', '#78cdd0'], ['Team Orange', '#f99d1b'], ['Team Violett', '#b5b1d8'], ['Team Gelb', '#f8ed43']];
   // Farben der Kategorie-Spalten (eigene Palette, damit Spalten und Spieler sich unterscheiden)
-  // Spaltenfarben aus Wada-Kombinationen (Blue, Peacock Blue, Blue Violet, Rosolanc Purple, Cossack Green,
-  // Burnt Sienna, Violet Blue, Orange Citrine) – alle tragen große weiße Zahlen mit ≥ 3:1
-  const KCOL = ['#006eb8', '#00939b', '#6450a1', '#b73f74', '#437742', '#ae5224', '#40456a', '#986f2d'];
+  // Spaltenfarben: helle Wada-Töne (G4-Spielfarben); die Kacheln mischen sie gedämpft mit dem Grund
+  const KCOL = ['#78cdd0', '#f99d1b', '#b5b1d8', '#f9c1ce', '#f8ed43', '#a7d4e4', '#eea78c', '#c59f6b'];
   const VALUES = [100, 200, 300, 400, 500];
 
   // ---------- Einstellungen ----------

@@ -237,48 +237,40 @@
   </style>
   <link rel="stylesheet" href="/klirr-g4.css" />
   <style>
-  /* G4 Spiel: ruhige Flächen, Menschen in Kursive, „… ist dran“ gerufen; nur Wada-Kombination 166 */
+  /* G4 Spiel: Grund und Schrift G4, Spieler in ihrer Farbe mit Namen in Kursive, „… ist dran“ gerufen */
   body.dumm-play::before { display: none !important; }
-  .dp, .dp.out { background: var(--cell) !important; color: var(--label) !important; box-shadow: none !important; }
+  .dp { box-shadow: none !important; }
   .dp::before { display: none !important; }
   .dp .ini { display: none !important; }
-  .dp { grid-template-columns: minmax(0, 1fr) !important; padding: 10px 14px !important; transform: none !important; }
-  .dp b { font-family: var(--g-person) !important; font-style: italic; font-weight: 560 !important; font-size: 1.45rem !important; line-height: 1.1 !important; color: var(--person); }
-  .dp .meta { color: var(--secondary); opacity: 1 !important; }
-  .dp.now { background: var(--g-grenadine) !important; color: var(--g-slate) !important; }
-  .dp.now b, .dp.now .meta { color: var(--g-slate) !important; }
+  .dp { grid-template-columns: minmax(0, 1fr) !important; padding: 10px 14px !important; }
+  .dp b { font-family: var(--g-person) !important; font-style: italic; font-weight: 600 !important; font-size: 1.45rem !important; line-height: 1.1 !important; }
   .dp.now::after { display: none !important; }
-  .dp.out b { color: var(--tertiary); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .dp.out { background: var(--cell) !important; color: var(--tertiary) !important; box-shadow: none !important; outline: 0 !important; }
+  .dp.out b { color: var(--secondary) !important; text-decoration: line-through; text-decoration-thickness: 2px; }
+  .dp.out .meta { color: var(--tertiary) !important; }
   .dp.out::after { color: var(--secondary) !important; font-family: var(--g-loud) !important; }
   .turn { background: transparent !important; box-shadow: none !important; padding: 6px 0 !important; color: var(--label) !important; }
   .turn .ini { display: none !important; }
-  .turn b { font: 900 clamp(2.4rem, 11vw, 4.2rem)/0.86 var(--g-loud) !important; text-transform: uppercase; letter-spacing: -0.035em !important; color: var(--g-grenadine); }
+  .turn b { font: 900 clamp(2.4rem, 11vw, 4.2rem)/0.86 var(--g-loud) !important; text-transform: uppercase; letter-spacing: -0.035em !important; color: var(--c, var(--g-grenadine)) !important; }
   .turn span { color: var(--secondary) !important; opacity: 1 !important; font-size: 0.95rem !important; margin-top: 6px !important; }
   .qcard { background: var(--cell) !important; }
   .qcat { background: var(--fill) !important; font-family: var(--g-loud) !important; font-weight: 700 !important; }
   .qtext { font-family: var(--g-loud) !important; font-weight: 650 !important; letter-spacing: -0.01em !important; }
   .qanswer small { color: var(--secondary) !important; }
   .qanswer { background: var(--fill) !important; border: 0 !important; font-family: var(--g-loud) !important; font-weight: 800 !important; }
-  .judge button { border: 0; font-family: var(--g-loud) !important; font-weight: 900 !important; text-transform: uppercase; letter-spacing: -0.02em; box-shadow: none !important; }
-  .judge .right { background: var(--g-naples) !important; color: var(--g-slate) !important; }
-  .judge .wrong { background: var(--fill) !important; color: var(--label) !important; box-shadow: inset 0 0 0 2px var(--label) !important; }
-  .verdict { background: var(--cell) !important; color: var(--label) !important; box-shadow: none !important; }
+  .verdict { box-shadow: none !important; }
   .verdict b { font: 900 clamp(2rem, 9vw, 3rem)/0.9 var(--g-loud) !important; text-transform: uppercase; letter-spacing: -0.03em; }
-  .vote .grid button { background: var(--cell2) !important; color: var(--person) !important; font-family: var(--g-person) !important; font-style: italic; font-weight: 560 !important; box-shadow: none !important; }
-  .vote .grid button small { color: var(--secondary); font-family: var(--g-loud); font-style: normal; }
-  .bar i { background: var(--g-grenadine) !important; box-shadow: none !important; }
-  .fx { background: var(--g-grenadine) !important; color: var(--g-slate) !important; }
-  .winner { background: var(--g-grenadine) !important; color: var(--g-slate) !important; }
-  .winner .ini { background: var(--g-slate) !important; color: var(--g-grenadine) !important; }
+  .vote .grid button { font-family: var(--g-person) !important; font-style: italic; font-weight: 600 !important; box-shadow: none !important; }
+  .vote .grid button small { font-family: var(--g-loud); font-style: normal; }
+  .bar i { box-shadow: none !important; }
+  .winner .ini { background: var(--g-slate) !important; color: var(--c) !important; }
   .wheel-pin { border-top-color: var(--label) !important; }
-  .hist-row.ok .hist-mark, .hist-row.bad .hist-mark { color: var(--label) !important; }
+  .hist-row.ok .hist-mark { color: var(--ok) !important; }
+  .hist-row.bad .hist-mark { color: var(--bad) !important; }
   @media (prefers-color-scheme: light) {
-    .dp.now { background: var(--g-slate) !important; }
-    .dp.now b, .dp.now .meta { color: var(--g-naples) !important; }
-    .turn b { color: var(--g-slate); }
-    .fx, .winner { background: var(--g-slate) !important; color: var(--g-naples) !important; }
-    .bar i { background: var(--g-slate) !important; }
-    .judge .right { background: var(--g-slate) !important; color: var(--g-naples) !important; }
+    .turn b { -webkit-text-stroke: 0; color: var(--g-slate) !important; }
+    .hist-row.ok .hist-mark { color: #1a7444 !important; }
+    .hist-row.bad .hist-mark { color: #a72144 !important; }
   }
   </style>
 </head>
@@ -411,7 +403,7 @@
   const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   // Gleiche Personenfarben wie im Konferenztrinken (weiße Schrift ≥ 4,5 : 1 Kontrast).
-  const PALETTE = ['#006eb8', '#6450a1', '#ae5224', '#547076', '#6b7140', '#986f2d', '#b73f74', '#8c4c62']; // ohne Rot/Grün: die bedeuten „falsch/trinken“ und „richtig“
+  const PALETTE = ['#78cdd0', '#f99d1b', '#b5b1d8', '#f9c1ce', '#f8ed43', '#a7d4e4', '#eea78c', '#c59f6b']; // ohne Rot/Grün: die bedeuten „falsch/trinken“ und „richtig“
   const lines = (text) => String(text || '').split('\n').map((s) => s.trim()).filter(Boolean);
   const initial = (name) => [...name][0] || '?';
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -1025,7 +1017,7 @@
   function verdictCard(v) {
     const who = state.players.find((x) => x.name === v.name);
     const mine = v.name === me();
-    const card = el('div', { className: 'verdict', style: `--c: ${v.kind === 'right' ? '#1a7444' : v.kind === 'out' ? '#1c2743' : '#cc1236'}` });
+    const card = el('div', { className: 'verdict', style: `--c: ${v.kind === 'right' ? '#c7d14f' : v.kind === 'out' ? '#fbe6a0' : '#f58e84'}` });
     if (v.kind === 'right') {
       card.append(el('b', { textContent: 'Richtig' }), el('p', { textContent: v.left > 0 ? `${mine ? 'Du darfst' : `${v.name} darf`} noch ${plural(v.left, 'Schluck', 'Schlucke')} verteilen` : `${mine ? 'Du bist' : `${v.name} ist`} sicher.` }));
       if (v.left > 0 && canControl()) {
@@ -1191,7 +1183,7 @@
     const seen = new Set((prev.fx || []).map((f) => f.id));
     const fresh = nextState.fx.filter((f) => !seen.has(f.id) && f.name === mine);
     if (!fresh.length) return;
-    flash(fresh.map((f) => f.text).join(' · '), fresh.some((f) => f.kind !== 'drink') ? '#cc1236' : colorOf(mine));
+    flash(fresh.map((f) => f.text).join(' · '), fresh.some((f) => f.kind !== 'drink') ? '#f58e84' : colorOf(mine));
     if (drinkOn()) window.Klirr?.moment();
     try { navigator.vibrate?.([200, 80, 200]); } catch {}
   }
