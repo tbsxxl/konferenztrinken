@@ -11,9 +11,10 @@
   --line-strong: rgba(29, 26, 43, .2);
   --track: rgba(29, 26, 43, .08);
 
-  --primary: #4636c9;
+  /* Wada: Deep Lyons Blue (wie die Wizard-Kachel im Hub) */
+  --primary: #1c4286;
   --primary-ink: #fff;
-  --primary-soft: #e9e6fb;
+  --primary-soft: #e8ecf3;
   --good: #157a50;
   --good-soft: #e1f4ea;
   --bad: #d23a3a;
@@ -58,9 +59,9 @@
   --line-strong: rgba(255, 255, 255, .2);
   --track: rgba(255, 255, 255, .09);
 
-  --primary: #8a7dff;
-  --primary-ink: #120f22;
-  --primary-soft: #2d2852;
+  --primary: #97acc8;
+  --primary-ink: #051230;
+  --primary-soft: #283452;
   --good: #47cf8f;
   --good-soft: #193526;
   --bad: #ff6b6b;

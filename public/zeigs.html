@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="darkreader-lock" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#14121f" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f7f6fb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0c1a3a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8f9fb" media="(prefers-color-scheme: light)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -19,8 +19,8 @@
   <script src="/klirr.js" defer></script>
   <style>
     /* Eigener Akzent für „Zeig’s!“: Gelb mit dunkler Schrift (12:1) */
-    :root { --accent: #ffcc00; --accent-fill: #ffcc00; --accent-ink: #1a1400; --tint: #ffd60a; }
-    @media (prefers-color-scheme: light) { :root { --tint: #7a5f00; } }
+    :root { --accent: #d6b43e; --accent-fill: #d6b43e; --accent-ink: #051230; --tint: #d6b43e; }
+    @media (prefers-color-scheme: light) { :root { --tint: #644b1e; } }
     :root[data-drink="off"] .drink-only { display: none !important; }
     .cell .sub { display: block; color: var(--secondary); font-size: 0.8rem; margin-top: 2px; }
     .mode-info { padding: 0 16px 16px; color: var(--secondary); font-size: 0.9rem; line-height: 1.4; }
@@ -28,7 +28,7 @@
     .seg { display: flex; gap: 4px; background: var(--fill); border-radius: 14px; padding: 3px; }
     .seg button { flex: 1; min-width: 44px; min-height: 44px; border: 0; border-radius: 11px; background: transparent; color: var(--label); font: inherit; font-weight: 600; font-size: 0.9rem; }
     .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-    .cta-bar { position: sticky; bottom: 0; z-index: 5; margin: 16px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(10, 10, 16, 0.85) 30%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .cta-bar { position: sticky; bottom: 0; z-index: 5; margin: 16px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(5, 18, 48, 0.85) 30%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
     @media (prefers-color-scheme: light) { .cta-bar { background: linear-gradient(rgba(242, 242, 247, 0), rgba(242, 242, 247, 0.9) 30%); } }
     .cta-bar .btn { margin-top: 0; }
     .mini { display: flex; gap: 8px; margin-top: 12px; }
@@ -66,14 +66,14 @@
     .word small { display: block; color: var(--secondary); font-weight: 600; }
     .word b { display: block; margin: 8px 0 4px; font: 600 2.4rem/1.1 -apple-system, "SF Pro Rounded", ui-rounded, Inter, sans-serif; overflow-wrap: anywhere; }
     .timer { margin-top: 16px; text-align: center; font: 600 4.4rem/1 -apple-system, "SF Pro Rounded", ui-rounded, Inter, sans-serif; font-variant-numeric: tabular-nums; }
-    .timer.low { color: #ff453a; }
-    @media (prefers-color-scheme: light) { .timer.low { color: #c4001a; } }
+    .timer.low { color: #f58e84; }
+    @media (prefers-color-scheme: light) { .timer.low { color: #cc1236; } }
     .tbar { height: 8px; border-radius: 4px; background: var(--fill); overflow: hidden; margin-top: 8px; }
     .tbar i { display: block; height: 100%; background: var(--accent); transition: width 0.25s linear; }
     .judge { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
     .judge button { min-height: 60px; border: 0; border-radius: 18px; color: #fff; font-family: inherit; font-weight: 600; font-size: 1.05rem; line-height: 1; }
-    .judge .yes { background: #1f8a4c; }
-    .judge .no { background: #c4001a; }
+    .judge .yes { background: #1a7444; }
+    .judge .no { background: #cc1236; }
     .whowon { display: grid; gap: 8px; margin-top: 16px; }
     .whowon button { min-height: 56px; border: 0; border-radius: 18px; background: var(--c, var(--fill)); color: #fff; font-family: inherit; font-weight: 600; font-size: 1.05rem; line-height: 1; }
     .whowon button.none { background: var(--fill); color: var(--label); }
@@ -96,9 +96,9 @@
     .tvbox .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .tvbox .row button, .tvbox > button { min-height: 44px; border: 0; border-radius: 12px; background: var(--fill); color: var(--label); font: inherit; font-weight: 600; }
     .netpill { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
-    .netpill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #8e8e93; }
-    .netpill.on::before { background: #30d158; }
-    .netpill.off::before { background: #ff453a; }
+    .netpill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #70727c; }
+    .netpill.on::before { background: #00b49b; }
+    .netpill.off::before { background: #f58e84; }
   </style>
 </head>
 <body>
@@ -165,7 +165,7 @@
   };
   const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const lines = (text) => String(text || '').split('\n').map((s) => s.trim()).filter(Boolean);
-  const TEAMS = [['Team Blau', '#0a6ed1'], ['Team Orange', '#b85400'], ['Team Violett', '#8e44c9'], ['Team Türkis', '#0b7285']];
+  const TEAMS = [['Team Blau', '#006eb8'], ['Team Orange', '#ae5224'], ['Team Violett', '#6450a1'], ['Team Petrol', '#547076']];
   const MODES = { talk: ['talk', 'Erklären', 'Ohne den Begriff oder Teile davon zu sagen.'], draw: ['draw', 'Zeichnen', 'Keine Buchstaben, keine Zahlen.'], act: ['act', 'Vormachen', 'Ohne Worte und Geräusche.'] };
   const LEVELS = { 1: 'leicht', 2: 'mittel', 3: 'schwer' };
 

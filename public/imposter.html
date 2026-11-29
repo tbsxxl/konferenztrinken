@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="darkreader-lock" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#14121f" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f7f6fb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0c1a3a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8f9fb" media="(prefers-color-scheme: light)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -19,8 +19,8 @@
   <script src="/klirr.js" defer></script>
   <style>
     /* Eigener Akzent für „Imposter“: Magenta (weiße Schrift 5.9:1) */
-    :root { --accent: #c2185b; --accent-fill: #c2185b; --accent-ink: #fff; --tint: #ff6fa3; }
-    @media (prefers-color-scheme: light) { :root { --tint: #ad1457; } }
+    :root { --accent: #b73f74; --accent-fill: #b73f74; --accent-ink: #fff; --tint: #f37f94; }
+    @media (prefers-color-scheme: light) { :root { --tint: #b71f57; } }
     :root[data-drink="off"] .drink-only { display: none !important; }
 
     .cell .sub { display: block; color: var(--secondary); font-size: 0.8rem; margin-top: 2px; }
@@ -34,7 +34,7 @@
     .cats { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px; }
     .cats button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--fill); color: var(--label); font: inherit; font-weight: 600; font-size: 0.9rem; }
     .cats button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-    .cta-bar { position: sticky; bottom: 0; z-index: 5; margin: 16px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(10, 10, 16, 0.85) 30%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .cta-bar { position: sticky; bottom: 0; z-index: 5; margin: 16px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(5, 18, 48, 0.85) 30%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
     @media (prefers-color-scheme: light) { .cta-bar { background: linear-gradient(rgba(242, 242, 247, 0), rgba(242, 242, 247, 0.9) 30%); } }
     .cta-bar .btn { margin-top: 0; }
     .cta-bar .btn + .btn { margin-top: 8px; }
@@ -43,7 +43,7 @@
 
     /* Karte zum Aufdecken */
     .card { position: relative; margin-top: 16px; min-height: 340px; border-radius: 28px; padding: 24px 24px; display: grid; place-items: center; text-align: center; color: #fff; overflow: hidden;
-      background: radial-gradient(110% 80% at 80% 0%, #ff7aa8, transparent 60%), linear-gradient(160deg, #c2185b, #5a0a2c); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); }
+      background: radial-gradient(110% 80% at 80% 0%, #f37f94, transparent 60%), linear-gradient(160deg, #b73f74, #59256a); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); }
     /* Imposter- und Wort-Karte sehen gleich aus – sonst verrät die Farbe die Rolle */
     .card .who { font: 600 1rem/1.2 -apple-system, "SF Pro Text", Inter, sans-serif; opacity: 0.85; }
     .card .big { display: block; margin: 8px 0 8px; font: 600 2.6rem/1.05 -apple-system, "SF Pro Rounded", ui-rounded, Inter, sans-serif; letter-spacing: -0.01em; overflow-wrap: anywhere; }
@@ -61,14 +61,14 @@
     .order .rchip .n { opacity: 0.8; margin-right: 2px; }
     .vote-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-top: 12px; }
     .vote-grid button { min-height: 60px; border: 0; border-radius: 18px; background: var(--c); color: #fff; font: 600 1.1rem/1.1 -apple-system, "SF Pro Rounded", ui-rounded, Inter, sans-serif; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2); }
-    .verdict { margin-top: 16px; border-radius: var(--r); padding: 20px; color: #fff; background: var(--c, #c2185b); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28); animation: pop 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .verdict { margin-top: 16px; border-radius: var(--r); padding: 20px; color: #fff; background: var(--c, #b73f74); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28); animation: pop 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
     .verdict b { display: block; font: 600 1.9rem/1.1 -apple-system, "SF Pro Rounded", ui-rounded, Inter, sans-serif; }
     .verdict p { margin: 8px 0 0; font-weight: 600; }
     .verdict .drinks { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.25); }
     .guess { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
     .guess button { min-height: 52px; border: 0; border-radius: 16px; font: 600 1rem/1 inherit; color: #fff; }
-    .guess .yes { background: #1f8a4c; }
-    .guess .no { background: #c4001a; }
+    .guess .yes { background: #1a7444; }
+    .guess .no { background: #cc1236; }
     .score { display: grid; grid-template-columns: 1fr auto; padding: 12px 16px; position: relative; }
     .score + .score::before { content: ""; position: absolute; top: 0; left: 18px; right: 0; border-top: 0.5px solid var(--sep); }
     .score b { font-variant-numeric: tabular-nums; }
@@ -80,9 +80,9 @@
     .room .btns button { min-height: 48px; border: 0; border-radius: 999px; background: var(--fill); color: var(--label); font: inherit; font-weight: 600; }
     .code-input { width: 100%; min-height: 64px; margin-top: 8px; border: 0; border-radius: 16px; background: var(--fill); color: var(--label); text-align: center; font: 600 2.6rem/1 var(--display);   }
     .netpill { display: inline-flex; align-items: center; gap: 8px; }
-    .netpill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #8e8e93; }
-    .netpill.on::before { background: #30d158; }
-    .netpill.off::before { background: #ff453a; }
+    .netpill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #70727c; }
+    .netpill.on::before { background: #00b49b; }
+    .netpill.off::before { background: #f58e84; }
     .you { margin: 0 0 8px; padding: 8px 16px; border-radius: 14px; background: var(--fill); font-weight: 600; text-align: center; }
     .wait { margin-top: 16px; padding: 16px; border-radius: var(--r); text-align: center; color: var(--secondary); font-weight: 600; }
     .vote-grid button[aria-pressed="true"] { outline: 3px solid var(--label); outline-offset: 2px; }
@@ -197,7 +197,7 @@
   };
   const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const PALETTE = ['#0a6ed1', '#8e44c9', '#b85400', '#0b7285', '#4c4cdb', '#946800', '#c2185b', '#7a5a35'];
+  const PALETTE = ['#006eb8', '#6450a1', '#ae5224', '#547076', '#6b7140', '#986f2d', '#b73f74', '#8c4c62'];
   const lines = (text) => String(text || '').split('\n').map((s) => s.trim()).filter(Boolean);
   const initial = (name) => [...name][0] || '?';
   const PERSON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="4.3"/><path d="M3.8 21.5c0-4.6 3.7-7.6 8.2-7.6s8.2 3 8.2 7.6z"/></svg>';
@@ -612,7 +612,7 @@
     else if (V.guessed) text = `${V.accused} wurde erwischt – hat das Wort aber erraten`;
     else if (V.tie) text = `Gleichstand bei der Abstimmung – ${imps} entkommt.`;
     else text = `${V.accused} war unschuldig. Der Imposter war ${imps}.`;
-    const v = el('div', { className: 'verdict', style: `--c: ${V.crewWins ? '#1f6feb' : '#c2185b'}` },
+    const v = el('div', { className: 'verdict', style: `--c: ${V.crewWins ? '#1f6feb' : '#b73f74'}` },
       el('b', { textContent: V.crewWins ? 'Die Runde gewinnt' : `${imps} gewinnt` }),
       el('p', { textContent: text }),
       el('p', { textContent: `Das Wort war „${R.word}“${V.cfg.tip ? ` · Tipp: ${R.tip}` : ''}.` }));

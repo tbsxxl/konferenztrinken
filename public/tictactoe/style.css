@@ -971,16 +971,16 @@ body.only-logos .team-fallback, body.compact .team-fallback{
   .glass, .glass-btn, .modal-card, .player-suggestions{ -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--surface); }
 }
 
-/* ---------- Klirr: Mitternacht-Look wie Hub und die anderen Spiele ---------- */
+/* ---------- Klirr: Mitternacht-Look (Wada: Deep Indigo) wie Hub und die anderen Spiele ---------- */
 [hidden]{ display: none !important; }
 :root[data-theme="dark"]{
-  --bg: #0a0a10;
-  --surface: #1b1926;
-  --glass-bg: rgba(40, 37, 58, 0.55);
-  --sheet-bg: rgba(27, 25, 38, 0.92);
+  --bg: #051230;
+  --surface: #1c2743;
+  --glass-bg: rgba(40, 52, 82, 0.55);
+  --sheet-bg: rgba(28, 39, 67, 0.92);
 }
 :root[data-theme="dark"] body.ios{
-  background: radial-gradient(120% 60% at 50% -10%, #221d3a 0%, transparent 60%), linear-gradient(#14121f, #0a0a10 420px) #0a0a10 no-repeat;
+  background: linear-gradient(#0c1a3a, #051230 420px) #051230 no-repeat;
   min-height: 100vh;
 }
 .back-link{ display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 -6px -2px; color: #4cd964; text-decoration: none; font-size: 1.06rem; }

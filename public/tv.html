@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="darkreader-lock" />
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#0a0a10" />
+  <meta name="theme-color" content="#051230" />
   <title>Fernseher · Klirr</title>
   <meta name="description" content="Fernseh-Ansicht für Klirr: Spielstand und Zeichnung groß auf dem Fernseher, ohne geheime Begriffe." />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
@@ -13,9 +13,9 @@
   <script src="/klirr.js" defer></script>
   <style>
     /* Fernseher: immer dunkel, groß, ohne Bedienelemente während des Spiels */
-    :root { --bg: #0a0a10; --cell: #1b1926; --label: #f2f2f7; --secondary: rgba(235, 235, 245, 0.7); --fill: rgba(120, 120, 128, 0.24); --amber: #ffb340; color-scheme: dark; }
+    :root { --bg: #051230; --cell: #1c2743; --label: #f2f2f7; --secondary: rgba(235, 235, 245, 0.7); --fill: rgba(120, 120, 128, 0.24); --amber: #fcb315; color-scheme: dark; }
     * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; background: radial-gradient(120% 70% at 50% -10%, #1d1930, transparent 60%), var(--bg); color: var(--label); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, system-ui, sans-serif; overflow: hidden; }
+    html, body { margin: 0; height: 100%; background: radial-gradient(120% 70% at 50% -10%, #1a2550, transparent 60%), var(--bg); color: var(--label); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, system-ui, sans-serif; overflow: hidden; }
     .screen { position: fixed; inset: 0; padding: 4vmin 5vmin; display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 26vw, 420px); gap: 4vmin; }
     .main { min-width: 0; display: grid; align-content: center; justify-items: center; text-align: center; gap: 2.4vmin; }
     .side { display: grid; align-content: center; gap: 1.6vmin; }
@@ -25,7 +25,7 @@
     .mode { display: inline-flex; align-items: center; gap: 1.2vmin; font-size: clamp(22px, 4vmin, 52px); font-weight: 600; }
     .mode .kl-ico { width: 1.2em; height: 1.2em; }
     .timer { font: 600 clamp(80px, 30vmin, 360px)/0.9 -apple-system, "SF Pro Rounded", ui-rounded, Inter, sans-serif; font-variant-numeric: tabular-nums; }
-    .timer.low { color: #ff6961; }
+    .timer.low { color: #f58e84; }
     .tbar { width: min(60vw, 900px); height: 1.2vmin; min-height: 8px; border-radius: 99px; background: var(--fill); overflow: hidden; }
     .tbar i { display: block; height: 100%; background: var(--amber); }
     .pill { display: inline-block; padding: 0.6vmin 2vmin; border-radius: 99px; background: var(--fill); font-weight: 600; font-size: clamp(16px, 2.6vmin, 30px); }
@@ -49,7 +49,7 @@
     .join { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; }
     .join form { width: min(440px, 100%); display: grid; gap: 16px; text-align: center; }
     .join input { width: 100%; min-height: 72px; border: 0; border-radius: 16px; background: var(--fill); color: var(--label); text-align: center; font: 600 2.6rem/1 -apple-system, ui-rounded, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; }
-    .join button { min-height: 52px; border: 0; border-radius: 14px; background: var(--amber); color: #1a1206; font: 600 1.1rem/1 inherit; font-family: inherit; }
+    .join button { min-height: 52px; border: 0; border-radius: 14px; background: var(--amber); color: #051230; font: 600 1.1rem/1 inherit; font-family: inherit; }
     .join p { margin: 0; color: var(--secondary); line-height: 1.4; }
     .status { position: fixed; left: 5vmin; bottom: 3vmin; color: var(--secondary); font-size: clamp(12px, 1.6vmin, 18px); }
     [hidden] { display: none !important; }
@@ -64,7 +64,7 @@
       <input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" aria-label="Code" />
       <button type="submit">Verbinden</button>
       <p>Den Code zeigt das Spiel-Handy unter „Fernseher“. Dieses Gerät zeigt nur, was alle sehen dürfen – geheime Begriffe nie.</p>
-      <p id="err" style="color:#ff6961"></p>
+      <p id="err" style="color:#f58e84"></p>
     </form>
   </div>
   <div class="screen" id="screen" hidden>
@@ -114,7 +114,7 @@
     const t = P.teams[P.team];
     if (['intro', 'level', 'ready'].includes(P.phase)) return [
       el('div', { className: 'eyebrow', textContent: `Zug ${P.turn}` }), el('h1', { textContent: `${t.name} ist dran` }),
-      el('div', { className: 'mode', style: `color:${t.color === '#b85400' ? '#ff9f43' : '#fff'}` }, icon(P.mode), `${P.actor} · ${P.modeLabel}`),
+      el('div', { className: 'mode', style: `color:${t.color === '#ae5224' ? '#f68c50' : '#fff'}` }, icon(P.mode), `${P.actor} · ${P.modeLabel}`),
       P.level ? el('div', { className: 'sub', textContent: `${LEVELS[P.level]} · ${P.level} ${P.level === 1 ? 'Punkt' : 'Punkte'} je Begriff` }) : null,
       P.everyone ? el('span', { className: 'pill', textContent: 'Alle raten mit' }) : null];
     if (P.phase === 'play' && P.pad) return [drawing()];

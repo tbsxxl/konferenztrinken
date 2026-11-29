@@ -14,10 +14,11 @@
   --line-strong: rgba(60, 60, 67, .29);
   --track: rgba(118, 118, 128, .16);
 
-  --primary: #5e3be6;
-  --primary-bg: #5e3be6;
+  /* Wada: Antwarp Blue für Knöpfe, Venice Green als Schrift im Dunkeln (Kachel: Peacock Blue) */
+  --primary: #007190;
+  --primary-bg: #007190;
   --primary-ink: #fff;
-  --primary-soft: rgba(94, 59, 230, .12);
+  --primary-soft: rgba(0, 113, 144, .12);
   --danger: #ff3b30;
   --danger-soft: rgba(255, 59, 48, .12);
   --gold: #ff9f0a;
@@ -63,9 +64,9 @@
   --line-strong: rgba(84, 84, 88, .8);
   --track: rgba(118, 118, 128, .3);
 
-  --primary: #a594ff;
-  --primary-bg: #7055f2;
-  --primary-soft: rgba(140, 116, 255, .2);
+  --primary: #62c6bf;
+  --primary-bg: #007190;
+  --primary-soft: rgba(98, 198, 191, .2);
   --danger: #ff453a;
   --danger-soft: rgba(255, 69, 58, .2);
   --gold: #ffb340;
@@ -202,7 +203,7 @@ button:disabled { cursor: default; }
   background: var(--surface); font-weight: 600;
   box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 3px 1px rgba(0, 0, 0, .04);
 }
-:root[data-theme="dark"] .seg button[aria-checked="true"] { background: #636366; }
+:root[data-theme="dark"] .seg button[aria-checked="true"] { background: #70727c; }
 
 /* Schalter (iOS) */
 .switch {
@@ -656,7 +657,7 @@ dialog[open]::backdrop { animation: fadeIn .3s ease; }
   background: var(--surface); font-weight: 600;
   box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 3px 1px rgba(0, 0, 0, .04);
 }
-:root[data-theme="dark"] .tabs button[aria-selected="true"] { background: #636366; }
+:root[data-theme="dark"] .tabs button[aria-selected="true"] { background: #70727c; }
 
 .picked {
   display: flex; flex-wrap: wrap; gap: 8px; align-items: center;

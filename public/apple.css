@@ -5,39 +5,59 @@
 
 :root {
   color-scheme: light dark;
-  /* Marke „Mitternacht“: dunkler Grund, Glas, Bernstein nur für den einen wichtigen Moment */
-  --night: #14121f;
-  --night-deep: #0a0a10;
-  --amber: #ffb340;
-  --amber-2: #ff7a1a;
-  --amber-ink: #ffb340; /* Bernstein als Textfarbe (hell: dunkler, ≥ 4.5:1) */
-  --violet: #7c3aed;
-  --bg: #0a0a10;
-  --cell: #1b1926;
-  --cell2: #282636;
-  --fill: rgba(118, 118, 128, 0.24);
+  /* Farben nach Sanzo Wada, „A Dictionary of Color Combinations“ (Nummer im Buch in Klammern).
+     Grund: Deep Indigo (Mitternacht). Signatur: Orange Yellow – nur für „wer ist dran“ (Kombination 114).
+     Abgeleitete Töne (Karten, Papier) sind Mischungen der genannten Wada-Farben mit Weiß. */
+  --w-deep-indigo: #051230;     /* 131 */
+  --w-orange-yellow: #fcb315;   /* 60 */
+  --w-yellow-orange: #f99d1b;   /* 61 */
+  --w-violet-blue: #40456a;     /* 127 */
+  --w-blue-violet: #6450a1;     /* 142 */
+  --w-lavender: #b5b1d8;        /* Grayish Lavender A */
+  --w-salvia-blue: #97acc8;     /* Salvia Blue */
+  --w-diamine-green: #1a7444;   /* richtig, Fläche */
+  --w-sea-green: #00b49b;       /* richtig, Schrift auf Dunkel */
+  --w-carmine: #cc1236;         /* falsch, Fläche */
+  --w-coral-red: #f58e84;       /* falsch, Schrift auf Dunkel */
+  --w-burnt-sienna: #ae5224;
+  --night: #0c1a3a;
+  --night-deep: #051230;
+  --amber: var(--w-orange-yellow);
+  --amber-2: var(--w-yellow-orange);
+  --amber-ink: var(--w-orange-yellow); /* Signatur als Textfarbe (hell: dunkler, ≥ 4.5:1) */
+  --violet: var(--w-blue-violet);
+  --bg: #051230;
+  --cell: #1c2743;
+  --cell2: #283452;
+  --fill: rgba(151, 172, 200, 0.2);
   --label: #ffffff;
-  --secondary: rgba(235, 235, 245, 0.6);
-  --tertiary: rgba(235, 235, 245, 0.3);
-  --sep: rgba(84, 84, 88, 0.65);
-  --accent: #ff453a;
+  --secondary: rgba(222, 230, 248, 0.68);
+  --tertiary: rgba(222, 230, 248, 0.38);
+  --sep: rgba(151, 172, 200, 0.28);
+  --accent: var(--w-blue-violet);
   --accent-ink: #ffffff;
   /* --tint = Akzent als Textfarbe auf dunklem Grund; je Seite überschreibbar */
-  --tint: #ff453a;
+  --tint: var(--w-salvia-blue);
   --accent-text: var(--tint);
   /* Flächenfarbe für Knöpfe mit weißer Schrift (≥ 4.5:1); Text auf Dunkel nutzt --tint */
   --accent-fill: var(--accent);
-  --red: #ff453a;
-  --green: #30d158;
+  --red: var(--w-coral-red);
+  --green: var(--w-sea-green);
+  --ok: var(--w-diamine-green);
+  --bad: var(--w-carmine);
+  --focus: var(--w-orange-yellow);
   --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, system-ui, sans-serif;
   --r: 22px;
-  --board-1: #1c1c1e;
-  --board-2: #1c1c1e;
+  --board-1: #1c2743;
+  --board-2: #1c2743;
   --edge: transparent;
 }
 
 html { background: var(--night-deep); }
-body { background: radial-gradient(120% 60% at 50% -10%, #221d3a 0%, transparent 60%), linear-gradient(var(--night), var(--night-deep) 420px) var(--night-deep) no-repeat; min-height: 100vh; }
+body { background: linear-gradient(var(--night), var(--night-deep) 420px) var(--night-deep) no-repeat; min-height: 100vh; }
+::selection { background: color-mix(in srgb, var(--w-orange-yellow) 45%, transparent); }
+:focus-visible { outline: 3px solid var(--focus) !important; outline-offset: 2px; }
+html { accent-color: var(--accent); caret-color: var(--w-orange-yellow); }
 body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif; letter-spacing: -0.015em; }
 body::before { display: none; }
 
@@ -90,14 +110,14 @@ h2.sec small { font: 500 0.9rem/1.2 var(--display); color: var(--secondary); tex
 .btn.ghost { background: var(--cell); border: 0; color: var(--tint); }
 .btn.small { border-radius: 999px; box-shadow: none; }
 .judge button, .vote .grid button, .verdict, .winner, .turn, .dp, .p, .row, .rchip, .game-tile { box-shadow: none; }
-.judge .right { background: #248a3d; }
-.judge .wrong { background: #d70015; }
+.judge .right { background: var(--ok); }
+.judge .wrong { background: #cc1236; }
 .mini button { background: var(--cell); color: var(--tint); }
 
 /* Segment-Schalter wie in iOS */
 .seg { background: var(--fill); border-radius: 9px; padding: 2px; gap: 2px; }
 .seg button { border-radius: 7px; color: #fff; font-weight: 500; }
-.seg button[aria-pressed="true"] { background: #636366; color: #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04); font-weight: 600; }
+.seg button[aria-pressed="true"] { background: #70727c; color: #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04); font-weight: 600; }
 .seg.big button { min-height: 52px; font-size: 1rem; font-weight: 600; }
 .seg.big button small { opacity: 0.7; }
 .cats button { background: var(--fill); color: #fff; font-weight: 500; }
@@ -141,7 +161,7 @@ footer { color: var(--secondary); } /* tertiary (2.4:1) war zu schwach für Text
 
 /* ---------- Transparenz reduzieren / Kontrast erhöhen ---------- */
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .glass, .nowplaying, .cta-bar, .tabbar, .kl-undo, .sheet { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: #1b1926 !important; }
+  .glass, .nowplaying, .cta-bar, .tabbar, .kl-undo, .sheet { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: #1c2743 !important; }
 }
 @media (prefers-contrast: more) {
   :root { --secondary: rgba(235, 235, 245, 0.85); --tertiary: rgba(235, 235, 245, 0.6); --sep: rgba(235, 235, 245, 0.35); }
@@ -155,18 +175,23 @@ footer { color: var(--secondary); } /* tertiary (2.4:1) war zu schwach für Text
 /* ---------- Heller Modus (folgt der iPhone-Einstellung, kein eigener Schalter) ---------- */
 @media (prefers-color-scheme: light) {
   :root {
-    --night: #f7f6fb; --night-deep: #f2f2f7; --bg: #f2f2f7;
-    --cell: #ffffff; --cell2: #f2f2f7;
-    --fill: rgba(120, 120, 128, 0.12);
-    --label: #000000; --secondary: rgba(60, 60, 67, 0.78); --tertiary: rgba(60, 60, 67, 0.45);
-    --sep: rgba(60, 60, 67, 0.22);
+    /* Heller Grund: Salvia Blue, stark aufgehellt – kühl, damit er zum Indigo der Nacht gehört */
+    --night: #f8f9fb; --night-deep: #eef2f6; --bg: #eef2f6;
+    --cell: #ffffff; --cell2: #eef2f6;
+    --fill: rgba(64, 69, 106, 0.1);
+    --label: #051230; --secondary: rgba(5, 18, 48, 0.72); --tertiary: rgba(5, 18, 48, 0.45);
+    --sep: rgba(64, 69, 106, 0.2);
     --board-1: #ffffff; --board-2: #ffffff;
-    --amber-ink: #a85400;
+    --amber-ink: var(--w-burnt-sienna);
+    --tint: var(--w-blue-violet);
+    --red: var(--w-carmine);
+    --green: var(--w-diamine-green);
+    --focus: var(--w-burnt-sienna);
   }
-  body { background: radial-gradient(120% 60% at 50% -10%, #ebe6ff 0%, transparent 60%), linear-gradient(#f7f6fb, #f2f2f7 420px) #f2f2f7 no-repeat; color: var(--label); }
+  body { background: linear-gradient(#f8f9fb, #eef2f6 420px) #eef2f6 no-repeat; color: var(--label); }
   .list, .empty, .game, .ticker, .todo, .surface, .sheet, .game-tile + .soon {
-    --label: #000000; --secondary: rgba(60, 60, 67, 0.78); --tertiary: rgba(60, 60, 67, 0.45);
-    --sep: rgba(60, 60, 67, 0.22); --fill: rgba(120, 120, 128, 0.12);
+    --label: #051230; --secondary: rgba(5, 18, 48, 0.72); --tertiary: rgba(5, 18, 48, 0.45);
+    --sep: rgba(64, 69, 106, 0.2); --fill: rgba(64, 69, 106, 0.1);
   }
   .seg button { color: #000; }
   .seg button[aria-pressed="true"] { background: #fff; color: #000; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04); }
@@ -181,7 +206,7 @@ footer { color: var(--secondary); } /* tertiary (2.4:1) war zu schwach für Text
   .sheet, .ticker, .todo, .todo-head, .p .panel, .min, .ticker .min, .todo-head .min { color: var(--label); }
   .sheet-sub, .sheet-value output small { color: var(--secondary); }
   .sheet-value button, .sheet-opts button, .ask-btns button:not(.btn), .p .panel .stepper button, .p .panel .chip, .p .panel .pick-input input, .ask-input { color: var(--label); background: var(--fill); }
-  .sheet-opts button.on { background: #1c1c1e; color: #fff; }
+  .sheet-opts button.on { background: #1c2743; color: #fff; }
   .p .panel .pick-input input::placeholder { color: var(--tertiary); }
   .p .panel .stepper { color: var(--secondary); }
   .ticker .entry ul, .ticker .feed > .muted { color: var(--secondary); }
@@ -189,7 +214,7 @@ footer { color: var(--secondary); } /* tertiary (2.4:1) war zu schwach für Text
   .ticker .min { background: var(--fill); }
 }
 @media (prefers-color-scheme: light) and (prefers-contrast: more) {
-  :root { --secondary: rgba(60, 60, 67, 0.9); --tertiary: rgba(60, 60, 67, 0.7); --sep: rgba(60, 60, 67, 0.45); }
+  :root { --secondary: rgba(5, 18, 48, 0.9); --tertiary: rgba(5, 18, 48, 0.7); --sep: rgba(64, 69, 106, 0.45); }
 }
 @media (prefers-color-scheme: light) and (prefers-reduced-transparency: reduce), (prefers-color-scheme: light) and (prefers-contrast: more) {
   .glass, .nowplaying, .cta-bar, .tabbar, .sheet { background: #ffffff !important; }

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="darkreader-lock" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#14121f" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f7f6fb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0c1a3a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8f9fb" media="(prefers-color-scheme: light)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -32,15 +32,15 @@
     .dp.now::before { content: ""; position: absolute; inset: 8px 8px auto auto; width: 18px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CclipPath id='a'%3E%3Ccircle cx='9.5' cy='13.5' r='7'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='9.5' cy='13.5' r='7' fill='%23ffffff' fill-opacity='.35'/%3E%3Ccircle cx='14.5' cy='9.5' r='6' fill='%23ffffff' fill-opacity='.35'/%3E%3Ccircle cx='14.5' cy='9.5' r='6' fill='%23ffb340' clip-path='url(%23a)'/%3E%3C/svg%3E") center / contain no-repeat; }
     .dp.me b::after { content: " · du"; font-weight: 400; opacity: 0.8; }
     .dp.out { background: #26262b; color: rgba(255, 255, 255, 0.5); box-shadow: none; }
-    .dp.out .ini { background: #3a3a40; color: #8e8e93; box-shadow: none; }
-    .dp.out::after { content: "raus"; position: absolute; right: 10px; top: 9px; font: 600 0.8rem/1 var(--display);  color: #ff6b6b; }
+    .dp.out .ini { background: #34454c; color: #70727c; box-shadow: none; }
+    .dp.out::after { content: "raus"; position: absolute; right: 10px; top: 9px; font: 600 0.8rem/1 var(--display);  color: #f58e84; }
 
     /* Frage auf der Tafel */
     .qcard { margin-top: 16px; padding: 16px; border-radius: var(--r); }
     .qhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .qcat { font: 600 0.85rem/1 var(--display);   background: rgba(255, 255, 255, 0.1); padding: 8px 12px; border-radius: 999px; }
     .qtimer { font: 600 1.7rem/1 var(--display); font-variant-numeric: tabular-nums; min-width: 2.5ch; text-align: right; }
-    .qtimer.low { color: #ff6b6b; }
+    .qtimer.low { color: #f58e84; }
     .qtext { font-size: 1.45rem; font-weight: 600; line-height: 1.3; margin: 16px 0 4px; letter-spacing: -0.01em; }
     .qanswer { margin-top: 16px; padding: 16px 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.08); font: 600 1.65rem/1.15 var(--display);  letter-spacing: 0.01em; }
     .qanswer small { display: block; font: 600 0.75rem/1.2 Inter, system-ui, sans-serif;  color: var(--secondary); margin-bottom: 4px;  }
@@ -52,11 +52,11 @@
     .wheel-lbl b { writing-mode: vertical-rl; max-height: calc(100% - 40px); overflow: hidden; text-overflow: ellipsis; color: #fff; font: 600 1rem/1 var(--display); white-space: nowrap; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
     .wheel-pin { position: absolute; left: 50%; top: -6px; z-index: 2; width: 0; height: 0; transform: translateX(-50%); border: 12px solid transparent; border-top: 20px solid var(--label); border-bottom: 0; }
     .qrange { display: block; margin-top: 6px; font: 600 0.85rem/1.3 Inter, system-ui, sans-serif; color: var(--secondary); }
-    .qanswer.timeout small { color: #ff6b6b; }
+    .qanswer.timeout small { color: #f58e84; }
     .judge { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
     .judge button { min-height: 62px; border: 0; border-radius: 20px; color: #fff; font: 600 1.4rem/1 var(--display);   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
-    .judge .right { background: linear-gradient(180deg, #23a04c, #157535); }
-    .judge .wrong { background: linear-gradient(180deg, #ef2a37, #b3000f); }
+    .judge .right { background: linear-gradient(180deg, #1a7444, #004f46); }
+    .judge .wrong { background: linear-gradient(180deg, #cc1236, #a72144); }
     .mini { display: flex; gap: 8px; margin-top: 12px; }
     .mini button { flex: 1; min-height: 44px; border: 0; border-radius: 999px; background: var(--fill); color: var(--label); font: inherit; font-weight: 600; }
     .waiting { margin-top: 16px; padding: 16px; border-radius: var(--r); text-align: center; font-weight: 600; }
@@ -77,7 +77,7 @@
     .vote .grid button small { display: block; font: 600 0.75rem/1.2 Inter, system-ui, sans-serif; text-transform: none; opacity: 0.9; margin-top: 4px; }
     .vote .who { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .vote .who span { padding: 8px 8px; border-radius: 999px; background: var(--fill); font-size: 0.85rem; font-weight: 600; }
-    .vote .who span.done { background: #18803c; color: #fff; }
+    .vote .who span.done { background: #1a7444; color: #fff; }
     .bars { margin-top: 16px; display: grid; gap: 8px; }
     .bar { display: grid; grid-template-columns: 90px 1fr 28px; align-items: center; gap: 8px; font-weight: 600; }
     .bar i { display: block; height: 14px; border-radius: 7px; background: var(--c); min-width: 4px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25); }
@@ -88,7 +88,7 @@
     :root[data-drink="off"] .drink-only { display: none !important; }
     .cell .sub { display: block; color: var(--secondary); font-size: 0.8rem; margin-top: 2px; }
     /* Startknopf bleibt beim Scrollen durch die Einstellungen unten sichtbar (wie eine iOS-Aktionsleiste) */
-    .cta-bar { position: sticky; bottom: 0; z-index: 5; margin: 16px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(10, 10, 16, 0.85) 30%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .cta-bar { position: sticky; bottom: 0; z-index: 5; margin: 16px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(5, 18, 48, 0.85) 30%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
     @media (prefers-color-scheme: light) { .cta-bar { background: linear-gradient(rgba(242, 242, 247, 0), rgba(242, 242, 247, 0.9) 30%); } }
     .cta-bar .btn { margin-top: 0; }
     .cta-bar .btn + .btn { margin-top: 8px; }
@@ -116,9 +116,9 @@
     .room .btns button { min-height: 48px; border: 0; border-radius: 999px; background: var(--fill); color: var(--label); font: inherit; font-weight: 600; }
     .code-input { width: 100%; min-height: 64px; margin-top: 8px; border: 0; border-radius: 16px; background: var(--fill); color: var(--label); text-align: center; font: 600 2.6rem/1 var(--display);   }
     .netpill { display: inline-flex; align-items: center; gap: 8px; }
-    .netpill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #8e8e93; }
-    .netpill.on::before { background: #30d158; }
-    .netpill.off::before { background: #ff453a; }
+    .netpill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #70727c; }
+    .netpill.on::before { background: #00b49b; }
+    .netpill.off::before { background: #f58e84; }
     .you { margin: 0 0 8px; padding: 8px 16px; border-radius: 14px; background: var(--fill); font-weight: 600; text-align: center; }
 
     /* Ende */
@@ -134,7 +134,7 @@
     .rank .nm { font: 600 1.15rem/1 var(--display);  }
     .rank .st2 { color: var(--secondary); font-size: 0.9rem; }
 
-    .fx { position: fixed; left: 12px; right: 12px; top: calc(12px + env(safe-area-inset-top)); z-index: 40; max-width: 520px; margin: 0 auto; padding: 16px; border-radius: 24px; text-align: center; background: var(--c, #d20515); color: #fff; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); animation: pop 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .fx { position: fixed; left: 12px; right: 12px; top: calc(12px + env(safe-area-inset-top)); z-index: 40; max-width: 520px; margin: 0 auto; padding: 16px; border-radius: 24px; text-align: center; background: var(--c, #cc1236); color: #fff; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); animation: pop 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
     .fx b { display: block; font: 600 2.1rem/1.05 var(--display);  }
     .room .code, .code-input { text-transform: uppercase; letter-spacing: 0.18em; }
     button.dp { width: 100%; border: 0; text-align: left; font: inherit; cursor: pointer; }
@@ -143,20 +143,20 @@
     .hist-row { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; padding: 8px 16px; text-align: left; }
     .hist-row small { display: block; color: var(--secondary); margin-top: 2px; }
     .hist-mark { font-weight: 600; }
-    .hist-row.ok .hist-mark { color: #30d158; }
-    .hist-row.bad .hist-mark { color: #ff6961; }
-    @media (prefers-color-scheme: light) { .hist-row.ok .hist-mark { color: #1a7f37; } .hist-row.bad .hist-mark { color: #c4001a; } }
+    .hist-row.ok .hist-mark { color: #00b49b; }
+    .hist-row.bad .hist-mark { color: #f58e84; }
+    @media (prefers-color-scheme: light) { .hist-row.ok .hist-mark { color: #1a7444; } .hist-row.bad .hist-mark { color: #cc1236; } }
 
   </style>
   <link rel="stylesheet" href="/apple.css" />
   <script src="/klirr.js" defer></script>
   <style>
     /* Eigener Akzent für „Der Dümmste fliegt“: Violett */
-    :root { --accent: var(--violet); --accent-ink: #fff; --tint: #b69cff; }
-    @media (prefers-color-scheme: light) { :root { --tint: #6d28d9; } }
+    :root { --accent: var(--violet); --accent-ink: #fff; --tint: #b5b1d8; }
+    @media (prefers-color-scheme: light) { :root { --tint: #6450a1; } }
 
     /* ---------- Bewegung: nur bei echten Wechseln (JS setzt die Klassen) ---------- */
-    @property --amb { syntax: '<color>'; inherits: true; initial-value: #7c3aed; }
+    @property --amb { syntax: '<color>'; inherits: true; initial-value: #6450a1; }
     body.dumm-play::before { content: ""; display: block; position: fixed; inset: -20vh -20vw; z-index: 0; pointer-events: none;
       background: radial-gradient(40vmax 34vmax at 18% 8%, color-mix(in srgb, var(--amb) 34%, transparent), transparent 70%),
                   radial-gradient(36vmax 30vmax at 88% 92%, color-mix(in srgb, var(--amb) 22%, transparent), transparent 70%);
@@ -365,7 +365,7 @@
   const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   // Gleiche Personenfarben wie im Konferenztrinken (weiße Schrift ≥ 4,5 : 1 Kontrast).
-  const PALETTE = ['#0a6ed1', '#8e44c9', '#b85400', '#0b7285', '#4c4cdb', '#946800', '#c2185b', '#7a5a35']; // ohne Rot/Grün: die bedeuten „falsch/trinken“ und „richtig“
+  const PALETTE = ['#006eb8', '#6450a1', '#ae5224', '#547076', '#6b7140', '#986f2d', '#b73f74', '#8c4c62']; // ohne Rot/Grün: die bedeuten „falsch/trinken“ und „richtig“
   const lines = (text) => String(text || '').split('\n').map((s) => s.trim()).filter(Boolean);
   const initial = (name) => [...name][0] || '?';
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -927,7 +927,7 @@
   function sparks(card, color) {
     for (let i = 0; i < 22; i++) {
       const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 160;
-      card.append(el('i', { className: 'spark', style: `--sc: ${i % 3 ? color : '#ffd60a'}; --dx: ${Math.cos(a) * d}px; --dy: ${Math.sin(a) * d}px; --r: ${Math.random() * 540 - 270}deg; animation-delay: ${Math.random() * 80}ms` }));
+      card.append(el('i', { className: 'spark', style: `--sc: ${i % 3 ? color : '#fcb315'}; --dx: ${Math.cos(a) * d}px; --dy: ${Math.sin(a) * d}px; --r: ${Math.random() * 540 - 270}deg; animation-delay: ${Math.random() * 80}ms` }));
     }
     setTimeout(() => card.querySelectorAll('.spark').forEach((x) => x.remove()), 1100);
   }
@@ -956,7 +956,7 @@
       seenFx.v = qKey;
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         card.classList.add(v.kind === 'right' ? 'hit-right' : 'hit-wrong');
-        if (v.kind === 'right') requestAnimationFrame(() => sparks(card, '#30d158'));
+        if (v.kind === 'right') requestAnimationFrame(() => sparks(card, '#00b49b'));
       }
     }
     if (canControl()) {
@@ -979,7 +979,7 @@
   function verdictCard(v) {
     const who = state.players.find((x) => x.name === v.name);
     const mine = v.name === me();
-    const card = el('div', { className: 'verdict', style: `--c: ${v.kind === 'right' ? '#18803c' : v.kind === 'out' ? '#1c1c1f' : '#c8101e'}` });
+    const card = el('div', { className: 'verdict', style: `--c: ${v.kind === 'right' ? '#1a7444' : v.kind === 'out' ? '#1c2743' : '#cc1236'}` });
     if (v.kind === 'right') {
       card.append(el('b', { textContent: 'Richtig' }), el('p', { textContent: v.left > 0 ? `${mine ? 'Du darfst' : `${v.name} darf`} noch ${plural(v.left, 'Schluck', 'Schlucke')} verteilen` : `${mine ? 'Du bist' : `${v.name} ist`} sicher.` }));
       if (v.left > 0 && canControl()) {
@@ -1040,7 +1040,7 @@
   function stageResult() {
     const r = state.voteRes;
     const next = () => canControl() ? el('button', { className: 'btn', textContent: alive().length > 2 ? 'Nächste Runde' : alive().length === 2 ? 'Zum Finale' : 'Zur Siegerehrung', onclick: nextRound }) : null;
-    if (r.none) return [el('div', { className: 'verdict', style: '--c: #18803c' }, el('b', { textContent: 'Niemand fliegt' }), el('p', { textContent: r.reason })), next()].filter(Boolean);
+    if (r.none) return [el('div', { className: 'verdict', style: '--c: #1a7444' }, el('b', { textContent: 'Niemand fliegt' }), el('p', { textContent: r.reason })), next()].filter(Boolean);
     const mine = r.target === me();
     const max = Math.max(1, ...Object.values(r.counts || {}));
     const verdict = el('div', { className: 'verdict', style: `--c: ${colorOf(r.target)}` },
@@ -1130,7 +1130,7 @@
     $('roundLabel').textContent = roundLabel();
     document.body.classList.add('dumm-play');
     const ambName = state.phase === 'play' ? cur()?.name : state.voteRes?.target;
-    document.body.style.setProperty('--amb', ambName ? colorOf(ambName) : '#7c3aed');
+    document.body.style.setProperty('--amb', ambName ? colorOf(ambName) : '#6450a1');
     $('dplayers').replaceChildren(...playersStrip());
     const stage = state.phase === 'vote' ? stageVote() : state.phase === 'result' ? stageResult() : stagePlay();
     $('stage').replaceChildren(...stage);
@@ -1145,7 +1145,7 @@
     const seen = new Set((prev.fx || []).map((f) => f.id));
     const fresh = nextState.fx.filter((f) => !seen.has(f.id) && f.name === mine);
     if (!fresh.length) return;
-    flash(fresh.map((f) => f.text).join(' · '), fresh.some((f) => f.kind !== 'drink') ? '#c8101e' : colorOf(mine));
+    flash(fresh.map((f) => f.text).join(' · '), fresh.some((f) => f.kind !== 'drink') ? '#cc1236' : colorOf(mine));
     if (drinkOn()) window.Klirr?.moment();
     try { navigator.vibrate?.([200, 80, 200]); } catch {}
   }

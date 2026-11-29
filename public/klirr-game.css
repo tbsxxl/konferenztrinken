@@ -3,19 +3,19 @@
 /* Gemeinsame Klirr-Schicht für übernommene Spiele (Wizard, Flip 7): Mitternacht-Look und Zurück-Link. */
 [hidden] { display: none !important; }
 :root[data-theme="dark"] {
-  --bg: #0a0a10;
-  --surface: #1b1926;
-  --surface-2: #282636;
-  --sheet-bg: rgba(27, 25, 38, .94);
-  --glass: rgba(40, 37, 58, .55);
-  --glass-strong: rgba(27, 25, 38, .82);
+  --bg: #051230;
+  --surface: #1c2743;
+  --surface-2: #283452;
+  --sheet-bg: rgba(28, 39, 67, .94);
+  --glass: rgba(40, 52, 82, .55);
+  --glass-strong: rgba(28, 39, 67, .82);
 }
 html[data-theme="dark"] body {
-  background: radial-gradient(120% 60% at 50% -10%, #221d3a 0%, transparent 60%), linear-gradient(#14121f, #0a0a10 420px) #0a0a10 no-repeat;
+  background: linear-gradient(#0c1a3a, #051230 420px) #051230 no-repeat;
 }
 .klirr-back {
   display: inline-flex; align-items: center; min-height: 44px; margin: -8px 0 -6px -2px;
-  color: var(--klirr-tint, #ffb340); text-decoration: none; font-size: .95rem; font-weight: 500;
+  color: var(--klirr-tint, #fcb315); text-decoration: none; font-size: .95rem; font-weight: 500;
 }
 /* HIG: Tippflächen mindestens 44 pt */
 .seg button { min-height: 44px; }
@@ -34,14 +34,14 @@ html[data-theme="dark"] body {
 
 /* Transparenz reduzieren / Kontrast erhöhen: Glas-Leisten deckend */
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .glass, .toolbar, .bottombar__row, .toast, .sheet { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: #1b1926 !important; }
+  .glass, .toolbar, .bottombar__row, .toast, .sheet { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: #1c2743 !important; }
 }
 
 /* Trinkmodus-Schalter: Unterzeile */
 .settingRow__sub { font-weight: 400; color: var(--ink-2); font-size: .8rem; margin-top: 2px; }
 
 /* Heller Modus: Zurück-Link dunkler, damit er auf Hell lesbar bleibt */
-:root:not([data-theme="dark"]) .klirr-back { color: var(--klirr-tint-light, #1c1c1e); }
+:root:not([data-theme="dark"]) .klirr-back { color: var(--klirr-tint-light, #1c2743); }
 
 /* Flip 7: Entfernen- und Bust-Knöpfe mit 44-pt-Tippfläche (optisch gleich groß) */
 .seat__x { position: relative; }

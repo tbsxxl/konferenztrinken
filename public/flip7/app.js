@@ -12,7 +12,14 @@ const MAX_PLAYERS = 18;
 const MAX_UNDO = 40;
 
 // Apple-Systemfarben (iOS), kräftig genug für vollflächige Kacheln
+// Spielerfarben nach Sanzo Wada (A Dictionary of Color Combinations), alle mit weißer Schrift ≥ 4.5:1.
+// Gleiche Reihenfolge wie die frühere Apple-Palette (Blau, Grün, Orange, Lila, Rot, Türkis, Indigo, Pink,
+// Mint, Gelb, Braun, Grau), damit gespeicherte Spieler ihren Farbton behalten.
 const PALETTE = [
+  "#006eb8", "#437742", "#ae5224", "#6450a1", "#b73f74", "#007190",
+  "#1c4286", "#8c4c62", "#547076", "#986f2d", "#7c4226", "#70727c"
+];
+const APPLE_PALETTE = [
   "#0a84ff", "#30b94d", "#ff9500", "#af52de", "#ff3b30", "#30b0c7",
   "#5856d6", "#ff2d55", "#00b8a9", "#ffcc00", "#a2845e", "#8e8e93"
 ];
@@ -97,7 +104,9 @@ function load() {
   const s = storageGet(STORE_KEY);
   if (s && s.game && Array.isArray(s.game.players)) {
     game = { ...newGame(), ...s.game };
-    game.players.forEach((p) => { const k = OLD_PALETTE.indexOf(p.color); if (k >= 0) p.color = PALETTE[k]; });
+    game.players.forEach((p) => {
+      for (const prev of [OLD_PALETTE, APPLE_PALETTE]) { const k = prev.indexOf(p.color); if (k >= 0) { p.color = PALETTE[k]; break; } }
+    });
     undoStack = Array.isArray(s.undo) ? s.undo.slice(-MAX_UNDO) : [];
     lastDeltas = s.lastDeltas || null;
     return;

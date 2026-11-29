@@ -50,8 +50,8 @@
       <clipPath id="klc"><circle id="klcA" r="${A[2]}"/></clipPath></defs>
       <g id="klA">${lensSvg('klm', A[2])}</g>
       <g id="klB">${lensSvg('klm', B[2])}</g>
-      <g class="lens" clip-path="url(#klc)"><circle id="klL" r="${B[2]}" fill="#ffb340"/></g>
-      <circle class="p1" cx="146" cy="40" r="7" fill="#ffb340"/><circle class="p2" cx="160" cy="26" r="3.5" fill="#ffb340"/></svg>`;
+      <g class="lens" clip-path="url(#klc)"><circle id="klL" r="${B[2]}" fill="#fcb315"/></g>
+      <circle class="p1" cx="146" cy="40" r="7" fill="#fcb315"/><circle class="p2" cx="160" cy="26" r="3.5" fill="#fcb315"/></svg>`;
     document.body.append(o);
     const $q = (id) => o.querySelector('#' + id);
     const place = (k) => {   // k = 0: weit auseinander, 1: Endlage
