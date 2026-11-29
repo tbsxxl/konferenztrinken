@@ -304,6 +304,31 @@
   // ---------- Spielzustand ----------
   // phase: board → q (Frage offen) / stake (Einsatzfeld) → board … → final-bet → final-q → end
   let S = store.get('wand-state', null);
+
+  // Farbumzug: Spielstände von vor dem Update tragen alte Spieler-, Team- und Spaltenfarben.
+  // Sie werden beim Laden auf die heutige Palette abgebildet (gleiche Position).
+  const OLD_PALETTES = [
+    ['#0a6ed1', '#8e44c9', '#b85400', '#0b7285', '#4c4cdb', '#946800', '#c2185b', '#7a5a35'],
+    ['#006eb8', '#6450a1', '#ae5224', '#547076', '#6b7140', '#986f2d', '#b73f74', '#8c4c62'],
+  ];
+  const OLD_TEAM_COLORS = [['#0a6ed1', '#b85400', '#8e44c9', '#0b7285'], ['#006eb8', '#ae5224', '#6450a1', '#547076']];
+  const OLD_COLUMNS = [
+    ['#3b5bdb', '#0c8599', '#7048e8', '#d6336c', '#2f9e44', '#e8590c', '#1c7ed6', '#ae3ec9'],
+    ['#006eb8', '#00939b', '#6450a1', '#b73f74', '#437742', '#ae5224', '#40456a', '#986f2d'],
+  ];
+  function newColor(c, olds, now) {
+    for (const old of olds) { const k = old.indexOf(String(c).toLowerCase()); if (k >= 0) return now[k % now.length]; }
+    return c;
+  }
+  if (S && Array.isArray(S.players)) {
+    const teamNow = TEAMS.map((t) => t[1]);
+    S.players.forEach((p) => {
+      if (p.name === 'Team Petrol') p.name = 'Team Gelb';
+      p.color = newColor(newColor(p.color, OLD_TEAM_COLORS, teamNow), OLD_PALETTES, PALETTE);
+    });
+    (S.wall || []).forEach((col) => { col.color = newColor(col.color, OLD_COLUMNS, KCOL); });
+    store.set('wand-state', S);
+  }
   const save = () => store.set('wand-state', S);
   const show = (id) => { ['setup', 'game'].forEach((s) => { $(s).hidden = s !== id; }); };
   const drinkOn = () => !!S?.cfg?.drink;

@@ -86,7 +86,9 @@ vom Grund abheben; Grün- und Grenadine-Töne sind ausgenommen.
 | Spieler 1–8 | Calamine Blue, Yellow Orange, Grayish Lavender A, Hermosa Pink, Lemon Yellow, Pale King’s Blue, Vinaceous Cinnamon, Maple | #78cdd0 #f99d1b #b5b1d8 #f9c1ce #f8ed43 #a7d4e4 #eea78c #c59f6b |
 | Teams | Blau, Orange, Violett, Gelb (vorher Petrol) | Spieler 1, 2, 3, 5 |
 | Richtig / Falsch | Light Green Yellow / Coral Red | #c7d14f / #f58e84 |
-| Quizwand-Spalten | Spielerfarben, gedämpft mit dem Grund gemischt; geholte Felder voll in der Spielerfarbe | – |
+| Quizwand-Spalten | offene Felder voll in der Spaltenfarbe (Slate-Zahlen); gespielte Felder auf Fläche 1 mit Streifen in der Spielerfarbe | – |
 
 **Wer dran ist:** Karte angehoben mit Ring (dunkel Naples, hell Slate), darunter „… IST DRAN“ in der Spielerfarbe
 (hell: Slate). **Unverändert:** geheime Imposter-Karte für alle Rollen gleich; Hub ohne Spielerfarben.
+
+**Nachtrag:** Im Dunkelmodus waren die gedämpften Quizwand-Felder zu dunkel (Besitzer, Screenshot). Seitdem leuchten offene Felder voll; ältere Spielstände werden beim Laden auf die neuen Farben umgestellt.
