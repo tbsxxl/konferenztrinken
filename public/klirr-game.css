@@ -182,3 +182,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 .chip, .tag { border-radius: 4px !important; }
 .pCard__name .tag, .player__name .tag, .pCard__name .chip { -webkit-text-stroke: 0 !important; font-style: normal !important; color: var(--a-ink) !important; vertical-align: middle; }
 .pCard__name .tag:not(.tag--turn) { background: #fff !important; }
+/* Flip 7: Namen nicht anschneiden (Umriss und Schräglage brauchen etwas Luft) */
+.player__name { padding: 3px 8px 3px 3px !important; margin: -3px -8px -3px -3px !important; }
+.player__btn .player__total, .player__btn small, .player__foot { color: var(--on) !important; }

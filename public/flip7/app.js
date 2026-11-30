@@ -11,10 +11,16 @@ const LEGACY_KEY = "flip7_state_v10";
 const MAX_PLAYERS = 18;
 const MAX_UNDO = 40;
 
-// Klassische Arcade-Farben, kräftig genug für weiße Schrift (≥ 4.9:1). Gleiche Reihenfolge wie die frühere
-// Apple-Palette (Blau, Grün, Orange, Lila, Rot, Türkis, Indigo, Pink, Mint, Gelb, Braun, Grau),
-// damit gespeicherte Spieler ihren Farbton behalten.
+// Klirr-Spielerfarben in derselben Reihenfolge wie im Hub (Rot, Blau, Grün, Orange, Gelb, Lila, Cyan, Pink,
+// Limette, Weiß), dazu Indigo und Sand für Runden mit mehr als zehn Leuten. Alle mit dunkler Schrift ≥ 5:1.
 const PALETTE = [
+  "#ff4040", "#3b8cff", "#2fd85a", "#ff8c1a", "#ffe100", "#b36bff",
+  "#26d9ff", "#ff5cc8", "#b4f03c", "#f0f0f0", "#9d9bff", "#d9b77a"
+];
+// Ältere Paletten hatten die Apple-Reihenfolge (Blau, Grün, Orange, Lila, Rot, Türkis, Indigo, Pink, Mint, Gelb,
+// Braun, Grau): gleicher Farbton → gleicher Farbton in der neuen Palette.
+const HUE_FROM_OLD = ["#3b8cff", "#2fd85a", "#ff8c1a", "#b36bff", "#ff4040", "#26d9ff", "#9d9bff", "#ff5cc8", "#b4f03c", "#ffe100", "#d9b77a", "#f0f0f0"];
+const CLASSIC_DARK_PALETTE = [
   "#1f5fd6", "#1d7f3a", "#b85000", "#7b3fd1", "#d02030", "#0b7894",
   "#4a3fc4", "#b8237f", "#0d7a6c", "#8a6d00", "#8a4b20", "#5f6670"
 ];
@@ -56,7 +62,8 @@ function onColor(hex) {
   if (!Number.isFinite(n)) return "#fff";
   const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
   const L = 0.2126 * lin(n >> 16) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
-  return L > 0.3 ? "#1c1c1e" : "#fff"; // helle Farben (Orange, Grün, Mint, Gelb …) mit dunkler Schrift
+  // Schrift mit dem besseren Kontrast: Weiß oder Klirr-Indigo (#051230, L ≈ 0,0066)
+  return (L + 0.05) / 0.0566 >= 1.05 / (L + 0.05) ? "#051230" : "#fff";
 }
 /* Kachelflächen: kräftig, aber dunkel genug für weiße Schrift (Kontrast ≥ 4,5:1 nach WCAG / Apple HIG) */
 function luminance(hex) {
@@ -77,7 +84,7 @@ function darkenTo(hex, maxL) {
 const surfaceCache = new Map();
 function surface(c) {
   if (!surfaceCache.has(c)) {
-    surfaceCache.set(c, onColor(c) === "#fff" ? [darkenTo(c, 0.11), darkenTo(c, 0.06)] : [c, darkenTo(c, 0.26)]);
+    surfaceCache.set(c, onColor(c) === "#fff" ? [darkenTo(c, 0.11), darkenTo(c, 0.06)] : [c, darkenTo(c, 0.22)]);
   }
   return surfaceCache.get(c);
 }
@@ -109,7 +116,7 @@ function load() {
   if (s && s.game && Array.isArray(s.game.players)) {
     game = { ...newGame(), ...s.game };
     game.players.forEach((p) => {
-      for (const prev of [OLD_PALETTE, APPLE_PALETTE, WADA_PALETTE]) { const k = prev.indexOf(p.color); if (k >= 0) { p.color = PALETTE[k]; break; } }
+      for (const prev of [OLD_PALETTE, APPLE_PALETTE, WADA_PALETTE, CLASSIC_DARK_PALETTE]) { const k = prev.indexOf(p.color); if (k >= 0) { p.color = HUE_FROM_OLD[k]; break; } }
     });
     undoStack = Array.isArray(s.undo) ? s.undo.slice(-MAX_UNDO) : [];
     lastDeltas = s.lastDeltas || null;
