@@ -480,3 +480,48 @@ html body .winner span { color: #fff !important; opacity: 1 !important; font-fam
 .hint-line { display: table !important; margin: 14px auto 10px !important; padding: 6px 12px !important; border-radius: 6px; background: var(--a-ink); color: #fff !important;
   font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem !important; box-shadow: 0 0 0 2px #fff; }
 .hint-line b { color: var(--a-yellow) !important; font-weight: 400 !important; }
+
+/* ---------- Zeig’s! ---------- */
+/* Teamstände: Karten in Teamfarbe mit Rahmen, Schrift weiß */
+html body .board .t { border-radius: 8px !important; color: #fff !important; padding: 10px 12px 12px !important;
+  background: radial-gradient(90% 120% at 25% 20%, color-mix(in srgb, var(--c) 55%, #fff), color-mix(in srgb, var(--c) 60%, var(--a-ink))) !important;
+  box-shadow: inset 0 0 0 4px var(--c), 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; }
+html body .board .t.on { box-shadow: inset 0 0 0 4px var(--c), 0 0 0 3px var(--a-ink), 0 0 0 7px var(--a-yellow), 4px 5px 0 7px var(--a-ink) !important; }
+html body .board .t.on::after { display: none !important; }
+html body .board .t small { color: #fff !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; }
+html body .board .t small::before { display: none; }
+html body .board .t b { color: var(--a-yellow) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-shadow: 2px 2px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
+html body .board .bar { border-radius: 0 !important; background: #000 !important; height: 8px !important; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4); }
+html body .board .bar i { background: linear-gradient(var(--a-yellow), #f99d1b) !important; }
+/* Zug-Karte (A – Erklären) */
+html body .turnbox { border-radius: 10px !important; color: #fff !important;
+  background: radial-gradient(90% 90% at 50% 20%, color-mix(in srgb, var(--c) 55%, #fff), color-mix(in srgb, var(--c) 60%, var(--a-ink))) !important;
+  box-shadow: inset 0 0 0 4px var(--c), 0 0 0 3px var(--a-ink), 5px 6px 0 var(--a-ink) !important; }
+html body .turnbox .mode .kl-ico { border-radius: 8px !important; background: var(--a-yellow) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink); }
+html body .turnbox b { color: #fff !important; -webkit-text-stroke: 6px var(--a-ink); paint-order: stroke fill; }
+html body .turnbox p, html body .turnbox .all { color: #fff !important; font-family: var(--a-mono) !important; font-weight: 400 !important; opacity: 1 !important;
+  text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
+html body .turnbox .all { background: #000 !important; border-radius: 4px !important; text-shadow: none; }
+/* Schwierigkeit */
+.levels button { border-radius: 10px !important; background: #fff !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important;
+  font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; }
+.levels button:nth-child(1) { background: linear-gradient(180deg, #d6f7b8, #87c540) !important; }
+.levels button:nth-child(2) { background: linear-gradient(180deg, #fffbb0, var(--a-yellow)) !important; }
+.levels button:nth-child(3) { background: linear-gradient(180deg, #ffb3b3, #ff4040) !important; }
+.levels button small { color: var(--a-ink) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; font-style: normal; text-transform: none; }
+.levels button:active { translate: 2px 3px; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
+/* Uhr und Begriff */
+.timer { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow) !important; font-size: 5rem !important;
+  text-shadow: 4px 4px 0 var(--a-ink), -2px -2px 0 var(--a-ink), 2px -2px 0 var(--a-ink), -2px 2px 0 var(--a-ink); }
+.timer.low { color: #ff4040 !important; animation: a-blink 0.6s steps(1) infinite; }
+.tbar { border-radius: 0 !important; background: #000 !important; height: 10px !important; box-shadow: 0 0 0 2px var(--a-ink); }
+.tbar i { border-radius: 0 !important; background: linear-gradient(var(--a-yellow), #f99d1b) !important; }
+html body .word { border-radius: 10px !important; background: var(--a-panel) !important; color: #fff !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink), 5px 6px 0 6px rgba(5, 18, 48, 0.4) !important; }
+html body .word small { color: var(--a-yellow) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.06em; }
+html body .word b { color: #fff !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; -webkit-text-stroke: 6px var(--a-ink); paint-order: stroke fill; }
+html body .judge .yes, html body .judge .no, html body .judge .right, html body .judge .wrong, html body .guess .yes, html body .guess .no { box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; }
+html body .judge .yes:active, html body .judge .no:active { box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
+.whowon button { border-radius: 10px !important; border: 0 !important; color: var(--a-ink) !important; background: var(--c, #fff) !important; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important;
+  font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; }
+.whowon button.none { background: #fff !important; }
+.board + .list, .board + div { margin-top: 18px !important; }
