@@ -507,6 +507,7 @@
       const c = el('div', { className: 'card' });
       c.innerHTML = `<div><div class="figure">${PERSON}</div><span class="big"></span><div class="hint"></div></div>`;
       c.querySelector('.big').textContent = name;
+      c.style.setProperty('--c', colorOf(name)); // nur die verdeckte Karte trägt die Farbe der Person, nie die Rolle
       c.querySelector('.hint').textContent = role === 'local' ? `Handy an ${name} geben. Nur ${name} schaut hin.` : 'Nur du schaust hin.';
       return [c, el('button', { className: 'btn', textContent: 'Karte aufdecken', onclick: onToggle })];
     }

@@ -594,3 +594,40 @@ html body .verdict p { color: #fff !important; font-family: var(--a-mono) !impor
 html body .verdict .targets { justify-content: center; }
 html body .verdict .targets button { border-radius: 8px !important; border: 0 !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important;
   font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; }
+
+/* ---------- Imposter ---------- */
+/* Verdeckte Karte: Rückseite wie eine Arcade-Spielkarte in der Farbe der Person */
+html body #stage .card:not(.flip) { border-radius: 14px !important; min-height: 360px;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.10) 0 10px, transparent 10px 20px),
+    radial-gradient(90% 80% at 50% 30%, color-mix(in srgb, var(--c, #3b8cff) 55%, #fff), color-mix(in srgb, var(--c, #3b8cff) 60%, var(--a-ink)) 85%) !important;
+  box-shadow: inset 0 0 0 5px var(--c, #3b8cff), inset 0 0 0 9px rgba(255, 255, 255, 0.85), 0 0 0 3px var(--a-ink), 6px 8px 0 var(--a-ink) !important; }
+html body #stage .card:not(.flip) .figure { width: 110px; height: 110px; border-radius: 12px !important; background: #000 !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink); place-items: center; }
+html body #stage .card:not(.flip) .figure svg { display: none; }
+html body #stage .card:not(.flip) .figure::before { content: "?"; font: 900 oblique 12deg 4.6rem/1 var(--a-black); color: var(--a-yellow); -webkit-text-stroke: 5px var(--a-ink); paint-order: stroke fill; animation: a-blink 1.4s steps(1) infinite; }
+html body #stage .card .big { font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; color: #fff !important;
+  -webkit-text-stroke: 7px var(--a-ink); paint-order: stroke fill; filter: drop-shadow(3px 4px 0 var(--a-ink)); font-size: clamp(2.2rem, 11vw, 3.4rem) !important; }
+html body #stage .card .hint, html body #stage .card .who, html body #stage .card .small { font-family: var(--a-mono) !important; font-weight: 400 !important; color: #fff !important; opacity: 1 !important;
+  text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
+/* Aufgedeckte Karte: für alle Rollen gleich – dunkle Tafel, Wort gelb */
+html body #stage .card.flip { border-radius: 14px !important; min-height: 360px; background: radial-gradient(90% 70% at 50% 20%, #1b3a8a, var(--a-ink) 75%) !important;
+  box-shadow: 0 0 0 4px var(--a-yellow), 0 0 0 7px var(--a-ink), 6px 8px 0 7px var(--a-ink) !important; }
+html body #stage .card.flip .big { color: var(--a-yellow) !important; }
+html body #stage .card .tip { background: #000 !important; color: var(--a-yellow) !important; border-radius: 6px !important; font-family: var(--a-mono) !important; font-weight: 400 !important; box-shadow: 0 0 0 2px #fff; }
+/* Reihenfolge, Abstimmung, Ergebnis */
+.order { gap: 8px !important; }
+.order .rchip { border-radius: 6px !important; background: var(--c) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important;
+  font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; }
+.order .rchip .ini { border-radius: 4px !important; background: var(--a-ink) !important; color: #fff !important; font-family: var(--a-mono) !important; }
+.vote-grid button { border-radius: 10px !important; color: #fff !important; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important;
+  background: radial-gradient(100% 120% at 30% 20%, color-mix(in srgb, var(--c) 55%, #fff), color-mix(in srgb, var(--c) 60%, var(--a-ink))) !important;
+  font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; -webkit-text-stroke: 5px var(--a-ink); paint-order: stroke fill; }
+.vote-grid button[aria-pressed="true"] { outline: 4px solid var(--a-yellow) !important; }
+.vote-grid button:active { translate: 2px 3px; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
+.votes, .verdict .drinks { font-family: var(--a-mono) !important; font-weight: 400 !important; }
+.score { font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; color: #fff !important; }
+.score b { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow) !important; }
+.score:first-of-type { color: var(--a-yellow) !important; }
+.room .code { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow) !important; letter-spacing: 0.2em; text-shadow: 0 0 10px rgba(255,242,0,0.5); }
+.code-input { border-radius: 10px !important; background: #000 !important; color: var(--a-yellow) !important; font-family: var(--a-mono) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+.wait { background: var(--a-panel) !important; color: #fff !important; border-radius: 10px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
