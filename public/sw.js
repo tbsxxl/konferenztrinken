@@ -38,7 +38,7 @@ function describe(msg, round) {
   const line = (list, key) => {
     const v = values[key], give = RULES[key][0] === 'give', many = list.length > 1;
     if (!list.length || !v) return null;
-    if (v === 'ex') return give ? `${names(list)} ${many ? 'verteilen je' : 'verteilt'} ein Ex` : `${names(list)} ${many ? 'müssen' : 'muss'} exen 🍺`;
+    if (v === 'ex') return give ? `${names(list)} ${many ? 'verteilen je' : 'verteilt'} ein Ex` : `${names(list)} ${many ? 'müssen' : 'muss'} exen`;
     return `${names(list)} ${give ? (many ? 'verteilen' : 'verteilt') : (many ? 'trinken' : 'trinkt')} ${v}`;
   };
   const score = (e) => `${e.home} ${e.hs}:${e.as} ${e.away}`;
@@ -48,23 +48,23 @@ function describe(msg, round) {
   const push = (l) => { if (l) lines.push(l); };
   for (const e of msg.events || []) {
     if (e.kind === 'goal') {
-      title ||= `⚽ Tor für ${e.team}`;
+      title ||= `Tor für ${e.team}`;
       lines.push(score(e));
       push(line(owners(e.team), 'teamGoal'));
       push(line(owners(e.opp), 'conceded'));
     } else if (e.kind === 'scorer') {
-      title ||= `🎯 ${e.player} trifft ${e.minute}`;
-      if (title.startsWith('⚽')) lines.unshift(`🎯 ${e.player} ${e.minute}`);
+      title ||= `${e.player} trifft ${e.minute}`;
+      if (title.startsWith('Tor für')) lines.unshift(`Torschütze: ${e.player} ${e.minute}`);
       push(line(pickers(e.player), 'pickGoal'));
     } else if (e.kind === 'red') {
-      title ||= `🟥 Rot für ${e.player} ${e.minute}`;
+      title ||= `Rot für ${e.player} ${e.minute}`;
       push(line([...new Set([...pickers(e.player), ...owners(e.team)])], 'red'));
     } else if (e.kind === 'ht') {
       title ||= `⏸️ Halbzeit: ${score(e)}`;
       const behind = e.hs === e.as ? null : e.hs < e.as ? e.home : e.away;
       if (behind) push(line(owners(behind), 'halftime'));
     } else if (e.kind === 'ft') {
-      title ||= `🏁 Abpfiff: ${score(e)}`;
+      title ||= `Abpfiff: ${score(e)}`;
       if (e.hs === e.as) {
         push(line([...owners(e.home), ...owners(e.away)], 'draw'));
       } else {

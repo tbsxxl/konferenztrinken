@@ -292,6 +292,7 @@
   <section id="hofBox" hidden>
     <h2 class="shelf-title">Bestenliste <span>Siege</span></h2>
     <ol class="list hof" id="hof"></ol>
+    <button type="button" class="hof-reset" id="hofReset">Bestenliste zurücksetzen</button>
   </section>
   <h2 class="shelf-title">Mehr</h2>
   <div class="list links" style="padding: 0 14px">
@@ -443,6 +444,11 @@
   }
   renderHof();
   addEventListener('pageshow', renderHof);
+  $('hofReset').addEventListener('click', () => {
+    const before = lsGet('klirr-wins', '{}');
+    lsSet('klirr-wins', '{}'); renderHof();
+    window.Klirr?.undoToast('Bestenliste zurückgesetzt', () => { lsSet('klirr-wins', before); renderHof(); });
+  });
   // Bereits installiert? Dann keinen Installationshinweis zeigen.
   const scan = $('scanSwitch');
   const syncScan = () => { scan.checked = window.Klirr ? Klirr.scanlines() : true; };

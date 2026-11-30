@@ -20,6 +20,29 @@ let elapsedBeforePause = 0;
 let timerPaused = false; // true, solange die App im Hintergrund ist
 let timerHandle = null;
 let pending = null;   // { r, c, span, teamA, teamB, candidateName }
+/* Klirr: Namen für X und O (aus der Hub-Liste, Tippen auf den Punktestand wechselt) – für Anzeige und Bestenliste */
+let tttNames = (() => { try { return JSON.parse(localStorage.getItem("ttt-names") || "{}"); } catch (e) { return {}; } })();
+function tttName(m) { return tttNames[m] || ""; }
+function hubNames() { try { return String(JSON.parse(localStorage.getItem("kt-names") || "null") || "").split("\n").map((x) => x.trim()).filter(Boolean); } catch (e) { return []; } }
+function cycleTttName(m) {
+  const list = ["", ...hubNames().filter((n) => n !== tttNames[m === "X" ? "O" : "X"])];
+  const i = list.indexOf(tttNames[m] || "");
+  tttNames[m] = list[(i + 1) % list.length];
+  try { localStorage.setItem("ttt-names", JSON.stringify(tttNames)); } catch (e) {}
+  renderTttNames();
+}
+function renderTttNames() {
+  for (const m of ["X", "O"]) {
+    const side = document.getElementById(m === "X" ? "sideX" : "sideO");
+    if (!side) continue;
+    let tag = side.querySelector(".ttt-name");
+    if (!tag) { tag = document.createElement("span"); tag.className = "ttt-name"; side.append(tag); }
+    tag.textContent = tttName(m) || "Name?";
+    side.setAttribute("role", "button"); side.tabIndex = 0;
+    side.setAttribute("aria-label", `${m}: ${tttName(m) || "kein Name"} – antippen zum Wechseln`);
+  }
+  setCurrentPlayerLabel();
+}
 let roundOutcome = null; // null | { winner: 'X' | 'O' | null } – null-winner = Unentschieden
 let scores = { X: 0, O: 0 };
 
@@ -42,7 +65,7 @@ function setCurrentPlayerLabel() {
   const el = document.getElementById("currentPlayer");
   const finished = !!roundOutcome;
   if (el) {
-    el.textContent = finished ? "Runde beendet" : `Spieler ${currentPlayer} ist am Zug`;
+    el.textContent = finished ? "Runde beendet" : (tttName(currentPlayer) ? `${tttName(currentPlayer)} (${currentPlayer}) ist am Zug` : `Spieler ${currentPlayer} ist am Zug`);
     el.classList.toggle("is-x", !finished && currentPlayer === "X");
     el.classList.toggle("is-o", !finished && currentPlayer === "O");
   }
@@ -1178,7 +1201,9 @@ function commitMove(force = false){
   const winner = checkWin(lastSize);
   if (winner) {
     const drinkOn = !!window.Klirr?.drink("tictactoe");
-    const winText = drinkOn ? `Spieler ${winner} gewinnt! Spieler ${winner === "X" ? "O" : "X"} muss exen.` : `Spieler ${winner} gewinnt!`;
+    const wn = tttName(winner) || `Spieler ${winner}`, ln = tttName(winner === "X" ? "O" : "X") || `Spieler ${winner === "X" ? "O" : "X"}`;
+    const winText = drinkOn ? `${wn} gewinnt! ${ln} muss exen.` : `${wn} gewinnt!`;
+    if (tttName(winner)) window.Klirr?.win?.("tictactoe", [tttName(winner)], `${Date.now()}`);
     roundOutcome = { winner };
     adjustScore(winner, +1);
     setResult(winText, winner === "X" ? "x" : "o");
@@ -1729,3 +1754,11 @@ function init(){
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
 else init();
+
+// Klirr: Namen für X/O anzeigen und per Tippen wechseln
+for (const m of ["X", "O"]) {
+  const side = document.getElementById(m === "X" ? "sideX" : "sideO");
+  side?.addEventListener("click", () => cycleTttName(m));
+  side?.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cycleTttName(m); } });
+}
+renderTttNames();

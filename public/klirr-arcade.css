@@ -678,3 +678,22 @@ html body #stage .card:not(.flip) .figure::before, .wheel-wrap::after, html body
 body::after { background:
   radial-gradient(140% 100% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.32) 100%),
   repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.09) 0 1px, transparent 1px 3px) !important; }
+/* Kontrast (Arcade-Prüfung) */
+.hist, .hist-r, .hist-row, .hist-row small, .hist-row b { color: #fff !important; }
+.hist-r { color: var(--a-yellow) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
+.hist-row.ok .hist-mark { color: #87c540 !important; } .hist-row.bad .hist-mark { color: #ff8a8f !important; }
+.rchip .ini { background: var(--a-ink) !important; color: #fff !important; }
+.bet .ctl button[aria-pressed="true"].n { background: #ff4040 !important; }
+@media (orientation: landscape) and (max-height: 540px) {
+  /* Konferenz: Tab-Leiste als senkrechte Schiene rechts, Inhalt bleibt frei */
+  .tabbar { left: auto !important; right: calc(10px + env(safe-area-inset-right)) !important; top: 50% !important; bottom: auto !important; transform: translateY(-50%) !important; translate: none !important;
+    width: 84px !important; display: grid !important; grid-template-columns: 1fr !important; grid-auto-rows: 1fr; gap: 6px !important; }
+  .tabbar button { padding: 6px 0 !important; }
+  body:has(.tabbar) main { padding-right: calc(112px + env(safe-area-inset-right)) !important; padding-bottom: 24px !important; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  body > nav:has(> .tabbar) { left: auto !important; right: calc(10px + env(safe-area-inset-right)) !important; top: 0 !important; bottom: 0 !important; width: 84px !important;
+    display: flex !important; align-items: center !important; justify-content: center !important; padding: 0 !important; transform: none !important; }
+  body > nav > .tabbar { position: static !important; transform: none !important; right: auto !important; top: auto !important; }
+}
+.hof-reset { display: block; margin: 10px 6px 0 auto; min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--a-ink); font: 400 0.72rem/1 var(--a-mono); text-transform: uppercase; letter-spacing: 0.06em; text-decoration: underline; text-underline-offset: 3px; }
