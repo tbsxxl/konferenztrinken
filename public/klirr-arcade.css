@@ -351,3 +351,9 @@ h2.sec, .sec { text-transform: uppercase !important; font-style: oblique 12deg !
 .wheel-result .won { border-radius: 10px !important; background: var(--a-panel) !important; color: #fff !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important;
   font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; }
 .wheel-result .won img, .wheel-result .won .crest { border-radius: 6px !important; }
+
+/* Tab-Leiste unten (Konferenztrinken): Arcade-Tafel, gewählter Tab als gelber Knopf */
+.tabbar { border-radius: 12px !important; background: var(--a-panel) !important; border: 0 !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink), 5px 6px 0 6px rgba(5, 18, 48, 0.4) !important; padding: 6px !important; gap: 6px; }
+.tabbar button { border-radius: 8px !important; color: #fff !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.04em; font-size: 10px !important; }
+.tabbar button[aria-selected="true"] { background: linear-gradient(180deg, #fffbb0, var(--a-yellow)) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; }
+.tabbar button[aria-selected="true"] svg { stroke-width: 2.4; }

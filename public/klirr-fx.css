@@ -75,3 +75,11 @@
 .kl-note, .kl-undo { background: #0b1d47 !important; color: #fff !important; border: 0 !important; border-radius: 10px !important;
   box-shadow: 0 0 0 3px #fff, 0 0 0 6px #051230, 5px 6px 0 6px rgba(5, 18, 48, 0.4) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .kl-undo button { background: #fff200 !important; color: #051230 !important; border-radius: 8px !important; }
+/* „…“-Menü (Aktionsblatt) als Arcade-Tafel */
+.kl-sheet-group { background: #0b1d47 !important; border-radius: 10px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px #051230 !important; overflow: hidden; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.kl-sheet-title { font-family: "Departure Mono", ui-monospace, monospace !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.08em; color: #fff200 !important; }
+.kl-sheet-btn { color: #fff !important; font-family: "Klirr Black", "Overused Grotesk", system-ui, sans-serif !important; font-weight: 900 !important; text-transform: uppercase; font-size: 1rem !important; }
+.kl-sheet-btn.danger { color: #ff8a8f !important; }
+.kl-sheet-btn.cancel { background: linear-gradient(180deg, #fffbb0, #fff200) !important; color: #051230 !important; border-radius: 10px !important; box-shadow: 0 0 0 3px #051230, 4px 5px 0 #051230 !important; font-style: oblique 12deg; }
+.kl-ico { border-radius: 6px !important; box-shadow: 0 0 0 2px #051230; }
+.kl-more { border-radius: 8px !important; }
