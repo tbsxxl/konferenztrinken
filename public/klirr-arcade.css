@@ -567,3 +567,17 @@ html body .judge .yes:active, html body .judge .no:active { box-shadow: 0 0 0 3p
 @media (orientation: landscape) and (max-height: 540px) {
   html body section#game > .scores { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
+
+/* Quizwand: Einsatzfeld wie ein Bonus-Bildschirm */
+.qv .stake .big { font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase;
+  background: linear-gradient(180deg, #fff 0 25%, var(--a-yellow) 45%, #f99d1b 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important;
+  -webkit-text-stroke: 3px var(--a-ink); paint-order: stroke fill; filter: drop-shadow(4px 5px 0 var(--a-ink)); }
+.qv .stake p, .qv .stake > div:not(.big):not(.stepper2) { font-family: var(--a-mono) !important; font-weight: 400 !important; color: #fff !important; text-transform: none !important; }
+html body .qv .stepper2 { margin: 18px auto 6px; padding: 8px; width: max-content; border-radius: 10px; background: #000; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink); }
+html body .qv .stepper2 button { border-radius: 8px !important; background: #fff !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important;
+  font-family: var(--a-black) !important; font-weight: 900 !important; }
+html body .qv .stepper2 button:last-child { background: linear-gradient(180deg, #fffbb0, var(--a-yellow)) !important; }
+html body .qv .stepper2 button:active { translate: 2px 3px; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
+html body .qv .stepper2 output { font: 400 2.6rem/1 var(--a-mono) !important; color: var(--a-yellow) !important; text-shadow: 0 0 10px rgba(255, 242, 0, 0.5); }
+/* Kopfzeile: „Einsatzfeld“ rechts nicht doppelt so groß */
+.qv .qv-head .val { font-size: 1.2rem !important; }
