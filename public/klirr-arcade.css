@@ -432,3 +432,19 @@ h2.sec, .sec { text-transform: uppercase !important; font-style: oblique 12deg !
 .p .panel .chip { font-size: 0.78rem !important; padding: 8px 10px !important; }
 /* Status-Pille im Kopf (Offline, Live …) */
 .lt .pill, #status { border-radius: 4px !important; background: #000 !important; color: #fff !important; font-family: var(--a-mono) !important; text-transform: uppercase; letter-spacing: 0.08em; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4); }
+
+/* ---------- Der Dümmste fliegt: Zug, Frage, Antwort, Bewerten ---------- */
+html body .turn { padding: 14px 16px !important; display: flex !important; align-items: center; gap: 14px; }
+html body .turn b { font-size: clamp(1.6rem, 8vw, 2.4rem) !important; line-height: 1 !important; }
+html body .turn span:not(.ini) { display: block; margin-top: 6px; font-size: 0.85rem; }
+.qcat { border-radius: 6px !important; background: var(--a-yellow) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink) !important;
+  font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; padding: 6px 10px !important; }
+.qtext, .qcard .qtext { font-family: var(--a-black) !important; font-weight: 800 !important; color: #fff !important; }
+.qanswer { border: 0 !important; border-radius: 8px !important; background: #000 !important; color: #fff !important; box-shadow: 0 0 0 2px #fff !important; }
+.qanswer small { font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.08em; color: var(--a-yellow) !important; }
+.qanswer.timeout small { color: #ff8a8f !important; }
+html body .judge button { border-radius: 10px !important; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; color: var(--a-ink) !important;
+  font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; }
+html body .judge .right, html body .judge .yes { background: linear-gradient(180deg, #c6f5a0, #87c540) !important; }
+html body .judge .wrong, html body .judge .no { background: linear-gradient(180deg, #ffb3b3, #ff4040) !important; }
+html body .judge button:active { translate: 2px 3px; transform: none !important; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
