@@ -342,3 +342,23 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
   #gameView > .banner, #gameView > .roundCard, #gameView > .segmented--phase { grid-column: 1; }
   #gameView > .playerList { grid-column: 2; grid-row: 1 / span 4; grid-template-columns: 1fr !important; }
 }
+
+/* Wizard: Spielerkarten in Spielerfarbe wie überall */
+.pCard { background: radial-gradient(110% 140% at 15% 10%, color-mix(in srgb, var(--c, #3b8cff) 50%, #fff), color-mix(in srgb, var(--c, #3b8cff) 55%, var(--a-ink)) 85%) !important;
+  box-shadow: inset 0 0 0 4px var(--c, #3b8cff), 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; border-radius: 10px !important; }
+.pCard--turn { box-shadow: inset 0 0 0 4px var(--c, #3b8cff), 0 0 0 3px var(--a-ink), 0 0 0 7px var(--a-yellow), 4px 5px 0 7px var(--a-ink) !important; }
+.pCard__name { font-size: 1.5rem !important; }
+.pCard__name .crown { color: var(--a-yellow) !important; fill: var(--a-yellow) !important; }
+.pCard__meta { color: #fff !important; text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
+.pCard__meta .good { color: #b4f03c !important; } .pCard__meta .bad { color: #ff9a9a !important; }
+.pCard .chip { background: rgba(5, 18, 48, 0.85) !important; }
+.pCard--done { filter: saturate(0.75); }
+/* Runden-Karte: Fortschritt als Energieleiste */
+.progress { border-radius: 0 !important; background: #000 !important; height: 10px !important; box-shadow: 0 0 0 1px rgba(255,255,255,0.4); }
+.progress > * { border-radius: 0 !important; background: linear-gradient(var(--a-yellow), #f99d1b) !important; }
+.roundCard__hand { box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; }
+.roundCard__num { font-family: var(--a-mono) !important; font-weight: 400 !important; }
+/* Hinweis unten (Rückgängig) lesbar */
+.toast { background: var(--a-panel) !important; color: #fff !important; border-radius: 10px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+.toast__btn { background: linear-gradient(180deg, #fffbb0, var(--a-yellow)) !important; color: var(--a-ink) !important; border-radius: 8px !important; box-shadow: 0 0 0 2px var(--a-ink) !important;
+  font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; }

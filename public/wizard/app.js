@@ -552,6 +552,9 @@
     const c = state.current;
     const bid = c.bids[p.id], tr = c.tricks[p.id];
     const card = h("article", "pCard");
+    // Klirr: Spielerfarbe wie im Hub (Reihenfolge der Spieler)
+    const KLIRR_COLORS = ["#ff4040", "#3b8cff", "#2fd85a", "#ff8c1a", "#ffe100", "#b36bff", "#26d9ff", "#ff5cc8", "#b4f03c", "#f0f0f0"];
+    card.style.setProperty("--c", KLIRR_COLORS[Math.max(0, state.players.indexOf(p)) % KLIRR_COLORS.length]);
     card.dataset.pid = p.id;
     const filled = Number.isInteger(phase === "bids" ? bid : tr);
     card.classList.toggle("pCard--done", filled);
