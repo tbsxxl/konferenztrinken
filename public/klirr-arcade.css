@@ -291,3 +291,5 @@ body:has(.a-hud) #players .prow.add:focus-within { box-shadow: 0 0 0 3px var(--a
   font-weight: 800 !important; font-size: clamp(0.58rem, 2.5vw, 0.8rem) !important; letter-spacing: 0 !important; line-height: 1.1 !important; text-transform: uppercase;
   border-radius: 6px 6px 2px 2px !important; box-shadow: 0 0 0 2px var(--a-ink) !important; padding: 6px 3px !important; min-height: 44px; text-shadow: none !important;
   hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
+/* Abschnittsüberschriften (z. B. Konferenztrinken) in Versalien und schräg */
+h2.sec, .sec { text-transform: uppercase !important; font-style: oblique 12deg !important; }

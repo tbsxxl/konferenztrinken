@@ -132,3 +132,53 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 :root .alert__btn--bold, :root[data-theme="dark"] .alert__btn--bold, :root:not([data-theme="dark"]) .alert__btn--bold { background: #fff200 !important; color: #051230 !important; }
 
 :root[data-scanlines="off"] body::after { display: none !important; }
+
+/* ---------- Arcade-Bauteile für Wizard und Flip 7 (Tic Tac Toe teilt .btn) ---------- */
+:root { --a-ink: #051230; --a-panel: #0b1d47; --a-yellow: #fff200; --a-black: "Klirr Black", "Overused Grotesk", system-ui, sans-serif; --a-mono: "Departure Mono", ui-monospace, monospace; }
+@font-face { font-family: "Klirr Black"; src: url(/fonts/overused-grotesk-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+
+/* Tafeln */
+.card, .panel, .roundCard, .endCard, .sheet, .modal { background: var(--a-panel) !important; border: 0 !important; border-radius: 10px !important;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink), 5px 6px 0 6px rgba(5, 18, 48, 0.45) !important; }
+.panel__title, .card__head h2, .card__head h3, .roundCard__title, .menuSec h3, .sheet__head h2 {
+  font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; letter-spacing: 0.01em !important; color: var(--a-yellow) !important; }
+
+/* Knöpfe */
+.btn, .iconBtn, .dealerBtn { border: 0 !important; border-radius: 10px !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; }
+.btn:not(.btn--primary):not(.btn-primary) { background: #fff !important; color: var(--a-ink) !important; }
+.btn { font-family: var(--a-black) !important; font-weight: 800 !important; text-transform: uppercase; letter-spacing: 0.01em; }
+.btn--primary, .btn-primary { background: linear-gradient(180deg, #fffbb0, var(--a-yellow)) !important; color: var(--a-ink) !important; font-weight: 900 !important; font-style: oblique 12deg; }
+.btn:active:not(:disabled), .iconBtn:active { transform: translate(2px, 3px) !important; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
+.btn:disabled { opacity: 0.5 !important; }
+.iconBtn { background: linear-gradient(180deg, #fff, #78cdd0) !important; color: var(--a-ink) !important; }
+.iconBtn svg { stroke: var(--a-ink) !important; }
+
+/* Umschalter */
+.seg, .segmented, .tabs { background: rgba(0, 0, 0, 0.35) !important; border-radius: 8px !important; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18) !important; }
+.seg button, .segmented button, .tabs button { border-radius: 6px !important; font-family: var(--a-black) !important; font-weight: 800 !important; text-transform: uppercase; }
+.seg button[aria-checked="true"], .segmented button[aria-checked="true"], .segmented button[aria-pressed="true"], .segmented button.is-active, .tabs button[aria-selected="true"] {
+  background: var(--a-yellow) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px var(--a-ink) !important; }
+
+/* Flip 7: Spielerkarten im Farbrahmen */
+.player__btn { border-radius: 8px !important;
+  background: radial-gradient(90% 80% at 50% 25%, color-mix(in srgb, var(--c) 70%, #fff), color-mix(in srgb, var(--c) 70%, var(--a-ink)) 90%) !important;
+  box-shadow: inset 0 0 0 4px var(--c), 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; }
+.player.is-leader .player__btn { box-shadow: inset 0 0 0 4px var(--c), 0 0 0 3px var(--a-ink), 0 0 0 7px var(--a-yellow), 4px 5px 0 7px var(--a-ink) !important; }
+.player__name, .pCard__name { font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; color: #fff !important;
+  -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; letter-spacing: 0.01em !important; }
+.board__score, .player__total b, .player__total strong, .roundCard__num, .pCard__pts { font-family: var(--a-mono) !important; font-weight: 400 !important; }
+.player__rank { border-radius: 4px !important; background: var(--a-ink) !important; color: #fff !important; }
+.player.is-leader .player__rank { background: var(--a-yellow) !important; color: var(--a-ink) !important; }
+.player__btn .btn, .quickBust { background: #fff !important; color: var(--a-ink) !important; }
+.seat { border-radius: 6px !important; box-shadow: 0 0 0 2px var(--a-ink) !important; }
+.bottombar__row { background: var(--a-panel) !important; border: 0 !important; border-radius: 12px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+.toast { background: var(--a-panel) !important; border-radius: 10px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+
+/* Wizard: Spielerkarten */
+.pCard { background: var(--a-panel) !important; border: 0 !important; border-radius: 8px !important; box-shadow: 0 0 0 3px var(--a-ink), inset 0 0 0 2px rgba(255, 255, 255, 0.22) !important; }
+.pCard--turn { box-shadow: 0 0 0 3px var(--a-ink), 0 0 0 7px var(--a-yellow), inset 0 0 0 2px rgba(255, 255, 255, 0.22) !important; }
+.tag--turn { background: var(--a-yellow) !important; color: var(--a-ink) !important; border-radius: 4px !important; text-transform: uppercase; font-family: var(--a-mono) !important; }
+.roundCard__hand { border-radius: 8px !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; }
+.chip, .tag { border-radius: 4px !important; }
+.pCard__name .tag, .player__name .tag, .pCard__name .chip { -webkit-text-stroke: 0 !important; font-style: normal !important; color: var(--a-ink) !important; vertical-align: middle; }
+.pCard__name .tag:not(.tag--turn) { background: #fff !important; }
