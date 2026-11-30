@@ -239,3 +239,7 @@ body:has(.a-hud) { --a-sky-top: calc(272px + env(safe-area-inset-top)); }
 #players .prow.add .av { width: 36px !important; height: 36px !important; font: 900 1.4rem/1 var(--a-loud) !important; }
 #players .prow.add input { min-height: 44px; outline: none !important; background: transparent !important; font-size: 16px !important; }
 #players .prow.add:focus-within { box-shadow: 0 0 0 3px var(--a-yellow); }
+
+:root[data-scanlines="off"] body::after { display: none !important; }
+#scanRow { grid-template-columns: 30px minmax(0, 1fr) auto !important; }
+#scanRow .ico { font: 900 1.2rem/1 var(--a-loud); color: var(--a-yellow); }

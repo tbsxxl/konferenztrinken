@@ -129,3 +129,5 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 .klirr-back, .back-link { color: #fff200 !important; font-family: "Departure Mono", ui-monospace, monospace !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.1em; }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { body::after { display: none; } }
 :root .alert__btn--bold, :root[data-theme="dark"] .alert__btn--bold, :root:not([data-theme="dark"]) .alert__btn--bold { background: #fff200 !important; color: #051230 !important; }
+
+:root[data-scanlines="off"] body::after { display: none !important; }

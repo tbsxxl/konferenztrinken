@@ -1,5 +1,14 @@
 // Gemeinsame Klirr-Bausteine: Rückgängig-Hinweis und der „Klirr-Moment“ (zwei Glas-Kreise stoßen an).
 (function () {
+  // Bildschirmzeilen (Arcade-Querlinien) lassen sich im Hub abschalten – gilt für alle Spiele.
+  const SCAN_KEY = 'klirr-scanlines';
+  const scanlines = (on) => {
+    if (typeof on === 'boolean') { try { localStorage.setItem(SCAN_KEY, on ? 'on' : 'off'); } catch {} }
+    let v = 'on'; try { v = localStorage.getItem(SCAN_KEY) || 'on'; } catch {}
+    document.documentElement.dataset.scanlines = v;
+    return v !== 'off';
+  };
+  scanlines();
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Styles einmal nachladen, damit auch übernommene Spiele (Tic Tac Toe, Wizard, Flip 7) sie haben.
   if (!document.querySelector('link[href="/klirr-fx.css"]')) {
@@ -171,5 +180,5 @@
     return btn;
   }
 
-  window.Klirr = { undoToast, moment, note, drink, icon, actionSheet, moreMenu };
+  window.Klirr = { scanlines, undoToast, moment, note, drink, icon, actionSheet, moreMenu };
 })();
