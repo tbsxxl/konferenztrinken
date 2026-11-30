@@ -11,6 +11,8 @@
   scanlines();
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Styles einmal nachladen, damit auch übernommene Spiele (Tic Tac Toe, Wizard, Flip 7) sie haben.
+  // Arcade-Effekte (Sound, Treffer, Punkte, Bestenliste) für alle Spiele nachladen
+  if (!document.querySelector('script[src="/klirr-arcade.js"]')) { const sc = document.createElement('script'); sc.src = '/klirr-arcade.js'; sc.defer = true; document.head.append(sc); }
   if (!document.querySelector('link[href="/klirr-fx.css"]')) {
     const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/klirr-fx.css'; document.head.append(l);
   }
@@ -180,5 +182,5 @@
     return btn;
   }
 
-  window.Klirr = { scanlines, undoToast, moment, note, drink, icon, actionSheet, moreMenu };
+  window.Klirr = { win: (...a) => window.KlirrArcade?.win(...a), scanlines, undoToast, moment, note, drink, icon, actionSheet, moreMenu };
 })();

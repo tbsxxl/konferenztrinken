@@ -83,3 +83,35 @@
 .kl-sheet-btn.cancel { background: linear-gradient(180deg, #fffbb0, #fff200) !important; color: #051230 !important; border-radius: 12px !important; box-shadow: 0 0 0 3px #051230, 4px 5px 0 #051230 !important; font-style: oblique 12deg; }
 .kl-ico { border-radius: 8px !important; box-shadow: 0 0 0 2px #051230; }
 .kl-more { border-radius: 8px !important; }
+
+/* ---------- Arcade-Effekte (klirr-arcade.js) ---------- */
+.ka-star { position: fixed; z-index: 90; pointer-events: none; font: 900 18px/1 "Klirr Black", system-ui, sans-serif; -webkit-text-stroke: 3px #051230; paint-order: stroke fill;
+  translate: -50% -50%; animation: ka-star 0.85s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+@keyframes ka-star { 0% { transform: translate(0, 0) scale(0.4); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(40deg); opacity: 0; } }
+.ka-shake { animation: ka-shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+@keyframes ka-shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+.ka-delta { position: absolute; right: 8px; top: -6px; z-index: 5; pointer-events: none; font: 400 0.95rem/1 "Departure Mono", ui-monospace, monospace; color: #fff200;
+  text-shadow: 2px 2px 0 #051230, -1px -1px 0 #051230, 1px -1px 0 #051230, -1px 1px 0 #051230; animation: ka-delta 1.1s ease-out forwards; }
+.ka-delta.neg { color: #ff8a8f; }
+@keyframes ka-delta { 0% { transform: translateY(6px); opacity: 0; } 20% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-22px); opacity: 0; } }
+/* Münz-Start */
+.ka-coin { position: fixed; z-index: 95; width: 28px; height: 28px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 35% 30%, #fff 0 10%, #fff200 40%, #f99d1b 100%); box-shadow: 0 0 0 3px #051230; animation: ka-coin 0.38s cubic-bezier(0.55, 0, 1, 0.45) forwards; }
+@keyframes ka-coin { 0% { transform: translateY(-30px) scaleX(1); } 50% { transform: translateY(10px) scaleX(0.3); } 100% { transform: translateY(40px) scaleX(1); opacity: 0; } }
+.ka-crt { position: fixed; inset: 0; z-index: 94; pointer-events: none; background: #000; transform-origin: 50% 50%; animation: ka-crt 0.42s 0.12s cubic-bezier(0.7, 0, 0.84, 0) both; }
+@keyframes ka-crt { 0% { opacity: 0; transform: scaleY(0.02); } 30% { opacity: 1; transform: scaleY(0.02); } 100% { opacity: 1; transform: scaleY(1); } }
+/* Bildschirm schaltet sich ein (Seitenstart) */
+.ka-boot body { animation: ka-boot 0.45s ease-out both; }
+@keyframes ka-boot { 0% { filter: brightness(2.2) contrast(0.6); clip-path: inset(49.5% 0 49.5% 0); } 45% { clip-path: inset(0 0 0 0); filter: brightness(1.4); } 100% { filter: none; clip-path: inset(0 0 0 0); } }
+/* Glücksrad: Lichter nur beim Drehen, Pfeil wippt pro Feld */
+.wheel-wrap.ka-spin::after { animation: a-blink 0.25s steps(1) infinite !important; }
+.pointer.ka-flick { animation: ka-flick 0.12s ease-out; }
+@keyframes ka-flick { 50% { transform: translateX(-50%) rotate(-14deg); } }
+/* Treffer-Banner springen ins Bild, „ist dran“ gestaffelt */
+.verdict, .qv .res, .winner { animation: ka-pop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes ka-pop { 0% { transform: scale(0.6) rotate(-3deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.turn.enter > *, .turnbox > * { animation: ka-rise 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.turn.enter > :nth-child(2), .turnbox > :nth-child(2) { animation-delay: 0.04s; } .turnbox > :nth-child(3) { animation-delay: 0.08s; }
+.turn.enter + .qcard { animation: ka-rise 0.32s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes ka-rise { 0% { transform: translateY(10px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ka-star, .ka-coin, .ka-crt, .ka-delta, .ka-shake, .verdict, .qv .res, .winner, .turn.enter > *, .turnbox > *, .turn.enter + .qcard, .ka-boot body, .pointer.ka-flick { animation: none !important; } }

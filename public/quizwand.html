@@ -670,6 +670,7 @@
     const ranked = S.players.map((p, i) => ({ ...p, i })).sort((a, b) => b.score - a.score);
     const top = ranked[0], tie = ranked.filter((p) => p.score === top.score);
     const last = ranked.filter((p) => p.score === ranked[ranked.length - 1].score);
+    if (tie.length === 1) window.Klirr?.win?.('quizwand', [top.name], ranked.map((p) => `${p.name}:${p.score}`).join('|'));
     if (!endCelebrated) { endCelebrated = true; setTimeout(() => burst(innerWidth / 2, innerHeight * 0.3, [top.color, '#fcb315', '#ffffff']), 250); }
     return [
       el('div', { className: 'winner', style: `--c: ${top.color}` },

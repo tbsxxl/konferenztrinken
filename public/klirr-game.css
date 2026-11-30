@@ -364,3 +364,14 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
   font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; }
 /* Unslop-Politur: längere Hinweise ruhig in der Grundschrift */
 .modal-feedback, .modal-sub, .modal-hint, .legend, .hint { font-family: "Overused Grotesk", system-ui, sans-serif !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+
+/* Pixel-Symbole statt feiner Strich-Icons */
+#undoBtn > svg, #menuBtn > svg, #tableBtn > svg, #skipBtn > svg, #newRoundBtn > svg, #rulesBtn > svg { display: none !important; }
+#undoBtn::before, #menuBtn::before, #tableBtn::before, #skipBtn::before, #newRoundBtn::before, #rulesBtn::before {
+  display: block; font: 400 1.35rem/1 "Departure Mono", ui-monospace, monospace; color: currentColor; }
+#undoBtn::before { content: "←"; } #skipBtn::before { content: "→"; } #newRoundBtn::before { content: "+"; } #rulesBtn::before { content: "?"; }
+#tableBtn::before { content: "#"; }
+/* Menü: drei Pixelbalken */
+#menuBtn::before { content: ""; width: 18px; height: 3px; background: currentColor; box-shadow: 0 6px 0 currentColor, 0 -6px 0 currentColor; }
+.toolbar__btn::before { margin-bottom: 4px; }
+body::after { background: radial-gradient(140% 100% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.32) 100%), repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px) !important; }

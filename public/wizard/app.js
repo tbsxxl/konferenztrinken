@@ -610,6 +610,7 @@
   function renderEnd() {
     const st = R.standings(state.players, state.rounds);
     const winners = st.filter((p) => p.rank === 1);
+    if (winners.length === 1) window.Klirr?.win?.("wizard", [winners[0].name], st.map((p) => `${p.name}:${p.total}`).join("|"));
     el.subline.textContent = `Spielende nach ${state.rounds.length} ${state.rounds.length === 1 ? "Runde" : "Runden"}`;
     el.winnerName.textContent = winners.map((p) => p.name).join(" & ");
     el.winnerScore.textContent = `${fmtNum(winners[0].total)} Punkte${winners.length > 1 ? " · Gleichstand" : ""}`;

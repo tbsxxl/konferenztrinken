@@ -1134,6 +1134,7 @@
   function renderEnd() {
     const win = state.players.find((p) => p.name === state.winner) || state.players[0];
     const w = $('winner');
+    window.Klirr?.win?.('dumm', [win.name], state.players.map((p) => `${p.name}:${p.lives}:${p.rc}`).join('|'));
     w.style.setProperty('--c', colorOf(win.name));
     w.replaceChildren(el('span', { className: 'crown' }, window.Klirr ? Klirr.icon('crown') : null), el('div', { className: 'ini', textContent: initial(win.name) }), el('b', { textContent: win.name === me() ? 'Du gewinnst' : win.name }),
       el('span', { textContent: state.mode === 'classic' ? (win.out ? 'hat am längsten durchgehalten' : `gewinnt mit ${plural(win.lives, 'Leben', 'Leben')} übrig`) : 'ist der Klügste der Runde' }));

@@ -470,6 +470,7 @@
 
   function stageEnd() {
     const w = S.teams[S.winner];
+    window.Klirr?.win?.('zeigs', w.players || [], S.teams.map((t) => `${t.name}:${t.score}`).join('|'));
     $('stageTitle').textContent = 'Spielende';
     const losers = S.teams.filter((_, i) => i !== S.winner).flatMap((t) => t.players);
     const v = el('div', { className: 'verdict', style: `--c: ${w.color}` },
