@@ -279,3 +279,13 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 .iconBtn:disabled { opacity: 0.35 !important; box-shadow: none !important; }
 .stepper { border-radius: 8px !important; background: #000 !important; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.2) !important; }
 .stepper output, .stepper span { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow) !important; }
+
+/* Wizard Spiel: Phasen-Tabs, Ansage-Zahlen, gesperrter Hauptknopf */
+.segmented button[aria-selected="true"] { background: var(--a-yellow) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px var(--a-ink) !important; }
+.segmented--phase { background: #000 !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+.pCard .chip { border-radius: 6px !important; border: 0 !important; background: #000 !important; color: #fff !important; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.3) !important;
+  font-family: var(--a-mono) !important; font-weight: 400 !important; font-size: 1.15rem !important; }
+.pCard .chip[aria-checked="true"] { background: linear-gradient(180deg, #fffbb0, var(--a-yellow)) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; }
+.pCard__meta, .pCard__bid { font-family: var(--a-mono) !important; font-weight: 400 !important; color: rgba(255, 255, 255, 0.85) !important; }
+.btn--primary:disabled, .btn-primary:disabled { opacity: 1 !important; background: #000 !important; color: rgba(255, 255, 255, 0.75) !important; font-style: normal;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.3) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; letter-spacing: 0.04em; }
