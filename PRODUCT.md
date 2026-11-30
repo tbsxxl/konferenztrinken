@@ -47,8 +47,8 @@ versteckbarem Trinkmodus (per Tipp auf das Logo) und Fernseher-Ansicht über ein
 - Name „Klirr“, Logo aus zwei sich überschneidenden Glaslinsen; die Schnittmenge ist farbig
   (seit G4 Grenadine Pink) und zeigt als Signatur an, wer am Zug ist.
 - Der Besitzer will Apple-ähnliches Design-Gefühl (keine Kopie), Liquid-Glass-Anmutung ohne Ränder.
-- Farbgebung nach Sanzo Wadas „A Dictionary of Color Combinations“ (ausdrücklicher Wunsch, verbindlich); festgelegte Richtung G4 = Kombination 166 (siehe ROUND-2-CONTEXT.md, STYLEGUIDE.html).
-- Seit G4 werden Menschen auf den Klirr-Seiten über die Kursive erkannt, nicht über eigene Farben;
+- Farbgebung nach Sanzo Wadas „A Dictionary of Color Combinations“ (ausdrücklicher Wunsch, verbindlich); festgelegte Richtung Arcade (Spielautomat), Farben aus Sanzo Wada plus klassische Spielerfarben (siehe ROUND-2-CONTEXT.md, STYLEGUIDE.html).
+- Spieler haben in allen Spielen dieselbe Farbe in fester Reihenfolge; Richtig/Falsch über Grün/Rot und Beschriftung.
   Richtig/Falsch über Füllung und Beschriftung (vom Besitzer bestätigt, siehe ROUND-2-CONTEXT.md).
 
 ## Evidence on Hand

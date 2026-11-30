@@ -1,72 +1,41 @@
 ---
 name: Klirr
-description: Partyspiele für eine Runde – Richtung G4, Sanzo Wada Kombination 166
+description: Partyspiele für eine Runde – Richtung Arcade (Spielautomat)
 colors:
-  deep-slate-green: "#112f2c"
-  naples-yellow: "#fbe6a0"
-  grenadine-pink: "#f48067"
-  surface: "#243e35"
-  surface-2: "#32493c"
-  light-surface: "#efd994"
-  light-surface-2: "#e3cd8a"
+  ink: "#051230"
+  panel: "#0b1d47"
+  night: "#12354e"
+  horizon: "#006eb8"
+  floor: "#a7d4e4"
+  yellow: "#fff200"
+  orange: "#f99d1b"
+  right: "#87c540"
+  wrong: "#ff4040"
+players: ["#ff4040", "#3b8cff", "#2fd85a", "#ff8c1a", "#ffe100", "#b36bff", "#26d9ff", "#ff5cc8", "#b4f03c", "#f0f0f0"]
 typography:
-  loud:
-    fontFamily: "Overused Grotesk, system-ui, sans-serif"
-    fontWeight: 900
-    letterSpacing: "-0.035em"
-    lineHeight: 0.82
-  calm:
-    fontFamily: "Overused Grotesk, system-ui, sans-serif"
-    fontWeight: 450
-    lineHeight: 1.5
-  person:
-    fontFamily: "Junicode, Georgia, serif"
-    fontWeight: 560
-rounded:
-  card: "22px"
-  pill: "999px"
-spacing:
-  offset: "18vw"
-components:
-  button-primary:
-    backgroundColor: "{colors.naples-yellow}"
-    textColor: "{colors.deep-slate-green}"
-    rounded: "{rounded.pill}"
-    height: "52px"
-  player-card:
-    backgroundColor: "{colors.surface-2}"
-    textColor: "{colors.grenadine-pink}"
-    rounded: "{rounded.card}"
-  player-card-now:
-    backgroundColor: "{colors.grenadine-pink}"
-    textColor: "{colors.deep-slate-green}"
-    rounded: "{rounded.card}"
+  loud: { fontFamily: "Klirr Black (Overused Grotesk 900)", style: "oblique 12deg, uppercase, 3px ink outline, offset shadow" }
+  display: { fontFamily: "Departure Mono", use: "numbers, counters, tags" }
+  calm: { fontFamily: "Overused Grotesk", fontWeight: 600 }
+rounded: { tag: "4px", control: "8px", card: "12px" }
+outline: "3px #051230"
+shadow: { small: "3px 4px 0 #051230", large: "4px 5px 0 #051230" }
 ---
 
-# Design System: Klirr (G4)
+# Design System: Klirr Arcade
 
-## Overview
+Festgelegte Richtung **Arcade** (ersetzt G4). Klirr sieht aus wie ein Spielautomat: Leuchtschild als Seitenkopf,
+Röhrenbildschirm mit Nachthimmel und hellblauem Boden, dicke Umrissschrift für laute Momente, LED-Zahlen.
 
-Festgelegte Richtung **G4** aus einem typografischen Entwurfsprozess (zehn Richtungen A–J, ausgewählt G, Farbe nach Wada,
-festgelegt G4). Prämisse: Am Tisch werden Antworten gerufen – laute Momente in schweren, versetzten Versalien, Menschen als
-Kursive, Bedienung ruhig. Vollständige Regeln: `STYLEGUIDE.html`; Festlegung und Ausnahmen: `ROUND-2-CONTEXT.md`.
+- Vollständige Regeln mit Beispielen: `STYLEGUIDE.html`
+- Entstehung und Entscheidungen: `ROUND-2-CONTEXT.md`
+- Umsetzung: `public/klirr-arcade.css`, `public/klirr-game.css`, `public/klirr-fx.css`, `public/klirr-arcade.js`
 
-## Colors
+## Do
+- Laut nur in Momenten: Titel, Namen, Treffer, Zahlen. Erklärtexte ruhig in Overused Grotesk.
+- Spielerfarben in fester Reihenfolge, überall gleich (Hub = Spiele).
+- Bauteile mit Radius 4/8/12, 3px Indigo-Umriss, Versatzschatten.
+- „Bewegung reduzieren“ und den Schalter für Bildschirmzeilen respektieren; Sound standardmäßig aus.
 
-Nur Sanzo Wada Kombination **166**: Deep Slate Green (Grund), Naples Yellow (Text, Versalien, Bedienung), Grenadine Pink
-(Menschen, „… ist dran“, Gewinn). Flächen sind Mischungen von Slate mit Naples. Heller Modus: Grund Naples, Schrift Slate;
-Grenadine trägt dort keine Schrift. Funktionale Ausnahmen siehe `ROUND-2-CONTEXT.md`.
-
-## Typography
-
-Overused Grotesk (laut 900 Versalien, ruhig 400–700), Junicode Kursive für Menschen. Beide SIL OFL 1.1.
-
-## Layout
-
-Gerufene Listen abwechselnd bündig und 18vw eingerückt; Unterzeile unter dem Titel; flacher Grund; Tippflächen ≥ 44px.
-
-## Do's and Don'ts
-
-- Do: Menschen immer in Kursive; „… ist dran“ als einzige Grenadine-Fläche.
-- Do: in Spielen die festgelegten hellen Wada-Spielfarben mit Slate-Schrift; Richtig Light Green Yellow, Falsch Coral Red.
-- Don't: andere Spielfarben, weiße Schrift auf Spielfarben, Verläufe, farbige Schatten, neues SVG.
+## Don't
+- Keine Emoji in der Oberfläche, kein neues SVG, keine Dauerschleifen außer Mitmachen/Läuft/Uhr.
+- Keine Umrissschrift in kleinem Fließtext.
