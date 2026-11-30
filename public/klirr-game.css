@@ -227,3 +227,26 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.3) !important; font-family: var(--a-mono) !important; }
 .addRow input::placeholder, .menuPlayers input::placeholder { color: rgba(255, 255, 255, 0.7) !important; }
 .addRow input { font-size: 16px !important; letter-spacing: -0.02em; padding-left: 12px !important; padding-right: 8px !important; }
+
+/* Flip 7: Führungs-Tafel */
+.board { border-radius: 10px !important; background: radial-gradient(120% 140% at 15% 15%, color-mix(in srgb, var(--c) 60%, #fff), color-mix(in srgb, var(--c) 65%, var(--a-ink)) 90%) !important;
+  box-shadow: inset 0 0 0 4px var(--c), 0 0 0 3px var(--a-ink), 0 0 0 7px var(--a-yellow), 6px 7px 0 7px var(--a-ink) !important; margin: 10px 6px 18px; }
+.board.is-tie { background: var(--a-panel) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+.board__crown { border-radius: 8px !important; background: var(--a-yellow) !important; color: var(--a-ink) !important; fill: #fff !important; box-shadow: 0 0 0 3px var(--a-ink) !important; }
+.board__label { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow) !important; opacity: 1 !important; text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
+.board__name { font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; color: #fff !important; -webkit-text-stroke: 5px var(--a-ink); paint-order: stroke fill; }
+.board__score { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow) !important; text-shadow: 3px 3px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
+.board__meta, .board__left { color: #fff !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
+.board__gap { border-radius: 4px !important; background: #000 !important; text-shadow: none !important; }
+.board__chev { border-radius: 6px !important; background: #fff !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px var(--a-ink); }
+.peek { border-radius: 4px !important; background: #000 !important; font-family: var(--a-mono) !important; font-weight: 400 !important; box-shadow: 0 0 0 2px var(--a-ink); }
+.peek b { border-radius: 3px !important; box-shadow: 0 0 0 1.5px #fff !important; background: var(--c) !important; color: var(--a-ink) !important; }
+.peek i { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow); }
+.board__list { border-radius: 8px !important; }
+.rank { border-radius: 6px !important; }
+.rank__place { border-radius: 4px !important; }
+.rank__name { font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; }
+/* Spielerkarten: Fortschrittsbalken als gelbe Energieleiste, Zahl lesbar */
+.player__bar, .player__progress, .player__btn [class*="bar"] { border-radius: 0 !important; background: #000 !important; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4); }
+.player__bar > *, .player__progress > *, .player__btn [class*="bar"] > * { border-radius: 0 !important; background: linear-gradient(var(--a-yellow), #f99d1b) !important; }
+.player__total b, .player__total strong, .player__total > :first-child { color: #fff !important; text-shadow: 2px 2px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
