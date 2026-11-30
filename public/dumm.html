@@ -1019,7 +1019,7 @@
   function verdictCard(v) {
     const who = state.players.find((x) => x.name === v.name);
     const mine = v.name === me();
-    const card = el('div', { className: 'verdict', style: `--c: ${v.kind === 'right' ? '#c7d14f' : v.kind === 'out' ? '#fbe6a0' : '#f58e84'}` });
+    const card = el('div', { className: 'verdict', style: `--c: ${v.kind === 'right' ? '#87c540' : v.kind === 'out' ? '#b36bff' : '#ff4040'}` });
     if (v.kind === 'right') {
       card.append(el('b', { textContent: 'Richtig' }), el('p', { textContent: v.left > 0 ? `${mine ? 'Du darfst' : `${v.name} darf`} noch ${plural(v.left, 'Schluck', 'Schlucke')} verteilen` : `${mine ? 'Du bist' : `${v.name} ist`} sicher.` }));
       if (v.left > 0 && canControl()) {
