@@ -185,3 +185,5 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 /* Flip 7: Namen nicht anschneiden (Umriss und Schräglage brauchen etwas Luft) */
 .player__name { padding: 3px 8px 3px 3px !important; margin: -3px -8px -3px -3px !important; }
 .player__btn .player__total, .player__btn small, .player__foot { color: var(--on) !important; }
+/* Flip 7: Bust-Knopf auf den Spielerkarten im Arcade-Stil */
+.quickBust, .player__btn .btn { border-radius: 8px !important; background: #fff !important; color: #051230 !important; box-shadow: 0 0 0 3px #051230, 3px 4px 0 #051230 !important; font-family: "Klirr Black", "Overused Grotesk", system-ui, sans-serif !important; font-weight: 900 !important; text-transform: uppercase; font-style: oblique 12deg; }

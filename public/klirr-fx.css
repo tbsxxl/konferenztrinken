@@ -58,3 +58,20 @@
 }
 @media (prefers-reduced-motion: reduce) { .kl-sheet { transition: none; } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .kl-sheet-group { -webkit-backdrop-filter: none; backdrop-filter: none; background: #1c2743; } }
+
+/* ---------- Arcade (ROUND-2-CONTEXT.md): gilt für alle Spiele, auch Wizard, Flip 7, Tic Tac Toe ---------- */
+@font-face { font-family: "Klirr Black"; src: url(/fonts/overused-grotesk-900.woff2) format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Departure Mono"; src: url(/fonts/departure-mono.woff2) format("woff2"); font-display: swap; }
+/* Klirr-Moment: großes „PROST!“ statt Glaslinsen */
+.kl-moment::before { background: radial-gradient(60% 40% at 50% 50%, rgba(5, 18, 48, 0.6), transparent 75%) !important; }
+.kl-moment svg { display: none !important; }
+.kl-moment::after { content: "PROST!"; position: relative; font: 900 oblique 12deg clamp(3.2rem, 17vw, 6rem)/1 "Klirr Black", "Overused Grotesk", system-ui, sans-serif; text-transform: uppercase;
+  background: linear-gradient(180deg, #fff 0 25%, #fff200 45%, #f99d1b 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: 3px #051230; paint-order: stroke fill; filter: drop-shadow(5px 6px 0 #051230); animation: kl-prost 1.15s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.kl-moment.is-still::after { animation: kl-prost-still 0.7s ease both; }
+@keyframes kl-prost { 0% { transform: scale(0.3) rotate(-8deg); opacity: 0; } 35% { transform: scale(1.12) rotate(2deg); opacity: 1; } 70% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+@keyframes kl-prost-still { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+/* Hinweis oben und Rückgängig-Leiste als Arcade-Tafel */
+.kl-note, .kl-undo { background: #0b1d47 !important; color: #fff !important; border: 0 !important; border-radius: 10px !important;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px #051230, 5px 6px 0 6px rgba(5, 18, 48, 0.4) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.kl-undo button { background: #fff200 !important; color: #051230 !important; border-radius: 8px !important; }
