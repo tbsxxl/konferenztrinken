@@ -310,3 +310,35 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 .modal-feedback.is-error { color: #ff8a8f !important; box-shadow: inset 4px 0 0 #ff4040 !important; }
 .modal-actions .btn:disabled, #modalConfirm:disabled { opacity: 1 !important; background: #000 !important; color: rgba(255, 255, 255, 0.6) !important; font-style: normal;
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
+
+/* ================= Querformat (Handy quer) für Tic Tac Toe, Flip 7, Wizard ================= */
+@media (orientation: landscape) and (max-height: 540px) {
+  /* Tic Tac Toe: Spielfeld rechts so groß wie die Höhe erlaubt, Rest links */
+  main.layout { max-width: none !important; display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; align-items: start;
+    padding-left: calc(16px + env(safe-area-inset-left)) !important; padding-right: calc(16px + env(safe-area-inset-right)) !important; }
+  main.layout > .board-card { grid-column: 2; grid-row: 1 / span 6; --cell: calc((100svh - 40px) / 4.25); --logo: calc(var(--cell) * 0.55); margin: 0 !important; }
+  main.layout > :not(.board-card) { grid-column: 1; }
+  main.layout > .status-row { flex-wrap: wrap; gap: 10px; }
+  header.topbar { padding-top: 6px !important; padding-bottom: 4px !important; }
+  .large-title { font-size: 1.6rem !important; }
+  .toolbar { left: calc(16px + env(safe-area-inset-left)) !important; transform: none !important; width: min(380px, calc(100vw - 100svh - 40px)) !important; }
+  /* Flip 7 / Wizard: Kopf flach, Inhalt breiter */
+  .topbar { position: relative !important; }
+  #main, .view, main { max-width: none !important; }
+  #main:has(> .setup) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 18px; align-items: start; }
+  #main > .setup, #main > .board { grid-column: 1; }
+  #main > .players, #main > .history { grid-column: 2; grid-row: 1 / span 4; }
+  #main > .players { grid-template-columns: 1fr !important; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  main.layout { --cellL: calc((100svh - 30px) / 4.4); grid-template-columns: minmax(0, 1fr) calc(var(--cellL) * 4.3) !important; }
+  main.layout > .board-card { --cell: var(--cellL); width: 100% !important; margin-top: -112px !important; }
+  body:has(main.layout) header.topbar { padding-right: calc(var(--cellL, 80px) * 4.3 + 40px) !important; }
+  body:has(main.layout) { --cellL: calc((100svh - 30px) / 4.4); }
+  /* Wizard */
+  #setupView:not([hidden]) { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 18px; align-items: start; max-width: none !important; }
+  #setupView > .center { grid-column: 1 / -1; }
+  #gameView:not([hidden]) { display: grid !important; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 0 18px; align-items: start; max-width: none !important; }
+  #gameView > .banner, #gameView > .roundCard, #gameView > .segmented--phase { grid-column: 1; }
+  #gameView > .playerList { grid-column: 2; grid-row: 1 / span 4; grid-template-columns: 1fr !important; }
+}

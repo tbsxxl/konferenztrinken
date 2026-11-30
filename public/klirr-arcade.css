@@ -525,3 +525,45 @@ html body .judge .yes:active, html body .judge .no:active { box-shadow: 0 0 0 3p
   font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; }
 .whowon button.none { background: #fff !important; }
 .board + .list, .board + div { margin-top: 18px !important; }
+
+/* ================= Querformat (Handy quer) ================= */
+@media (orientation: landscape) and (max-height: 540px) {
+  main { max-width: none !important; padding-left: calc(16px + env(safe-area-inset-left)) !important; padding-right: calc(16px + env(safe-area-inset-right)) !important; padding-top: 10px !important; }
+  .back-link { min-height: 32px !important; }
+  /* Namensschild kompakt */
+  .lt { padding: 8px 40px 8px !important; margin: 4px 0 10px !important; }
+  .lt h1 { font-size: clamp(1.2rem, 3.4vw, 1.7rem) !important; }
+  .lt .eyebrow { font-size: 0.7rem !important; }
+  .lt .pill { display: none !important; }
+  /* Spielseiten: links Schild + Spieler, rechts das Geschehen */
+  section#game { display: grid !important; grid-template-columns: minmax(250px, 36%) minmax(0, 1fr); column-gap: 18px; align-items: start; }
+  section#game > .lt { grid-column: 1; grid-row: 1; }
+  section#game > .dplayers, section#game > .scores, section#game > .board { grid-column: 1; grid-row: 2; margin-top: 0 !important; }
+  section#game > #stage { grid-column: 2; grid-row: 1 / span 3; min-width: 0; }
+  section#game > #stage > :first-child { margin-top: 4px !important; }
+  .dplayers, .scores { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  html body .board { grid-template-columns: 1fr 1fr !important; }
+  .cta-bar { position: static !important; background: none !important; margin: 12px 0 0 !important; padding: 0 !important; }
+  /* Einrichtungsseiten: zwei Spalten */
+  section#setup, section#lobby { max-width: none; columns: 2 340px; column-gap: 20px; }
+  section#setup > *, section#lobby > * { break-inside: avoid; }
+  section#setup > .lt, section#lobby > .lt { column-span: all; }
+  /* Quizwand-Fenster: Frage links, Antworten rechts */
+  .qv .qv-in { max-width: none !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 22px; align-items: start; padding: 0 8px; }
+  .qv .qv-in > .qv-head, .qv .qv-in > .qv-q { grid-column: 1; }
+  .qv .qv-in > :not(.qv-head):not(.qv-q) { grid-column: 2; }
+  .qv .qv-in > .qv-head { grid-row: 1; } .qv .qv-in > .qv-q { grid-row: 2 / span 6; font-size: clamp(1.4rem, 3.6vw, 2.2rem) !important; }
+  .qv .buzz { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  /* Hub: niedrigerer Himmel, Spiele in 4 Spalten, Spieler breiter */
+  .brand { padding: 8px 52px !important; margin: 4px 0 4px !important; }
+  .brand .hero-title { font-size: 2.4rem !important; }
+  .hero-sub { margin: 4px 0 6px !important; }
+  body:has(.a-hud) { --a-sky-top: calc(205px + env(safe-area-inset-top)); }
+  .a-hud { grid-template-columns: 1fr 1fr auto; } .a-pl { grid-template-columns: auto 1fr auto 1fr; align-items: center; max-width: none; column-gap: 8px; }
+  .a-choose { margin: 8px 0 10px !important; }
+  .shout { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  body:has(.a-hud) #players { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)) !important; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  html body section#game > .scores { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
