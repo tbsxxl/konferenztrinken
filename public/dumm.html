@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="darkreader-lock" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#112f2c" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#fbe6a0" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#051230" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#051230" media="(prefers-color-scheme: klirr-light)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -89,7 +89,7 @@
     .cell .sub { display: block; color: var(--secondary); font-size: 0.8rem; margin-top: 2px; }
     /* Startknopf bleibt beim Scrollen durch die Einstellungen unten sichtbar (wie eine iOS-Aktionsleiste) */
     .cta-bar { position: sticky; bottom: 0; z-index: 5; margin: 16px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(5, 18, 48, 0.85) 30%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-    @media (prefers-color-scheme: light) { .cta-bar { background: linear-gradient(rgba(242, 242, 247, 0), rgba(242, 242, 247, 0.9) 30%); } }
+    @media (prefers-color-scheme: klirr-light) { .cta-bar { background: linear-gradient(rgba(242, 242, 247, 0), rgba(242, 242, 247, 0.9) 30%); } }
     .cta-bar .btn { margin-top: 0; }
     .cta-bar .btn + .btn { margin-top: 8px; }
     .stepper-cell > span:first-child { flex: 1; min-width: 0; }
@@ -145,7 +145,7 @@
     .hist-mark { font-weight: 600; }
     .hist-row.ok .hist-mark { color: #00b49b; }
     .hist-row.bad .hist-mark { color: #f58e84; }
-    @media (prefers-color-scheme: light) { .hist-row.ok .hist-mark { color: #1a7444; } .hist-row.bad .hist-mark { color: #cc1236; } }
+    @media (prefers-color-scheme: klirr-light) { .hist-row.ok .hist-mark { color: #1a7444; } .hist-row.bad .hist-mark { color: #cc1236; } }
 
   </style>
   <link rel="stylesheet" href="/apple.css" />
@@ -153,7 +153,7 @@
   <style>
     /* Eigener Akzent für „Der Dümmste fliegt“: Violett */
     :root { --accent: var(--violet); --accent-ink: #fff; --tint: #b5b1d8; }
-    @media (prefers-color-scheme: light) { :root { --tint: #6450a1; } }
+    @media (prefers-color-scheme: klirr-light) { :root { --tint: #6450a1; } }
 
     /* ---------- Bewegung: nur bei echten Wechseln (JS setzt die Klassen) ---------- */
     @property --amb { syntax: '<color>'; inherits: true; initial-value: #6450a1; }
@@ -267,12 +267,13 @@
   .wheel-pin { border-top-color: var(--label) !important; }
   .hist-row.ok .hist-mark { color: var(--ok) !important; }
   .hist-row.bad .hist-mark { color: var(--bad) !important; }
-  @media (prefers-color-scheme: light) {
+  @media (prefers-color-scheme: klirr-light) {
     .turn b { -webkit-text-stroke: 0; color: var(--g-slate) !important; }
     .hist-row.ok .hist-mark { color: #1a7444 !important; }
     .hist-row.bad .hist-mark { color: #a72144 !important; }
   }
   </style>
+  <link rel="stylesheet" href="/klirr-arcade.css" />
 </head>
 <body>
 <main>
@@ -905,7 +906,7 @@
       else if (state.mode === 'classic') meta = `${'♥'.repeat(Math.max(0, p.lives))}${'♡'.repeat(Math.max(0, state.cfg.lives - p.lives))}\n${sl || `${p.rc}/${p.rq} ✓`}`;
       else if (state.final) meta = `Finale: ${state.final.scores[p.name]} ✓${drinkOn() ? ` · ${p.sips} Schl.` : ''}`;
       else meta = `${'♥'.repeat(Math.max(0, p.lives))}${'♡'.repeat(Math.max(0, (state.cfg.voteLives || 1) - p.lives))}\n${p.rc}/${p.rq} ✓${sl ? ` · ${sl}` : ''}`;
-      const card = el('button', { type: 'button', className: 'dp' + (p.out ? ' out' : '') + (i === now && !p.out ? ' now' : '') + (p.name === me() ? ' me' : ''), style: `--c: ${colorOf(p.name)}`, onclick: () => showHistory(p.name) },
+      const card = el('button', { type: 'button', className: 'dp' + (p.out ? ' out' : '') + (i === now && !p.out ? ' now' : '') + (p.name === me() ? ' me' : ''), style: `--c: ${colorOf(p.name)}; --hp: ${p.out ? 0 : state.final ? 1 : Math.max(0, Math.min(1, p.lives / Math.max(1, state.mode === 'classic' ? state.cfg.lives : (state.cfg.voteLives || 1))))}`, onclick: () => showHistory(p.name) },
         el('span', { className: 'ini', textContent: initial(p.name) }),
         el('div', {}, el('b', { textContent: p.name }), el('div', { className: 'meta', textContent: meta })));
       card.setAttribute('aria-label', `${p.name}: Antworten ansehen`);

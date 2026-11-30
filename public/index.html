@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="darkreader-lock" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#112f2c" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#fbe6a0" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#051230" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#051230" media="(prefers-color-scheme: klirr-light)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Klirr" />
@@ -152,7 +152,7 @@
     /* Antippen sichtbar machen, ohne etwas zu verraten */
     .brand-mark { transition: scale 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
     .brand-mark:active { scale: 0.9; }
-    @media (prefers-color-scheme: light) { html:not([data-drink-all="on"]) .wordmark .perl { background: rgba(60, 60, 67, 0.28); } }
+    @media (prefers-color-scheme: klirr-light) { html:not([data-drink-all="on"]) .wordmark .perl { background: rgba(60, 60, 67, 0.28); } }
     .brand-mark .bm-perls { transition: fill 0.35s 0.25s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
     .wordmark .perl { transition: background 0.35s, box-shadow 0.35s; }
     html:not([data-drink-all="on"]) .wordmark .perl { background: rgba(255, 255, 255, 0.3); box-shadow: none; }
@@ -238,6 +238,7 @@
   .links .prow small { color: var(--secondary); }
   footer { color: var(--secondary); }
   </style>
+  <link rel="stylesheet" href="/klirr-arcade.css" />
 </head>
 <body>
 <main>
@@ -264,6 +265,11 @@
     </a>
   </div>
   <p class="hero-sub" id="heroSub">Spiele für deine Runde</p>
+  <div class="a-hud" aria-hidden="true">
+    <div class="a-pl"><b>1P <i id="hud1">—</i></b><span class="a-bar"><span style="width:82%"></span></span><b>2P <i id="hud2">—</i></b><span class="a-bar"><span style="width:64%"></span></span></div>
+    <p class="a-coin a-loud">Mitmachen<small>+ Spieler</small></p>
+  </div>
+  <h2 class="a-choose a-loud a-gold" aria-hidden="true">Spiel wählen</h2>
 
   <section aria-label="Spiele">
   <ul class="shout" id="games">
@@ -289,6 +295,7 @@
     <div class="prow" id="installRow"><span class="ico" style="--t:#0a84ff" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M7 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg></span><span>Zum Home-Bildschirm<small>In Safari über „Teilen“</small></span><span></span></div>
   </div>
 
+  <div class="a-foot" aria-hidden="true"><p class="a-loud a-gold"><span id="hudCredit">0</span> Spieler</p><p class="a-credits">Credits: <span id="hudCredit2">0</span></p></div>
   <footer class="drink-only">Trinkt verantwortungsvoll · Wasser zwischendurch · Alkoholfrei zählt auch.</footer>
 </main>
 
@@ -371,7 +378,7 @@
     box.replaceChildren(...roster.map((name, i) => {
       const x = el('button', { textContent: '×', onclick: () => { roster.splice(i, 1); save(); Klirr.undoToast(`${name} entfernt`, () => { roster.splice(Math.min(i, roster.length), 0, name); save(); }); } });
       x.setAttribute('aria-label', `${name} entfernen`);
-      return el('div', { className: 'prow' },
+      return el('div', { className: 'prow', style: `--c: ${PALETTE[i % PALETTE.length]}` },
         el('span', { className: 'av', style: `--c: ${PALETTE[i % PALETTE.length]}`, textContent: [...name][0] || '?' }),
         el('b', { textContent: name }), x);
     }));
@@ -385,6 +392,10 @@
     });
     box.append(el('label', { className: 'prow add' }, el('span', { className: 'av', textContent: '+' }), input, el('span')));
     $('count').textContent = roster.length ? roster.length : '';
+    $('hud1').textContent = roster[0] || '—';
+    $('hud2').textContent = roster[1] || '—';
+    $('hudCredit').textContent = roster.length;
+    $('hudCredit2').textContent = roster.length;
     
   }
   render();

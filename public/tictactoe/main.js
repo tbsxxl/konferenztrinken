@@ -1615,7 +1615,7 @@ function init(){
     else delete document.documentElement.dataset.theme;
     themeBtn.setAttribute("aria-pressed", String(dark));
     themeBtn.setAttribute("aria-label", dark ? "Hellen Modus einschalten" : "Dark Mode einschalten");
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#112f2c" : "#fbe6a0");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#051230" : "#051230");
     document.querySelectorAll("[data-theme-option]").forEach(b => {
       const active = b.dataset.themeOption === themePref;
       b.classList.toggle("is-active", active);

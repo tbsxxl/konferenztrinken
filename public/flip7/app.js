@@ -1098,7 +1098,7 @@ function applyPrefs() {
   const dark = prefs.theme === "dark" || (prefs.theme === "system" && darkMq.matches);
   if (dark) document.documentElement.dataset.theme = "dark";
   else delete document.documentElement.dataset.theme;
-  document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#112f2c" : "#fbe6a0");
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#051230" : "#051230");
   document.documentElement.classList.toggle("hc", prefs.contrast);
   document.body.classList.toggle("compact", prefs.compact);
   updateWakeLock();

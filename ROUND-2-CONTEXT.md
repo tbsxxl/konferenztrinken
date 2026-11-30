@@ -96,3 +96,31 @@ vom Grund abheben; Grün- und Grenadine-Töne sind ausgenommen.
 **Nachtrag Spielerfarben (Besitzer: „Braucht man mehr Variation?“ → „Jo“):** Gemessen waren Calamine Blue/Pale King’s Blue (ΔE 15)
 und Vinaceous Cinnamon/Maple (ΔE 19) zu ähnlich. Pale King’s Blue und Maple sind ersetzt, die Palette hat jetzt 10 Farben;
 jedes Paar liegt bei ΔE ≥ 24,8, alle mit Slate-Schrift ≥ 5:1. Gespeicherte Quizwand-Stände werden beim Laden umgestellt.
+
+## Neue Richtung: Arcade (2026-11-30) – ersetzt G4
+
+**Anlass (Besitzer):** „Können wir das alles nochmal redesign in so einen Retro Arcade Automat, passt eher zum Vibe.“ –
+ausdrücklicher Wunsch, zulässiger Grund zur Wiederöffnung. G4 ist damit abgelöst.
+
+**Weg:** Runde 1 mit zehn rein typografischen Richtungen A–J (`round-arcade/` im Scratchpad); Besitzer wählte **C**
+(Bestenliste: Departure Mono, Deep Indigo, Yellow/Sea Green/Eosine Pink/Cinnamon Buff). Rückmeldung „ich sehe keinen
+Arcade-Automaten“ → Runde-2-Vorschau 1 (dunkler Röhrenbildschirm, Namensschild, Bedienfeld) und – nach einem Foto eines
+echten Automaten als Bedarf „laut, bunt, vollgepackt“ – Vorschau 2 (heller Bildschirm, dicke schräge Umrissschrift,
+bunte Spielefelder, Spielerkarten in Farbrahmen, Energiebalken, Lichtleisten). Besitzer: erst „Festlegen + Teile aus v2“
+für Vorschau 1, dann „Das hier doch besser“ zu Vorschau 2. **Festgelegt ist Vorschau 2.**
+
+**Regeln (Vorschau 2):**
+- Bildschirm: Himmel Dark Tyrian Blue #12354e, Horizont Blue #006eb8, Boden Pale King’s Blue #a7d4e4; feine Bildzeilen;
+  Lichtleisten (Night Green, Blue, Eosine Pink) oben/unten. Gleich in Hell- und Dunkelmodus.
+- Laut: Overused Grotesk 900, schräg 12°, Versalien, Füllung Weiß→Yellow→Yellow Orange (Gold) oder Weiß→Hellblau→Blue,
+  Umriss und Versatzschatten Deep Indigo #051230.
+- Anzeigen: Departure Mono (Helena Zhang, SIL OFL 1.1) für Kopfleiste, Zähler, Hinweise.
+- Tafeln: Fläche #0b1d47, weißer Rand + Indigo-Rand; Schrift Weiß. Text auf dem Boden: Indigo.
+- Knöpfe: Farbfeld mit Verlauf, 3px Indigo-Umriss, Versatzschatten 4/5px; Hauptknopf Yellow, Richtig Night Green #87c540, Falsch Eosine Pink #f37f94.
+- Spielerkarten: Rahmen in der Spielerfarbe, Verlauf innen, Name als Umrissschrift, gelber Energiebalken (Leben bzw. Punkte).
+- Hub: Namensschild (dunkelblau, goldenes KLIRR), Kopfleiste 1P/2P mit Balken, „MITMACHEN“ blinkend, Spiele als bunte Felder,
+  Mitspieler als Spielerkarten, „N SPIELER / CREDITS: N“.
+- Blinken und Pulsieren entfallen bei „Bewegung reduzieren“.
+
+**Umsetzung:** `public/klirr-arcade.css` (als letztes Stylesheet auf allen Klirr-Seiten), Arcade-Block in `public/klirr-game.css`
+(Wizard, Flip 7, Tic Tac Toe: Nachthimmel als Grund). `klirr-g4.css` bleibt als Unterbau; Hellmodus-Regeln sind abgeschaltet.
