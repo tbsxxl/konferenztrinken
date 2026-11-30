@@ -286,3 +286,8 @@ body:has(.a-hud) #players .prow.add:focus-within { box-shadow: 0 0 0 3px var(--a
 .a-loud, .lt h1, .hero-title, .shout .gm .name, .sec, .shelf-title, .turn b, .turnbox b, .winner b, .qv .res b,
 .btn:not(.ghost), .btn.ghost, .judge button, .guess button, .dp b, .sc small, .team b, .wt, .wh, .qv .buzz button, .qv .who button,
 .hero-sub, .nowplaying b { font-family: var(--a-black) !important; }
+/* Quizwand-Spaltenköpfe: Farbreiter über der Spalte, ruhige Schrift ohne Umriss */
+.wh { background: var(--k) !important; color: var(--a-ink) !important; -webkit-text-stroke: 0 !important; font-family: var(--a-loud) !important; font-style: normal !important;
+  font-weight: 800 !important; font-size: clamp(0.58rem, 2.5vw, 0.8rem) !important; letter-spacing: 0 !important; line-height: 1.1 !important; text-transform: uppercase;
+  border-radius: 6px 6px 2px 2px !important; box-shadow: 0 0 0 2px var(--a-ink) !important; padding: 6px 3px !important; min-height: 44px; text-shadow: none !important;
+  hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
