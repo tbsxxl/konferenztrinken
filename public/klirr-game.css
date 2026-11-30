@@ -250,3 +250,18 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 .player__bar, .player__progress, .player__btn [class*="bar"] { border-radius: 0 !important; background: #000 !important; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4); }
 .player__bar > *, .player__progress > *, .player__btn [class*="bar"] > * { border-radius: 0 !important; background: linear-gradient(var(--a-yellow), #f99d1b) !important; }
 .player__total b, .player__total strong, .player__total > :first-child { color: #fff !important; text-shadow: 2px 2px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
+
+/* Flip 7: Verlauf & Statistik als Punktetafel */
+.history summary span, .history summary { font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; color: var(--a-yellow) !important; }
+.history .chev { color: var(--a-yellow) !important; }
+.historyTable { font-family: var(--a-mono) !important; }
+.historyTable th, .historyTable td { font-family: var(--a-mono) !important; font-weight: 400 !important; border-bottom: 1px dashed rgba(255, 255, 255, 0.18) !important; }
+.historyTable thead th, .historyTable th[scope="row"] { background: var(--a-panel) !important; color: var(--a-yellow) !important; }
+.historyTable thead th .dot { border-radius: 2px !important; }
+.historyTable tfoot td, .historyTable tfoot th { background: #000 !important; color: #fff !important; }
+.historyTable tfoot th[scope="row"] { color: var(--a-yellow) !important; }
+.historyTable tfoot tr.sum td { color: var(--a-yellow) !important; font-size: 1.15rem !important; text-shadow: 0 0 8px rgba(255, 242, 0, 0.45); }
+.historyTable td.is-bust { color: #ff8a8f !important; }
+.historyTable small { color: rgba(255, 255, 255, 0.7) !important; }
+.tag { border-radius: 3px !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
+.legend { color: rgba(255, 255, 255, 0.85); font-family: var(--a-mono); font-size: 0.78rem; }
