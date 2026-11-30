@@ -293,3 +293,24 @@ body:has(.a-hud) #players .prow.add:focus-within { box-shadow: 0 0 0 3px var(--a
   hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
 /* Abschnittsüberschriften (z. B. Konferenztrinken) in Versalien und schräg */
 h2.sec, .sec { text-transform: uppercase !important; font-style: oblique 12deg !important; }
+
+/* ---------- Quizwand-Fragefenster im Arcade-Stil ---------- */
+.qv .qv-head .cat { background: var(--k) !important; color: var(--a-ink) !important; border-radius: 6px !important; box-shadow: 0 0 0 3px var(--a-ink) !important;
+  font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; }
+.qv .qv-head .val { font: 400 1.7rem/1 var(--a-mono) !important; color: var(--a-yellow) !important; text-shadow: 2px 2px 0 var(--a-ink); }
+.qv .qv-q { font-family: var(--a-black) !important; font-weight: 800 !important; color: #fff !important; }
+.qv .qv-a { background: var(--a-panel) !important; border-radius: 10px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; color: #fff !important; }
+.qv .qv-a small { font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.08em; color: var(--a-yellow) !important; opacity: 1 !important; }
+/* Ergebnis: Spielerfarbe als Karte, „Niemand“ als dunkle Tafel – Schrift immer weiß mit Umriss */
+.qv .res { border-radius: 10px !important; color: #fff !important;
+  background: radial-gradient(90% 90% at 50% 20%, color-mix(in srgb, var(--c) 60%, #fff), color-mix(in srgb, var(--c) 60%, var(--a-ink))) !important;
+  box-shadow: inset 0 0 0 4px var(--c), 0 0 0 3px var(--a-ink), 5px 6px 0 var(--a-ink) !important; }
+.qv .res[style*="rgba(0,0,0"] { background: var(--a-panel) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+.qv .res b { color: #fff !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; -webkit-text-stroke: 5px var(--a-ink); paint-order: stroke fill; }
+.qv .res p { color: #fff !important; opacity: 1 !important; font-weight: 700; text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
+/* Knöpfe im Fragefenster */
+.qv .main, .qv .soft { border-radius: 10px !important; font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; }
+.qv .main { background: linear-gradient(180deg, #fffbb0, var(--a-yellow)) !important; color: var(--a-ink) !important; font-style: oblique 12deg; }
+.qv .soft { background: #fff !important; color: var(--a-ink) !important; }
+.qv .main:active, .qv .soft:active { translate: 2px 3px; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
+.qv .label { color: var(--a-yellow) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; opacity: 1 !important; }
