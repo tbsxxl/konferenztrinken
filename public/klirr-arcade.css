@@ -77,7 +77,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 .g-person { font-style: normal !important; }
 
 /* Kopf jeder Seite = Namensschild (dunkelblau, goldener Titel) */
-.lt, .brand { position: relative; border-radius: 10px; padding: 16px 44px 14px !important; margin: 6px 0 18px !important; text-align: center;
+.lt, .brand { position: relative; border-radius: 12px; padding: 16px 44px 14px !important; margin: 6px 0 18px !important; text-align: center;
   background: radial-gradient(80% 140% at 50% 0%, #1b3a8a, var(--a-ink) 70%) !important;
   box-shadow: inset 0 0 0 3px #000, 0 0 0 2px #2a2a40, 0 8px 30px rgba(0, 110, 184, 0.35); }
 .lt { display: flex !important; flex-direction: column !important; align-items: center !important; gap: 6px; }
@@ -88,7 +88,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 .back-link { color: var(--a-yellow) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem; text-shadow: 1px 1px 0 #000; }
 
 /* ---------- Knöpfe: dicke Felder mit Umriss und Versatzschatten ---------- */
-.btn, .judge button, .guess button { border-radius: 10px !important; border: 0 !important; }
+.btn, .judge button, .guess button { border-radius: 12px !important; border: 0 !important; }
 .btn:not(.ghost), .judge button, .guess button {
   background: linear-gradient(180deg, color-mix(in srgb, var(--bc, #fff200) 55%, #fff), var(--bc, #fff200)) !important; color: var(--a-ink) !important;
   box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; font-family: var(--a-loud) !important; font-weight: 900 !important; font-style: oblique 12deg;
@@ -101,11 +101,11 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 :focus-visible { outline: 4px solid var(--focus, var(--a-ink)) !important; outline-offset: 3px; }
 
 /* ---------- Tafeln: dunkel mit weißem Rand ---------- */
-.list, .surface, .qcard, .sheet { background: var(--a-panel) !important; border-radius: 10px !important;
+.list, .surface, .qcard, .sheet { background: var(--a-panel) !important; border-radius: 12px !important;
   box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink), 5px 6px 0 6px rgba(5, 18, 48, 0.4) !important; }
 .glass, .tabbar, .nowplaying { background: var(--a-panel) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border: 0 !important; box-shadow: 0 0 0 3px var(--a-ink) !important; }
 .cta-bar { background: linear-gradient(rgba(167, 212, 228, 0), var(--a-sky) 32%) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-.kl-note, .kl-undo { background: var(--a-panel) !important; color: #fff !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; border-radius: 10px !important; }
+.kl-note, .kl-undo { background: var(--a-panel) !important; color: #fff !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; border-radius: 12px !important; }
 .kl-undo button { background: var(--a-yellow) !important; color: var(--a-ink) !important; }
 .switch:checked { background: var(--a-green) !important; }
 .foot { color: var(--a-ink) !important; }
@@ -137,7 +137,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 .turn b { color: #fff !important; -webkit-text-stroke: 6px var(--a-ink); paint-order: stroke fill; filter: drop-shadow(3px 3px 0 var(--a-ink)); }
 
 /* Quizwand */
-.wt { border-radius: 6px !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; color: #fff !important; font-style: oblique 12deg;
+.wt { border-radius: 8px !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; color: #fff !important; font-style: oblique 12deg;
   -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; }
 .wt.done.none { box-shadow: inset 0 0 0 2px rgba(5, 18, 48, 0.25) !important; -webkit-text-stroke: 0; }
 .wt.done.won { background: var(--a-panel) !important; color: #fff !important; -webkit-text-stroke: 0; box-shadow: 0 0 0 3px var(--a-ink), inset 0 -7px 0 var(--p) !important; }
@@ -152,7 +152,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 /* ---------- Hub ---------- */
 .brand { display: flex !important; justify-content: center; }
 .brand .hero-title { font-size: clamp(3rem, 15vw, 5rem) !important; margin: 0 !important; }
-.brand .brand-mark { position: absolute; left: 10px; top: 50%; translate: 0 -50%; width: 40px; height: 40px; border-radius: 6px; box-shadow: 0 0 0 2px #000; }
+.brand .brand-mark { position: absolute; left: 10px; top: 50%; translate: 0 -50%; width: 40px; height: 40px; border-radius: 8px; box-shadow: 0 0 0 2px #000; }
 .brand .glass-btn { position: absolute; right: 10px; top: 50%; translate: 0 -50%; background: rgba(255, 255, 255, 0.14) !important; color: #fff !important; box-shadow: none !important; }
 .brand .perl { display: none !important; }
 .hero-sub { text-align: center; text-transform: uppercase; font-weight: 800 !important; font-style: oblique 12deg; letter-spacing: 0.14em; color: var(--a-yellow) !important; text-shadow: 2px 2px 0 var(--a-ink); margin: -8px 0 10px !important; font-size: 0.9rem !important; }
@@ -175,24 +175,24 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 .shout .gm:active { translate: 2px 3px; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
 .shout .gm .name { color: #fff !important; -webkit-text-stroke: 5px var(--a-ink); paint-order: stroke fill; font-size: clamp(1.15rem, 4.8vw, 1.6rem) !important; hyphens: manual; }
 .shout .live { position: absolute; top: 8px; right: 8px; font-family: var(--a-mono) !important; font-style: normal !important; font-weight: 400 !important; font-size: 0.68rem !important; letter-spacing: 0.1em !important;
-  padding: 3px 6px; background: var(--a-red); color: #fff !important; border-radius: 3px; box-shadow: 0 0 0 2px var(--a-ink); text-transform: uppercase; animation: a-blink 1s steps(1) infinite; }
+  padding: 3px 6px; background: var(--a-red); color: #fff !important; border-radius: 4px; box-shadow: 0 0 0 2px var(--a-ink); text-transform: uppercase; animation: a-blink 1s steps(1) infinite; }
 .shout a[href="/dumm.html"] { --c: #fff200; } .shout a[href="/quizwand.html"] { --c: #78cdd0; } .shout a[href="/imposter.html"] { --c: #f37f94; }
 .shout a[href="/zeigs.html"] { --c: #87c540; } .shout a[href="/tictactoe/"] { --c: #f99d1b; } .shout a[href="/wizard/"] { --c: #b5b1d8; }
 .shout a[href="/flip7/"] { --c: #e31f26; } .shout a[href="/konferenz.html"] { --c: #fdc57e; }
 
 /* Mitspieler als Spielerkarten */
 body:has(.a-hud) #players { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 12px; padding: 14px !important; }
-body:has(.a-hud) #players .prow:not(.add) { position: relative; display: block !important; min-height: 0; aspect-ratio: 3 / 4; border-radius: 6px; padding: 4px; background: var(--c, #fff200);
+body:has(.a-hud) #players .prow:not(.add) { position: relative; display: block !important; min-height: 0; aspect-ratio: 3 / 4; border-radius: 8px; padding: 4px; background: var(--c, #fff200);
   box-shadow: 0 0 0 2px #000, 0 0 12px color-mix(in srgb, var(--c, #fff200) 40%, transparent); }
 body:has(.a-hud) #players .prow::before { display: none !important; }
-body:has(.a-hud) #players .prow:not(.add) .av { display: grid !important; place-items: center; width: 100% !important; height: 100% !important; border-radius: 3px !important;
+body:has(.a-hud) #players .prow:not(.add) .av { display: grid !important; place-items: center; width: 100% !important; height: 100% !important; border-radius: 4px !important;
   background: radial-gradient(90% 70% at 50% 30%, color-mix(in srgb, var(--c) 55%, #fff), color-mix(in srgb, var(--c) 40%, var(--a-ink)) 80%) !important;
   color: #fff !important; font: 900 oblique 12deg 2.2rem/1 var(--a-black) !important; -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; box-shadow: none !important; }
 body:has(.a-hud) #players .prow:not(.add) b { position: absolute; left: 4px; right: 4px; bottom: 4px; padding: 2px 4px; background: rgba(5, 18, 48, 0.85); color: #fff !important; text-align: center;
   font: 400 0.7rem/1.4 var(--a-mono) !important; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 0 0 3px 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 body:has(.a-hud) #players .prow:not(.add) button { position: absolute; top: -8px; right: -8px; width: 28px; height: 28px; border-radius: 50%; background: var(--a-ink) !important; color: #fff !important; font-size: 1rem; box-shadow: 0 0 0 2px #fff; }
 body:has(.a-hud) #players .prow.add { grid-column: 1 / -1; display: grid !important; grid-template-columns: 32px minmax(0, 1fr) 0 !important; gap: 12px; min-height: 48px; align-items: center; }
-body:has(.a-hud) #players .prow.add .av { width: 32px !important; height: 32px !important; background: var(--a-yellow) !important; color: var(--a-ink) !important; border-radius: 6px !important; box-shadow: 0 0 0 2px #000 !important; display: grid !important; place-items: center; }
+body:has(.a-hud) #players .prow.add .av { width: 32px !important; height: 32px !important; background: var(--a-yellow) !important; color: var(--a-ink) !important; border-radius: 8px !important; box-shadow: 0 0 0 2px #000 !important; display: grid !important; place-items: center; }
 body:has(.a-hud) #players .prow.add input { color: #fff !important; font-family: var(--a-mono) !important; font-weight: 400; }
 body:has(.a-hud) #players .prow.add input::placeholder { color: rgba(255, 255, 255, 0.75) !important; }
 
@@ -205,7 +205,7 @@ body:has(.a-hud) #players .prow.add input::placeholder { color: rgba(255, 255, 2
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { body::after { display: none; } }
 /* Hub: Tafeln trotz Seitenregel dunkel, Titel in Versalien */
-main .list.rows, main .list.links { background: var(--a-panel) !important; padding: 14px !important; border-radius: 10px !important; margin: 0 6px; }
+main .list.rows, main .list.links { background: var(--a-panel) !important; padding: 14px !important; border-radius: 12px !important; margin: 0 6px; }
 main .list.links { padding: 0 14px !important; }
 .brand .hero-title, .hero-title.wordmark { text-transform: uppercase !important; }
 
@@ -232,7 +232,7 @@ body:has(.a-hud) { --a-sky-top: calc(272px + env(safe-area-inset-top)); }
 .brand .glass-btn:active { translate: 2px 3px; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
 
 /* Spieler entfernen: kleiner roter Arcade-Knopf */
-body:has(.a-hud) #players .prow:not(.add) button { top: -10px !important; right: -10px !important; width: 30px !important; height: 30px !important; border-radius: 6px !important;
+body:has(.a-hud) #players .prow:not(.add) button { top: -10px !important; right: -10px !important; width: 30px !important; height: 30px !important; border-radius: 8px !important;
   background: linear-gradient(180deg, #ff8a8f, var(--a-red)) !important; color: #fff !important; box-shadow: 0 0 0 2px var(--a-ink), 2px 3px 0 var(--a-ink) !important;
   font: 900 1.1rem/1 var(--a-black) !important; -webkit-text-stroke: 3px var(--a-ink); paint-order: stroke fill; display: grid; place-items: center; padding: 0; }
 body:has(.a-hud) #players .prow:not(.add) button:active { translate: 1px 2px; box-shadow: 0 0 0 2px var(--a-ink), 0 0 0 var(--a-ink) !important; }
@@ -261,15 +261,15 @@ body:has(.a-hud) #players .prow.add:focus-within { box-shadow: 0 0 0 3px var(--a
 .kl-moment svg { display: none !important; }
 .kl-moment::after { content: "PROST!"; position: relative; font: 900 oblique 12deg clamp(3.2rem, 17vw, 6rem)/1 var(--a-black); text-transform: uppercase;
   background: linear-gradient(180deg, #fff 0 25%, var(--a-yellow) 45%, var(--a-orange) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
-  -webkit-text-stroke: 3px var(--a-ink); paint-order: stroke fill; filter: drop-shadow(5px 6px 0 var(--a-ink)); animation: a-prost 1.15s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  -webkit-text-stroke: 3px var(--a-ink); paint-order: stroke fill; filter: drop-shadow(4px 5px 0 var(--a-ink)); animation: a-prost 1.15s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 :root[data-drink="off"] .kl-moment::after { content: "PAUSE"; background-image: linear-gradient(180deg, #fff 0 38%, var(--a-sky) 52%, var(--a-blue) 100%); }
 @keyframes a-prost { 0% { transform: scale(0.3) rotate(-8deg); opacity: 0; } 35% { transform: scale(1.12) rotate(2deg); opacity: 1; } 70% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
 .kl-moment.is-still::after { animation: a-fade 0.7s ease both; }
 @keyframes a-fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
 
 /* „Läuft“-Leiste unten als Arcade-Tafel */
-.nowplaying { border-radius: 10px !important; background: var(--a-panel) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink), 5px 6px 0 6px rgba(5, 18, 48, 0.4) !important; }
-.nowplaying .mini-art { border-radius: 6px !important; background: var(--a-yellow) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px #000; }
+.nowplaying { border-radius: 12px !important; background: var(--a-panel) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink), 5px 6px 0 6px rgba(5, 18, 48, 0.4) !important; }
+.nowplaying .mini-art { border-radius: 8px !important; background: var(--a-yellow) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px #000; }
 .nowplaying .mini-art * { color: var(--a-ink) !important; background: none !important; }
 .nowplaying small { font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.08em; color: var(--a-yellow) !important; }
 .nowplaying b { font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; color: #fff !important; }
@@ -279,7 +279,7 @@ body:has(.a-hud) #players .prow.add:focus-within { box-shadow: 0 0 0 3px var(--a
 /* Unterzeilen in lauten Überschriften: ruhig und lesbar */
 .sec small, .shelf-title small { -webkit-text-stroke: 0 !important; color: var(--a-ink) !important; font: 400 0.72rem/1.3 var(--a-mono) !important; text-transform: none; letter-spacing: 0.02em !important; filter: none; text-align: right; }
 .list .sec small, .surface .sec small { color: rgba(255, 255, 255, 0.82) !important; }
-.empty { background: var(--a-panel) !important; color: #fff !important; border-radius: 10px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+.empty { background: var(--a-panel) !important; color: #fff !important; border-radius: 12px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
 .empty a { color: var(--a-yellow) !important; }
 
 /* Alles Dicke mit Umriss im festen Schwarz-Schnitt */
@@ -289,27 +289,27 @@ body:has(.a-hud) #players .prow.add:focus-within { box-shadow: 0 0 0 3px var(--a
 /* Quizwand-Spaltenköpfe: Farbreiter über der Spalte, ruhige Schrift ohne Umriss */
 .wh { background: var(--k) !important; color: var(--a-ink) !important; -webkit-text-stroke: 0 !important; font-family: var(--a-loud) !important; font-style: normal !important;
   font-weight: 800 !important; font-size: clamp(0.58rem, 2.5vw, 0.8rem) !important; letter-spacing: 0 !important; line-height: 1.1 !important; text-transform: uppercase;
-  border-radius: 6px 6px 2px 2px !important; box-shadow: 0 0 0 2px var(--a-ink) !important; padding: 6px 3px !important; min-height: 44px; text-shadow: none !important;
+  border-radius: 8px 6px 2px 2px !important; box-shadow: 0 0 0 2px var(--a-ink) !important; padding: 6px 3px !important; min-height: 44px; text-shadow: none !important;
   hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
 /* Abschnittsüberschriften (z. B. Konferenztrinken) in Versalien und schräg */
 h2.sec, .sec { text-transform: uppercase !important; font-style: oblique 12deg !important; }
 
 /* ---------- Quizwand-Fragefenster im Arcade-Stil ---------- */
-.qv .qv-head .cat { background: var(--k) !important; color: var(--a-ink) !important; border-radius: 6px !important; box-shadow: 0 0 0 3px var(--a-ink) !important;
+.qv .qv-head .cat { background: var(--k) !important; color: var(--a-ink) !important; border-radius: 8px !important; box-shadow: 0 0 0 3px var(--a-ink) !important;
   font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; }
 .qv .qv-head .val { font: 400 1.7rem/1 var(--a-mono) !important; color: var(--a-yellow) !important; text-shadow: 2px 2px 0 var(--a-ink); }
 .qv .qv-q { font-family: var(--a-black) !important; font-weight: 800 !important; color: #fff !important; }
-.qv .qv-a { background: var(--a-panel) !important; border-radius: 10px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; color: #fff !important; }
+.qv .qv-a { background: var(--a-panel) !important; border-radius: 12px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; color: #fff !important; }
 .qv .qv-a small { font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.08em; color: var(--a-yellow) !important; opacity: 1 !important; }
 /* Ergebnis: Spielerfarbe als Karte, „Niemand“ als dunkle Tafel – Schrift immer weiß mit Umriss */
-.qv .res { border-radius: 10px !important; color: #fff !important;
+.qv .res { border-radius: 12px !important; color: #fff !important;
   background: radial-gradient(90% 90% at 50% 20%, color-mix(in srgb, var(--c) 60%, #fff), color-mix(in srgb, var(--c) 60%, var(--a-ink))) !important;
-  box-shadow: inset 0 0 0 4px var(--c), 0 0 0 3px var(--a-ink), 5px 6px 0 var(--a-ink) !important; }
+  box-shadow: inset 0 0 0 4px var(--c), 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; }
 .qv .res[style*="rgba(0,0,0"] { background: var(--a-panel) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
 .qv .res b { color: #fff !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; -webkit-text-stroke: 5px var(--a-ink); paint-order: stroke fill; }
 .qv .res p { color: #fff !important; opacity: 1 !important; font-weight: 700; text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
 /* Knöpfe im Fragefenster */
-.qv .main, .qv .soft { border-radius: 10px !important; font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; }
+.qv .main, .qv .soft { border-radius: 12px !important; font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; }
 .qv .main { background: linear-gradient(180deg, #fffbb0, var(--a-yellow)) !important; color: var(--a-ink) !important; font-style: oblique 12deg; }
 .qv .soft { background: #fff !important; color: var(--a-ink) !important; }
 .qv .main:active, .qv .soft:active { translate: 2px 3px; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
@@ -317,27 +317,27 @@ h2.sec, .sec { text-transform: uppercase !important; font-style: oblique 12deg !
 
 /* ---------- Konferenztrinken im Arcade-Stil ---------- */
 /* Spielkarten: Vereinsfarben bleiben, Form und Anzeigetafel werden Arcade */
-.row { border-radius: 10px !important; box-shadow: 0 0 0 3px var(--a-ink), 5px 6px 0 var(--a-ink) !important; margin: 0 6px; }
-.game { border-radius: 10px !important; box-shadow: 0 0 0 3px var(--a-ink), 5px 6px 0 var(--a-ink) !important; background: transparent !important; }
+.row { border-radius: 12px !important; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; margin: 0 6px; }
+.game { border-radius: 12px !important; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; background: transparent !important; }
 .cells { border-radius: 4px !important; background: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 0 0 0 5px #fff !important; gap: 2px !important; }
 .cells > * { background: #000 !important; }
 .cells span { font: 400 12px/1 var(--a-mono) !important; color: #fff !important; letter-spacing: 0.06em; }
 .cells b { font: 400 30px/1.1 var(--a-mono) !important; color: var(--a-yellow) !important; text-shadow: 0 0 8px rgba(255, 242, 0, 0.5); }
 .cells b.dim { color: rgba(255, 242, 0, 0.35) !important; text-shadow: none; }
-.st { font: 400 11px/1.4 var(--a-mono) !important; text-transform: uppercase; letter-spacing: 0.06em; background: #000 !important; color: #fff !important; border-radius: 3px !important; box-shadow: 0 0 0 2px var(--a-ink); padding: 2px 6px !important; }
-.own .who { border-radius: 3px !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; background: #000 !important; }
+.st { font: 400 11px/1.4 var(--a-mono) !important; text-transform: uppercase; letter-spacing: 0.06em; background: #000 !important; color: #fff !important; border-radius: 4px !important; box-shadow: 0 0 0 2px var(--a-ink); padding: 2px 6px !important; }
+.own .who { border-radius: 4px !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; background: #000 !important; }
 
 /* „… ist dran“ beim Auslosen: Spielerkarte mit Rahmen */
-.turn { border-radius: 10px !important;
+.turn { border-radius: 12px !important;
   background: radial-gradient(90% 120% at 30% 20%, color-mix(in srgb, var(--c, #fff200) 60%, #fff), color-mix(in srgb, var(--c, #fff200) 60%, var(--a-ink))) !important;
-  box-shadow: inset 0 0 0 4px var(--c, #fff200), 0 0 0 3px var(--a-ink), 5px 6px 0 var(--a-ink) !important; color: #fff !important; }
+  box-shadow: inset 0 0 0 4px var(--c, #fff200), 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; color: #fff !important; }
 .turn::before { display: none !important; }
-.turn .ini { border-radius: 6px !important; background: var(--c, #fff200) !important; color: #fff !important; box-shadow: 0 0 0 3px var(--a-ink) !important;
+.turn .ini { border-radius: 8px !important; background: var(--c, #fff200) !important; color: #fff !important; box-shadow: 0 0 0 3px var(--a-ink) !important;
   font: 900 oblique 12deg 26px/1 var(--a-black) !important; -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; }
 .turn span { color: #fff !important; opacity: 1 !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
 
 /* Glücksrad: dicker Indigo-Ring, gelbe Pfeilspitze, DREH als Arcade-Knopf */
-.wheel-wrap::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; background: var(--a-ink); box-shadow: 0 0 0 4px #fff, 6px 8px 0 4px var(--a-ink),
+.wheel-wrap::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; background: var(--a-ink); box-shadow: 0 0 0 4px #fff, 4px 5px 0 4px var(--a-ink),
   0 0 0 12px var(--a-ink); z-index: 0; }
 .wheel-wrap::after { content: ""; position: absolute; inset: -20px; border-radius: 50%; z-index: 0; pointer-events: none;
   background: repeating-conic-gradient(from 0deg, var(--a-yellow) 0 4deg, transparent 4deg 15deg); -webkit-mask: radial-gradient(circle, transparent 0 calc(50% - 8px), #000 calc(50% - 7px) calc(50% - 2px), transparent calc(50% - 1px));
@@ -346,11 +346,11 @@ h2.sec, .sec { text-transform: uppercase !important; font-style: oblique 12deg !
 #wheel text { font-family: var(--a-black) !important; font-weight: 900 !important; }
 .pointer { z-index: 4 !important; border-top-color: var(--a-yellow) !important; filter: drop-shadow(0 0 0 var(--a-ink)) drop-shadow(2px 0 0 var(--a-ink)) drop-shadow(-2px 0 0 var(--a-ink)) drop-shadow(0 3px 0 var(--a-ink)) !important; }
 .hub { border: 0 !important; border-radius: 50% !important; background: radial-gradient(circle at 35% 30%, #fff 0 8%, #fffbb0 20%, var(--a-yellow) 55%, #f99d1b 100%) !important;
-  color: var(--a-ink) !important; box-shadow: 0 0 0 4px var(--a-ink), 3px 5px 0 4px var(--a-ink) !important; font: 900 oblique 12deg 1.25rem/1 var(--a-black) !important; text-transform: uppercase; }
-.hub:active { translate: -50% calc(-50% + 3px) !important; transform: none !important; box-shadow: 0 0 0 4px var(--a-ink) !important; }
-.wheel-result .won { border-radius: 10px !important; background: var(--a-panel) !important; color: #fff !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important;
+  color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 5px 0 4px var(--a-ink) !important; font: 900 oblique 12deg 1.25rem/1 var(--a-black) !important; text-transform: uppercase; }
+.hub:active { translate: -50% calc(-50% + 3px) !important; transform: none !important; box-shadow: 0 0 0 3px var(--a-ink) !important; }
+.wheel-result .won { border-radius: 12px !important; background: var(--a-panel) !important; color: #fff !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important;
   font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; }
-.wheel-result .won img, .wheel-result .won .crest { border-radius: 6px !important; }
+.wheel-result .won img, .wheel-result .won .crest { border-radius: 8px !important; }
 
 /* Tab-Leiste unten (Konferenztrinken): Arcade-Tafel, gewählter Tab als gelber Knopf */
 .tabbar { border-radius: 12px !important; background: var(--a-panel) !important; border: 0 !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink), 5px 6px 0 6px rgba(5, 18, 48, 0.4) !important; padding: 6px !important; gap: 6px; }
@@ -360,7 +360,7 @@ h2.sec, .sec { text-transform: uppercase !important; font-style: oblique 12deg !
 
 /* ---------- Konferenztrinken: Live-Hinweis, Zu verteilen, Tabelle ---------- */
 /* Live-Hinweis oben (Tore usw.) als Arcade-Tafel, Schrift weiß */
-.toast { background: var(--a-panel) !important; color: #fff !important; border: 0 !important; border-radius: 10px !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+.toast { background: var(--a-panel) !important; color: #fff !important; border: 0 !important; border-radius: 12px !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink), 5px 6px 0 6px rgba(5, 18, 48, 0.45) !important; }
 .toast::before { color: var(--a-yellow) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.08em !important; }
 .toast strong { color: #fff !important; font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; font-style: oblique 12deg; font-size: 1rem !important; margin-top: 6px; }
@@ -371,11 +371,11 @@ h2.sec, .sec { text-transform: uppercase !important; font-style: oblique 12deg !
 .own .who { color: #fff !important; }
 
 /* Zu verteilen */
-.todo { border-radius: 10px !important; background: var(--a-panel) !important; color: #fff !important; overflow: hidden;
+.todo { border-radius: 12px !important; background: var(--a-panel) !important; color: #fff !important; overflow: hidden;
   box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink), inset 6px 0 0 var(--c, var(--a-yellow)) !important; margin: 14px 6px 0 !important; }
 .todo-head { background: #000 !important; color: #fff !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
 .todo .what { color: #fff !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; }
-.todo .what .dot { border-radius: 2px !important; box-shadow: 0 0 0 2px #fff; }
+.todo .what .dot { border-radius: 4px !important; box-shadow: 0 0 0 2px #fff; }
 .todo .targets button { border-radius: 8px !important; color: var(--a-ink) !important; font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase;
   box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; min-width: 48px; }
 .todo .targets button.person { background: var(--c) !important; }
@@ -383,17 +383,17 @@ h2.sec, .sec { text-transform: uppercase !important; font-style: oblique 12deg !
 .todo .targets button:active { translate: 2px 3px; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
 
 /* Tabelle: Spielerkarten */
-.p { border-radius: 10px !important; background: var(--a-panel) !important; color: #fff !important; box-shadow: 0 0 0 3px var(--a-ink), 5px 6px 0 var(--a-ink) !important; margin: 0 6px; }
+.p { border-radius: 12px !important; background: var(--a-panel) !important; color: #fff !important; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; margin: 0 6px; }
 .p .row-main { color: #fff !important; background-image: radial-gradient(90% 140% at 20% 20%, color-mix(in srgb, var(--c) 55%, #fff), color-mix(in srgb, var(--c) 60%, var(--a-ink))) !important; box-shadow: inset 0 0 0 4px var(--c); }
 .p .disc { border-radius: 8px !important; background: var(--c) !important; color: #fff !important; box-shadow: 0 0 0 3px var(--a-ink) !important;
   font: 900 oblique 12deg 30px/1 var(--a-black) !important; -webkit-text-stroke: 5px var(--a-ink); paint-order: stroke fill; }
 .p .rank { border-radius: 4px !important; background: var(--a-yellow) !important; color: var(--a-ink) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; box-shadow: 0 0 0 2px var(--a-ink); -webkit-text-stroke: 0; }
 .p .name { color: #fff !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; }
-.pick-btn { border-radius: 6px !important; background: #000 !important; color: #fff !important; box-shadow: 0 0 0 2px var(--a-ink); -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.pick-btn { border-radius: 8px !important; background: #000 !important; color: #fff !important; box-shadow: 0 0 0 2px var(--a-ink); -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .p .panel { background: #000 !important; }
 
 /* ---------- Datenschutz ---------- */
-.legal-page main > section { background: var(--a-panel) !important; border-radius: 10px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink), 5px 6px 0 6px rgba(5, 18, 48, 0.4) !important; margin: 0 6px 22px !important; }
+.legal-page main > section { background: var(--a-panel) !important; border-radius: 12px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink), 5px 6px 0 6px rgba(5, 18, 48, 0.4) !important; margin: 0 6px 22px !important; }
 .legal-page main > section h2 { color: var(--a-yellow) !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; }
 .legal-page main > section p, .legal-page main > section li { color: rgba(255, 255, 255, 0.88) !important; }
 .legal-page main > section a { color: var(--a-yellow) !important; }
@@ -404,8 +404,8 @@ h2.sec, .sec { text-transform: uppercase !important; font-style: oblique 12deg !
 .legal-page main > section p.todo { background: none !important; box-shadow: none !important; border-radius: 0 !important; margin: 6px 0 !important; padding: 0 !important; }
 /* TV-Verbinden: Überschrift auf dem hellen Boden lesbar, Eingabe als Tafel */
 .join .eyebrow, .tv-join .eyebrow { color: var(--a-ink) !important; }
-.join input { background: var(--a-panel) !important; color: #fff !important; border: 0 !important; border-radius: 10px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; font-family: var(--a-mono) !important; letter-spacing: 0.3em; text-transform: uppercase; }
-.join button { border-radius: 10px !important; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; }
+.join input { background: var(--a-panel) !important; color: #fff !important; border: 0 !important; border-radius: 12px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; font-family: var(--a-mono) !important; letter-spacing: 0.3em; text-transform: uppercase; }
+.join button { border-radius: 12px !important; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; }
 .join h1 { font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; color: var(--a-yellow) !important; -webkit-text-stroke: 6px var(--a-ink); paint-order: stroke fill; }
 
 /* Konferenz-Tabelle: aufgeklappter Bereich */
@@ -417,7 +417,7 @@ h2.sec, .sec { text-transform: uppercase !important; font-style: oblique 12deg !
 .p .panel .stepper button:active, .pick-input button:active, .p .panel .chip:active { translate: 2px 3px; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
 .pick-input input { border-radius: 8px !important; border: 0 !important; background: #000 !important; color: #fff !important; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.3) !important; font-family: var(--a-mono) !important; }
 .pick-input input::placeholder { color: rgba(255, 255, 255, 0.7) !important; }
-.p .panel .chip { border-radius: 6px !important; border: 0 !important; background: #000 !important; color: #fff !important; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--a-ink) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
+.p .panel .chip { border-radius: 8px !important; border: 0 !important; background: #000 !important; color: #fff !important; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--a-ink) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
 /* Pfeil hinter dem Namen ohne Umriss */
 .p .name::after { -webkit-text-stroke: 0 !important; color: #fff !important; opacity: 0.85 !important; }
 
@@ -437,28 +437,28 @@ h2.sec, .sec { text-transform: uppercase !important; font-style: oblique 12deg !
 html body .turn { padding: 14px 16px !important; display: flex !important; align-items: center; gap: 14px; }
 html body .turn b { font-size: clamp(1.6rem, 8vw, 2.4rem) !important; line-height: 1 !important; }
 html body .turn span:not(.ini) { display: block; margin-top: 6px; font-size: 0.85rem; }
-.qcat { border-radius: 6px !important; background: var(--a-yellow) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink) !important;
+.qcat { border-radius: 8px !important; background: var(--a-yellow) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink) !important;
   font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; padding: 6px 10px !important; }
 .qtext, .qcard .qtext { font-family: var(--a-black) !important; font-weight: 800 !important; color: #fff !important; }
 .qanswer { border: 0 !important; border-radius: 8px !important; background: #000 !important; color: #fff !important; box-shadow: 0 0 0 2px #fff !important; }
 .qanswer small { font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.08em; color: var(--a-yellow) !important; }
 .qanswer.timeout small { color: #ff8a8f !important; }
-html body .judge button { border-radius: 10px !important; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; color: var(--a-ink) !important;
+html body .judge button { border-radius: 12px !important; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; color: var(--a-ink) !important;
   font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; }
 html body .judge .right, html body .judge .yes { background: linear-gradient(180deg, #c6f5a0, #87c540) !important; }
 html body .judge .wrong, html body .judge .no { background: linear-gradient(180deg, #ffb3b3, #ff4040) !important; }
 html body .judge button:active { translate: 2px 3px; transform: none !important; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
 
 /* ---------- Siegerbildschirm (Der Dümmste fliegt) ---------- */
-html body .winner { position: relative; border-radius: 10px !important; padding: 22px 16px 24px !important; color: #fff !important; overflow: hidden;
+html body .winner { position: relative; border-radius: 12px !important; padding: 22px 16px 24px !important; color: #fff !important; overflow: hidden;
   background: radial-gradient(90% 80% at 50% 25%, color-mix(in srgb, var(--c) 55%, #fff), color-mix(in srgb, var(--c) 55%, var(--a-ink)) 90%) !important;
-  box-shadow: inset 0 0 0 5px var(--c), 0 0 0 3px var(--a-ink), 0 0 0 8px var(--a-yellow), 6px 8px 0 8px var(--a-ink) !important; margin: 12px 8px 0 !important; }
+  box-shadow: inset 0 0 0 5px var(--c), 0 0 0 3px var(--a-ink), 0 0 0 8px var(--a-yellow), 4px 5px 0 8px var(--a-ink) !important; margin: 12px 8px 0 !important; }
 html body .winner::before { content: "WINNER!"; display: block; margin-bottom: 10px; font: 900 oblique 12deg clamp(2.2rem, 11vw, 3.2rem)/1 var(--a-black);
   background: linear-gradient(180deg, #fff 0 25%, var(--a-yellow) 45%, var(--a-orange) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
   -webkit-text-stroke: 3px var(--a-ink); paint-order: stroke fill; filter: drop-shadow(3px 4px 0 var(--a-ink)); animation: a-blink 1.2s steps(1) infinite; }
 html body .winner .crown { display: none !important; }
-html body .winner .ini { width: 84px !important; height: 84px !important; border-radius: 10px !important; background: var(--c) !important; color: #fff !important;
-  box-shadow: 0 0 0 4px var(--a-ink), 4px 5px 0 4px var(--a-ink) !important; font: 900 oblique 12deg 48px/1 var(--a-black) !important; -webkit-text-stroke: 6px var(--a-ink); paint-order: stroke fill; margin-bottom: 14px !important; }
+html body .winner .ini { width: 84px !important; height: 84px !important; border-radius: 12px !important; background: var(--c) !important; color: #fff !important;
+  box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 4px var(--a-ink) !important; font: 900 oblique 12deg 48px/1 var(--a-black) !important; -webkit-text-stroke: 6px var(--a-ink); paint-order: stroke fill; margin-bottom: 14px !important; }
 html body .winner b { color: #fff !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase;
   font-size: clamp(2rem, 10vw, 2.8rem) !important; -webkit-text-stroke: 6px var(--a-ink); paint-order: stroke fill; }
 html body .winner span { color: #fff !important; opacity: 1 !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.06em;
@@ -477,7 +477,7 @@ html body .winner span { color: #fff !important; opacity: 1 !important; font-fam
 /* Schlucke (zweite Kleinzeile) ruhig in Pixel-Schrift */
 .sc small ~ small { font: 400 0.72rem/1.3 var(--a-mono) !important; -webkit-text-stroke: 0 !important; text-transform: none !important; letter-spacing: 0.02em !important; }
 /* „… ist dran und wählt ein Feld“ als Schild */
-.hint-line { display: table !important; margin: 14px auto 10px !important; padding: 6px 12px !important; border-radius: 6px; background: var(--a-ink); color: #fff !important;
+.hint-line { display: table !important; margin: 14px auto 10px !important; padding: 6px 12px !important; border-radius: 8px; background: var(--a-ink); color: #fff !important;
   font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem !important; box-shadow: 0 0 0 2px #fff; }
 .hint-line b { color: var(--a-yellow) !important; font-weight: 400 !important; }
 
@@ -494,16 +494,16 @@ html body .board .t b { color: var(--a-yellow) !important; font-family: var(--a-
 html body .board .bar { border-radius: 0 !important; background: #000 !important; height: 8px !important; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4); }
 html body .board .bar i { background: linear-gradient(var(--a-yellow), #f99d1b) !important; }
 /* Zug-Karte (A – Erklären) */
-html body .turnbox { border-radius: 10px !important; color: #fff !important;
+html body .turnbox { border-radius: 12px !important; color: #fff !important;
   background: radial-gradient(90% 90% at 50% 20%, color-mix(in srgb, var(--c) 55%, #fff), color-mix(in srgb, var(--c) 60%, var(--a-ink))) !important;
-  box-shadow: inset 0 0 0 4px var(--c), 0 0 0 3px var(--a-ink), 5px 6px 0 var(--a-ink) !important; }
+  box-shadow: inset 0 0 0 4px var(--c), 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; }
 html body .turnbox .mode .kl-ico { border-radius: 8px !important; background: var(--a-yellow) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink); }
 html body .turnbox b { color: #fff !important; -webkit-text-stroke: 6px var(--a-ink); paint-order: stroke fill; }
 html body .turnbox p, html body .turnbox .all { color: #fff !important; font-family: var(--a-mono) !important; font-weight: 400 !important; opacity: 1 !important;
   text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
 html body .turnbox .all { background: #000 !important; border-radius: 4px !important; text-shadow: none; }
 /* Schwierigkeit */
-.levels button { border-radius: 10px !important; background: #fff !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important;
+.levels button { border-radius: 12px !important; background: #fff !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important;
   font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; }
 .levels button:nth-child(1) { background: linear-gradient(180deg, #d6f7b8, #87c540) !important; }
 .levels button:nth-child(2) { background: linear-gradient(180deg, #fffbb0, var(--a-yellow)) !important; }
@@ -516,12 +516,12 @@ html body .turnbox .all { background: #000 !important; border-radius: 4px !impor
 .timer.low { color: #ff4040 !important; animation: a-blink 0.6s steps(1) infinite; }
 .tbar { border-radius: 0 !important; background: #000 !important; height: 10px !important; box-shadow: 0 0 0 2px var(--a-ink); }
 .tbar i { border-radius: 0 !important; background: linear-gradient(var(--a-yellow), #f99d1b) !important; }
-html body .word { border-radius: 10px !important; background: var(--a-panel) !important; color: #fff !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink), 5px 6px 0 6px rgba(5, 18, 48, 0.4) !important; }
+html body .word { border-radius: 12px !important; background: var(--a-panel) !important; color: #fff !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink), 5px 6px 0 6px rgba(5, 18, 48, 0.4) !important; }
 html body .word small { color: var(--a-yellow) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.06em; }
 html body .word b { color: #fff !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; -webkit-text-stroke: 6px var(--a-ink); paint-order: stroke fill; }
 html body .judge .yes, html body .judge .no, html body .judge .right, html body .judge .wrong, html body .guess .yes, html body .guess .no { box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; }
 html body .judge .yes:active, html body .judge .no:active { box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
-.whowon button { border-radius: 10px !important; border: 0 !important; color: var(--a-ink) !important; background: var(--c, #fff) !important; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important;
+.whowon button { border-radius: 12px !important; border: 0 !important; color: var(--a-ink) !important; background: var(--c, #fff) !important; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important;
   font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; }
 .whowon button.none { background: #fff !important; }
 .board + .list, .board + div { margin-top: 18px !important; }
@@ -573,7 +573,7 @@ html body .judge .yes:active, html body .judge .no:active { box-shadow: 0 0 0 3p
   background: linear-gradient(180deg, #fff 0 25%, var(--a-yellow) 45%, #f99d1b 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important;
   -webkit-text-stroke: 3px var(--a-ink); paint-order: stroke fill; filter: drop-shadow(4px 5px 0 var(--a-ink)); }
 .qv .stake p, .qv .stake > div:not(.big):not(.stepper2) { font-family: var(--a-mono) !important; font-weight: 400 !important; color: #fff !important; text-transform: none !important; }
-html body .qv .stepper2 { margin: 18px auto 6px; padding: 8px; width: max-content; border-radius: 10px; background: #000; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink); }
+html body .qv .stepper2 { margin: 18px auto 6px; padding: 8px; width: max-content; border-radius: 12px; background: #000; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink); }
 html body .qv .stepper2 button { border-radius: 8px !important; background: #fff !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important;
   font-family: var(--a-black) !important; font-weight: 900 !important; }
 html body .qv .stepper2 button:last-child { background: linear-gradient(180deg, #fffbb0, var(--a-yellow)) !important; }
@@ -583,9 +583,9 @@ html body .qv .stepper2 output { font: 400 2.6rem/1 var(--a-mono) !important; co
 .qv .qv-head .val { font-size: 1.2rem !important; }
 
 /* Der Dümmste fliegt: Ergebnis (Richtig / Falsch / Raus) wie ein Treffer-Banner */
-html body .verdict { border-radius: 10px !important; color: #fff !important; text-align: center; padding: 16px 16px 18px !important;
+html body .verdict { border-radius: 12px !important; color: #fff !important; text-align: center; padding: 16px 16px 18px !important;
   background: radial-gradient(90% 120% at 50% 15%, color-mix(in srgb, var(--c) 55%, #fff), color-mix(in srgb, var(--c) 65%, var(--a-ink))) !important;
-  box-shadow: inset 0 0 0 4px var(--c), 0 0 0 3px var(--a-ink), 5px 6px 0 var(--a-ink) !important; }
+  box-shadow: inset 0 0 0 4px var(--c), 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; }
 html body .verdict b { color: #fff !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase;
   font-size: clamp(2rem, 9vw, 2.8rem) !important; line-height: 1 !important; letter-spacing: 0.01em !important; -webkit-text-stroke: 6px var(--a-ink); paint-order: stroke fill; filter: drop-shadow(3px 4px 0 var(--a-ink)); }
 html body .verdict b::after { content: "!"; }
@@ -597,11 +597,11 @@ html body .verdict .targets button { border-radius: 8px !important; border: 0 !i
 
 /* ---------- Imposter ---------- */
 /* Verdeckte Karte: Rückseite wie eine Arcade-Spielkarte in der Farbe der Person */
-html body #stage .card:not(.flip) { border-radius: 14px !important; min-height: 360px;
+html body #stage .card:not(.flip) { border-radius: 12px !important; min-height: 360px;
   background:
     repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.10) 0 10px, transparent 10px 20px),
     radial-gradient(90% 80% at 50% 30%, color-mix(in srgb, var(--c, #3b8cff) 55%, #fff), color-mix(in srgb, var(--c, #3b8cff) 60%, var(--a-ink)) 85%) !important;
-  box-shadow: inset 0 0 0 5px var(--c, #3b8cff), inset 0 0 0 9px rgba(255, 255, 255, 0.85), 0 0 0 3px var(--a-ink), 6px 8px 0 var(--a-ink) !important; }
+  box-shadow: inset 0 0 0 5px var(--c, #3b8cff), inset 0 0 0 9px rgba(255, 255, 255, 0.85), 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; }
 html body #stage .card:not(.flip) .figure { width: 110px; height: 110px; border-radius: 12px !important; background: #000 !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink); place-items: center; }
 html body #stage .card:not(.flip) .figure svg { display: none; }
 html body #stage .card:not(.flip) .figure::before { content: "?"; font: 900 oblique 12deg 4.6rem/1 var(--a-black); color: var(--a-yellow); -webkit-text-stroke: 5px var(--a-ink); paint-order: stroke fill; animation: a-blink 1.4s steps(1) infinite; }
@@ -610,16 +610,16 @@ html body #stage .card .big { font-family: var(--a-black) !important; font-weigh
 html body #stage .card .hint, html body #stage .card .who, html body #stage .card .small { font-family: var(--a-mono) !important; font-weight: 400 !important; color: #fff !important; opacity: 1 !important;
   text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
 /* Aufgedeckte Karte: für alle Rollen gleich – dunkle Tafel, Wort gelb */
-html body #stage .card.flip { border-radius: 14px !important; min-height: 360px; background: radial-gradient(90% 70% at 50% 20%, #1b3a8a, var(--a-ink) 75%) !important;
-  box-shadow: 0 0 0 4px var(--a-yellow), 0 0 0 7px var(--a-ink), 6px 8px 0 7px var(--a-ink) !important; }
+html body #stage .card.flip { border-radius: 12px !important; min-height: 360px; background: radial-gradient(90% 70% at 50% 20%, #1b3a8a, var(--a-ink) 75%) !important;
+  box-shadow: 0 0 0 4px var(--a-yellow), 0 0 0 7px var(--a-ink), 4px 5px 0 7px var(--a-ink) !important; }
 html body #stage .card.flip .big { color: var(--a-yellow) !important; }
-html body #stage .card .tip { background: #000 !important; color: var(--a-yellow) !important; border-radius: 6px !important; font-family: var(--a-mono) !important; font-weight: 400 !important; box-shadow: 0 0 0 2px #fff; }
+html body #stage .card .tip { background: #000 !important; color: var(--a-yellow) !important; border-radius: 8px !important; font-family: var(--a-mono) !important; font-weight: 400 !important; box-shadow: 0 0 0 2px #fff; }
 /* Reihenfolge, Abstimmung, Ergebnis */
 .order { gap: 8px !important; }
-.order .rchip { border-radius: 6px !important; background: var(--c) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important;
+.order .rchip { border-radius: 8px !important; background: var(--c) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important;
   font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; }
 .order .rchip .ini { border-radius: 4px !important; background: var(--a-ink) !important; color: #fff !important; font-family: var(--a-mono) !important; }
-.vote-grid button { border-radius: 10px !important; color: #fff !important; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important;
+.vote-grid button { border-radius: 12px !important; color: #fff !important; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important;
   background: radial-gradient(100% 120% at 30% 20%, color-mix(in srgb, var(--c) 55%, #fff), color-mix(in srgb, var(--c) 60%, var(--a-ink))) !important;
   font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; -webkit-text-stroke: 5px var(--a-ink); paint-order: stroke fill; }
 .vote-grid button[aria-pressed="true"] { outline: 4px solid var(--a-yellow) !important; }
@@ -629,8 +629,8 @@ html body #stage .card .tip { background: #000 !important; color: var(--a-yellow
 .score b { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow) !important; }
 .score:first-of-type { color: var(--a-yellow) !important; }
 .room .code { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow) !important; letter-spacing: 0.2em; text-shadow: 0 0 10px rgba(255,242,0,0.5); }
-.code-input { border-radius: 10px !important; background: #000 !important; color: var(--a-yellow) !important; font-family: var(--a-mono) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
-.wait { background: var(--a-panel) !important; color: #fff !important; border-radius: 10px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
+.code-input { border-radius: 12px !important; background: #000 !important; color: var(--a-yellow) !important; font-family: var(--a-mono) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+.wait { background: var(--a-panel) !important; color: #fff !important; border-radius: 12px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
 /* „fängt an“-Markierung: Stern statt altem Linsen-Logo (alle Spiele) */
 .kl-turn-mark { width: auto !important; height: auto !important; background: none !important; display: inline-block; margin-left: 4px; }
 .kl-turn-mark::before { content: "★"; color: var(--a-yellow); font-size: 1.05rem; -webkit-text-stroke: 3px var(--a-ink); paint-order: stroke fill; }
@@ -638,3 +638,23 @@ html body #stage .card .tip { background: #000 !important; color: var(--a-yellow
 .order .rchip .ini { display: none !important; }
 .order .rchip { padding: 8px 12px 8px 8px !important; gap: 8px !important; min-height: 44px; display: inline-flex !important; align-items: center; }
 .order .rchip .n { opacity: 1 !important; margin: 0 !important; border-radius: 4px; background: var(--a-ink); color: #fff; font-family: var(--a-mono); font-weight: 400; padding: 3px 6px; }
+
+/* ================= Unslop-Politur (Arcade bleibt, Ruhe im Rest) =================
+   Laut nur in Momenten: Titel, Namen, Treffer, Zahlen. Erklärtexte ruhig in der Grundschrift.
+   Blinken nur bei „Mitmachen“, „Läuft“ und der ablaufenden Uhr. */
+html body .turnbox p, html body .verdict p, html body #stage .card .hint, .qv .stake .label, .qv .stake p, html body .winner span,
+.board .t .meta, .mode-info, .hint-line + p, .toast ul, .todo-head > span:not(.crest-sm):not(.min) {
+  font-family: var(--a-loud) !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important; }
+html body .turnbox p, html body .verdict p, html body #stage .card .hint, html body .winner span { text-shadow: 0 1px 0 var(--a-ink), 0 0 6px rgba(5, 18, 48, 0.6) !important; }
+/* Dauerschleifen raus */
+html body #stage .card:not(.flip) .figure::before, .wheel-wrap::after, html body .winner::before, .turn-pill::before { animation: none !important; }
+.dp.now, .sc.pick, .fighter.now { animation: none !important; }
+/* Ereignis-Schild (Konferenz-Ticker und Live-Hinweis) */
+.ev-tag:not(:empty) { display: inline-block; margin-right: 8px; padding: 2px 6px; border-radius: 4px; background: var(--a-yellow); color: var(--a-ink);
+  font: 400 0.72rem/1.3 var(--a-mono); text-transform: uppercase; letter-spacing: 0.04em; vertical-align: 2px; -webkit-text-stroke: 0; }
+.toast::before { content: "KONFERENZTRINKEN · jetzt" !important; }
+/* Regel-Symbole als Pixel-Schilder */
+.rules li .ico { display: grid; place-items: center; min-width: 44px; height: 24px; padding: 0 4px; border-radius: 4px; background: #000; color: var(--a-yellow);
+  font: 400 0.68rem/1 var(--a-mono) !important; letter-spacing: 0.02em; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3); }
+.rules li[data-rule="red"] .ico { color: #ff6b6b; }
+.rules li { grid-template-columns: 48px minmax(0, 1fr) auto !important; }

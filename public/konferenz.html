@@ -117,7 +117,7 @@
       </div>
       <p class="foot">„auto“ verteilt alle Teams gleichmäßig. Niemand bekommt beide Teams eines Spiels.</p>
 
-      <button class="btn" id="wheelStart">🎡 Glücksrad drehen</button>
+      <button class="btn" id="wheelStart">Glücksrad drehen</button>
       <button class="btn ghost" id="draw">Sofort auslosen</button>
       <div class="error" id="drawError" role="alert"></div>
     </div>
@@ -147,28 +147,28 @@
 
     <h2 class="sec">Tore &amp; Karten</h2>
     <div class="list"><ul class="rules">
-      <li data-rule="teamGoal"><span class="ico">⚽</span><span class="what">Tor für dein Team<span class="auto-dot"></span></span><span class="tag"></span></li>
-      <li data-rule="conceded"><span class="ico">🥅</span><span class="what">Gegentor<span class="auto-dot"></span></span><span class="tag"></span></li>
-      <li data-rule="pickGoal"><span class="ico">🎯</span><span class="what">Dein Spieler trifft<span class="auto-dot"></span></span><span class="tag"></span></li>
-      <li data-rule="red"><span class="ico">🟥</span><span class="what">Rote Karte<span class="auto-dot"></span><small>für deinen Spieler oder dein Team</small></span><span class="tag"></span></li>
-      <li data-rule="penalty"><span class="ico">📹</span><span class="what">Elfmeter, VAR-Check<small>für dein Team</small></span><span class="tag"></span></li>
+      <li data-rule="teamGoal"><span class="ico">TOR</span><span class="what">Tor für dein Team<span class="auto-dot"></span></span><span class="tag"></span></li>
+      <li data-rule="conceded"><span class="ico">GEG</span><span class="what">Gegentor<span class="auto-dot"></span></span><span class="tag"></span></li>
+      <li data-rule="pickGoal"><span class="ico">TOR</span><span class="what">Dein Spieler trifft<span class="auto-dot"></span></span><span class="tag"></span></li>
+      <li data-rule="red"><span class="ico">ROT</span><span class="what">Rote Karte<span class="auto-dot"></span><small>für deinen Spieler oder dein Team</small></span><span class="tag"></span></li>
+      <li data-rule="penalty"><span class="ico">VAR</span><span class="what">Elfmeter, VAR-Check<small>für dein Team</small></span><span class="tag"></span></li>
     </ul></div>
 
     <h2 class="sec">Halbzeit &amp; Abpfiff</h2>
     <div class="list"><ul class="rules">
-      <li data-rule="halftime"><span class="ico">⏸️</span><span class="what">Halbzeit, du liegst hinten<span class="auto-dot"></span></span><span class="tag"></span></li>
-      <li data-rule="win"><span class="ico">🏆</span><span class="what">Sieg<span class="auto-dot"></span></span><span class="tag"></span></li>
-      <li data-rule="draw"><span class="ico">🤝</span><span class="what">Unentschieden<span class="auto-dot"></span><small>beide</small></span><span class="tag"></span></li>
-      <li data-rule="loss"><span class="ico">💀</span><span class="what">Niederlage<span class="auto-dot"></span></span><span class="tag"></span></li>
+      <li data-rule="halftime"><span class="ico">HZ</span><span class="what">Halbzeit, du liegst hinten<span class="auto-dot"></span></span><span class="tag"></span></li>
+      <li data-rule="win"><span class="ico">SIEG</span><span class="what">Sieg<span class="auto-dot"></span></span><span class="tag"></span></li>
+      <li data-rule="draw"><span class="ico">1:1</span><span class="what">Unentschieden<span class="auto-dot"></span><small>beide</small></span><span class="tag"></span></li>
+      <li data-rule="loss"><span class="ico">NIED</span><span class="what">Niederlage<span class="auto-dot"></span></span><span class="tag"></span></li>
     </ul></div>
 
     <h2 class="sec">Während des Spiels</h2>
     <div class="list"><ul class="rules">
-      <li data-rule="schalte"><span class="ico">📺</span><span class="what">Schalte zu deinem Spiel</span><span class="tag"></span></li>
-      <li data-rule="name"><span class="ico">🗣️</span><span class="what">Name deines Spielers fällt<small>im Live-Tab antippen</small></span><span class="tag"></span></li>
-      <li><span class="ico">🔁</span><span class="what">Auswechslung<span class="auto-dot"></span><small>der Eingewechselte zählt</small></span><span></span></li>
-      <li><span class="ico">🎙️</span><span class="what">„Tor in …“<small>bevor klar ist, wo</small></span><span class="tag">alle</span></li>
-      <li><span class="ico">🙈</span><span class="what">Keine Schalte in einer Halbzeit<small>für den Besitzer</small></span><span class="tag">doppelt</span></li>
+      <li data-rule="schalte"><span class="ico">TV</span><span class="what">Schalte zu deinem Spiel</span><span class="tag"></span></li>
+      <li data-rule="name"><span class="ico">NAME</span><span class="what">Name deines Spielers fällt<small>im Live-Tab antippen</small></span><span class="tag"></span></li>
+      <li><span class="ico">WECH</span><span class="what">Auswechslung<span class="auto-dot"></span><small>der Eingewechselte zählt</small></span><span></span></li>
+      <li><span class="ico">TOR?</span><span class="what">„Tor in …“<small>bevor klar ist, wo</small></span><span class="tag">alle</span></li>
+      <li><span class="ico">0 TV</span><span class="what">Keine Schalte in einer Halbzeit<small>für den Besitzer</small></span><span class="tag">doppelt</span></li>
     </ul></div>
 
     <footer>Trinkt verantwortungsvoll · Wasser zwischendurch · Alkoholfrei zählt auch.<br />Spieldaten: ESPN &amp; OpenLigaDB, ohne Gewähr.<br /><a class="legal" href="/datenschutz.html">Datenschutz</a></footer>
@@ -195,7 +195,7 @@
         <button id="rulePlus" aria-label="mehr">+</button>
       </div>
       <div class="sheet-opts">
-        <button id="ruleEx">🍺 Ex</button>
+        <button id="ruleEx">Ex</button>
         <button id="ruleOff">Aus</button>
         <button id="ruleReset">Standard</button>
       </div>
@@ -918,6 +918,9 @@
 
   // ---------- Regel-Engine ----------
   // Jedes Ereignis bekommt einen festen Schlüssel und wird nur einmal verbucht, auch nach Neuladen.
+  // Ereignis-Symbol als kleines Pixel-Schild (auch für ältere gespeicherte Einträge mit Emoji)
+  const EV_TAG = { '⚽': 'Tor', '🎯': 'Tor', '🟥': 'Rot', '⏸️': 'HZ', '🤝': 'Ende', '🏁': 'Ende' };
+  const evTag = (icon) => el('span', { className: 'ev-tag', textContent: EV_TAG[icon] || '' });
   function emit(key, icon, title, effects, { always = false } = {}) {
     if (processed.has(key)) return null;
     processed.add(key);
@@ -929,7 +932,7 @@
     for (const e of effects) {
       const p = e.person;
       if (e.kind === 'drink') { p.count += e.amount; entry.lines.push(`${p.name} trinkt ${e.amount}`); }
-      if (e.kind === 'ex') { p.ex = (p.ex || 0) + 1; entry.lines.push(`${p.name} muss exen 🍺`); }
+      if (e.kind === 'ex') { p.ex = (p.ex || 0) + 1; entry.lines.push(`${p.name} muss exen`); }
       if (e.kind === 'give') { entry.lines.push(`${p.name} verteilt ${e.amount}`); entry.gives.push({ from: p.name, kind: 'sip', left: e.amount }); }
       if (e.kind === 'giveEx') { entry.lines.push(`${p.name} verteilt ein Ex`); entry.gives.push({ from: p.name, kind: 'ex', left: 1 }); }
     }
@@ -1038,7 +1041,7 @@
     for (const e of entries.slice(0, 3)) {
       const ul = el('ul');
       e.lines.forEach((line) => ul.append(el('li', { textContent: line })));
-      t.append(el('strong', { textContent: `${e.icon} ${e.title}` }), ul);
+      t.append(el('strong', {}, evTag(e.icon), e.title), ul);
     }
     if (entries.length > 3) t.append(el('div', { textContent: `+ ${entries.length - 3} weitere im Ticker` }));
     t.hidden = false;
@@ -1070,7 +1073,7 @@
         ? `${fromName} verteilt ${total === 1 ? 'ein Ex' : `${total} Ex`}`
         : `${fromName} verteilt ${plural(total, 'Schluck', 'Schlucke')}`;
       const titles = [...new Set(items.map((i) => i.entry.title))];
-      const reason = items.length === 1 ? `${items[0].entry.icon} ${items[0].entry.title}` : `${items.length}× · ${titles.join(' · ')}`;
+      const reason = items.length === 1 ? items[0].entry.title : `${items.length}× · ${titles.join(' · ')}`;
       const teams = [...new Set(items.flatMap((i) => i.entry.teams || []))].slice(0, 3);
       const minute = items.length === 1 ? items[0].entry.minute : '';
 
@@ -1085,7 +1088,7 @@
             if (!next) return;
             if (kind === 'ex') target.ex = (target.ex || 0) + 1; else target.count++;
             next.give.left--;
-            next.entry.lines.push(`→ ${target.name} ${kind === 'ex' ? 'muss exen 🍺' : 'trinkt 1'}`);
+            next.entry.lines.push(`→ ${target.name} ${kind === 'ex' ? 'muss exen' : 'trinkt 1'}`);
             renderAll();
           },
         }));
@@ -1114,7 +1117,7 @@
       entry.lines.forEach((line) => ul.append(el('li', { textContent: line })));
       box.append(el('div', { className: 'entry' },
         el('div', { className: 'when' }, el('span', { className: 'min', textContent: entry.minute || entry.time })),
-        el('div', {}, el('div', { className: 'title' }, ...(entry.teams || []).slice(0, 2).map((t) => crest(t, 20)), el('span', { textContent: `${entry.icon} ${entry.title}` })), ul)));
+        el('div', {}, el('div', { className: 'title' }, ...(entry.teams || []).slice(0, 2).map((t) => crest(t, 20)), el('span', {}, evTag(entry.icon), entry.title)), ul)));
     }
   }
 
@@ -1142,7 +1145,7 @@
           if (fx?.kind === 'ex') p.ex = (p.ex || 0) + 1; else if (fx) p.count += fx.amount;
           renderAll(pick);
         } },
-          ...(team ? [crest(team, 20)] : []), el('span', { textContent: `🗣 ${pick.name}${norm(pick.orig) !== norm(pick.name) ? ` (für ${pick.orig})` : ''}` }));
+          ...(team ? [crest(team, 20)] : []), el('span', { textContent: `${pick.name}${norm(pick.orig) !== norm(pick.name) ? ` (für ${pick.orig})` : ''}` }));
         btn.title = unknown ? 'Ausgewechselt, Ersatz unbekannt: aufklappen → Wechsel' : 'Antippen, wenn der Name fällt';
         btn.setAttribute('aria-label', `${pick.name} wurde genannt: ein Schluck für ${p.name}`);
         return btn;

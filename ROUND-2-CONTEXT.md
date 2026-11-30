@@ -130,3 +130,11 @@ Spieler 1–10 klassisch statt Wada: Rot #ff4040, Blau #3b8cff, Grün #2fd85a, O
 Cyan #26d9ff, Pink #ff5cc8, Limette #b4f03c, Weiß #f0f0f0 – alle mit Indigo-Schrift ≥ 5,3:1, jedes Paar ΔE ≥ 37.
 Teams: Rot, Blau, Grün, Gelb (alte Wada-Teams werden samt Namen umgestellt). Flip 7 (weiße Schrift): kräftigere
 klassische Töne ≥ 4,9:1. Gespeicherte Stände werden beim Laden umgestellt.
+
+## Unslop-Politur (Besitzer: „Nutze für die ganze App den Skill unslop“ → Polier-Modus bestätigt)
+
+Arcade bleibt Markenstil (Umrissschrift, Verlauf in Titeln, LED-Zahlen, Lichtleisten). Bereinigt:
+- Emoji in Konferenztrinken (Regeln, Ticker, Live-Hinweis, Glücksrad, Picks) durch Pixel-Schilder (TOR, ROT, VAR, HZ, ENDE …) ersetzt oder entfernt.
+- Einheitliche Maße: Radius 4 (Schild), 8 (Bedienelement), 12 (Karte/Tafel); Umriss 3px Indigo; Versatzschatten 3/4 (klein) bzw. 4/5 (groß).
+- Laut nur in Momenten (Titel, Namen, Treffer, Zahlen); Erklärtexte ruhig in Overused Grotesk.
+- Blinken nur bei „Mitmachen“, „Läuft“ und der ablaufenden Uhr; keine Dauerschleifen sonst.

@@ -138,13 +138,13 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 @font-face { font-family: "Klirr Black"; src: url(/fonts/overused-grotesk-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
 
 /* Tafeln */
-.card, .panel, .roundCard, .endCard, .sheet, .modal { background: var(--a-panel) !important; border: 0 !important; border-radius: 10px !important;
+.card, .panel, .roundCard, .endCard, .sheet, .modal { background: var(--a-panel) !important; border: 0 !important; border-radius: 12px !important;
   box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink), 5px 6px 0 6px rgba(5, 18, 48, 0.45) !important; }
 .panel__title, .card__head h2, .card__head h3, .roundCard__title, .menuSec h3, .sheet__head h2 {
   font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; letter-spacing: 0.01em !important; color: var(--a-yellow) !important; }
 
 /* Knöpfe */
-.btn, .iconBtn, .dealerBtn { border: 0 !important; border-radius: 10px !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; }
+.btn, .iconBtn, .dealerBtn { border: 0 !important; border-radius: 12px !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; }
 .btn:not(.btn--primary):not(.btn-primary) { background: #fff !important; color: var(--a-ink) !important; }
 .btn { font-family: var(--a-black) !important; font-weight: 800 !important; text-transform: uppercase; letter-spacing: 0.01em; }
 .btn--primary, .btn-primary { background: linear-gradient(180deg, #fffbb0, var(--a-yellow)) !important; color: var(--a-ink) !important; font-weight: 900 !important; font-style: oblique 12deg; }
@@ -155,7 +155,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 
 /* Umschalter */
 .seg, .segmented, .tabs { background: rgba(0, 0, 0, 0.35) !important; border-radius: 8px !important; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18) !important; }
-.seg button, .segmented button, .tabs button { border-radius: 6px !important; font-family: var(--a-black) !important; font-weight: 800 !important; text-transform: uppercase; }
+.seg button, .segmented button, .tabs button { border-radius: 8px !important; font-family: var(--a-black) !important; font-weight: 800 !important; text-transform: uppercase; }
 .seg button[aria-checked="true"], .segmented button[aria-checked="true"], .segmented button[aria-pressed="true"], .segmented button.is-active, .tabs button[aria-selected="true"] {
   background: var(--a-yellow) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px var(--a-ink) !important; }
 
@@ -170,9 +170,9 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 .player__rank { border-radius: 4px !important; background: var(--a-ink) !important; color: #fff !important; }
 .player.is-leader .player__rank { background: var(--a-yellow) !important; color: var(--a-ink) !important; }
 .player__btn .btn, .quickBust { background: #fff !important; color: var(--a-ink) !important; }
-.seat { border-radius: 6px !important; box-shadow: 0 0 0 2px var(--a-ink) !important; }
+.seat { border-radius: 8px !important; box-shadow: 0 0 0 2px var(--a-ink) !important; }
 .bottombar__row { background: var(--a-panel) !important; border: 0 !important; border-radius: 12px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
-.toast { background: var(--a-panel) !important; border-radius: 10px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+.toast { background: var(--a-panel) !important; border-radius: 12px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
 
 /* Wizard: Spielerkarten */
 .pCard { background: var(--a-panel) !important; border: 0 !important; border-radius: 8px !important; box-shadow: 0 0 0 3px var(--a-ink), inset 0 0 0 2px rgba(255, 255, 255, 0.22) !important; }
@@ -199,17 +199,17 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 .cell:has(.player-o) { background: radial-gradient(90% 90% at 50% 25%, #8fbcff, #1f4fb8) !important; box-shadow: 0 0 0 3px var(--a-ink), inset 0 0 0 3px #3b8cff !important; }
 .cell-content.player-x, .cell-content.player-o { font-family: var(--a-black) !important; font-weight: 900 !important; color: #fff !important; -webkit-text-stroke: 6px var(--a-ink); paint-order: stroke fill; }
 .corner-cell { color: var(--a-yellow) !important; font-family: var(--a-black) !important; }
-.turn-pill { border-radius: 6px !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase;
+.turn-pill { border-radius: 8px !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase;
   background: #fff !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; }
 .turn-pill.is-x { background: linear-gradient(180deg, #ff9a9a, #ff4040) !important; }
 .turn-pill.is-o { background: linear-gradient(180deg, #a8ccff, #3b8cff) !important; }
-.turn-pill::before { background: var(--a-ink) !important; border-radius: 2px !important; animation: kl-blink 1s steps(1) infinite; }
+.turn-pill::before { background: var(--a-ink) !important; border-radius: 4px !important; animation: kl-blink 1s steps(1) infinite; }
 @keyframes kl-blink { 50% { opacity: 0; } }
-.scoreboard { border-radius: 10px !important; background: var(--a-panel) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+.scoreboard { border-radius: 12px !important; background: var(--a-panel) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
 .scoreboard__score { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow) !important; }
-.scoreboard__mark { border-radius: 6px !important; font-family: var(--a-black) !important; box-shadow: 0 0 0 2px var(--a-ink) !important; }
+.scoreboard__mark { border-radius: 8px !important; font-family: var(--a-black) !important; box-shadow: 0 0 0 2px var(--a-ink) !important; }
 .group__header { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow) !important; letter-spacing: 0.1em; }
-.group__body { background: var(--a-panel) !important; border-radius: 10px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; margin: 0 6px; }
+.group__body { background: var(--a-panel) !important; border-radius: 12px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; margin: 0 6px; }
 .toolbar { border-radius: 12px !important; background: var(--a-panel) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; border: 0 !important; }
 .toolbar__btn span { font-family: var(--a-black) !important; font-weight: 800 !important; text-transform: uppercase; font-size: 0.72rem; }
 .toolbar__btn--tint { color: var(--a-yellow) !important; }
@@ -221,7 +221,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 .seat__name { font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; font-size: 1.15rem !important;
   color: #fff !important; -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; padding: 2px 6px 2px 2px; }
 .seat__no { width: 24px !important; height: 24px; display: grid; place-items: center; border-radius: 4px; background: var(--a-ink); color: #fff !important; font-family: var(--a-mono) !important; font-weight: 400 !important; opacity: 1 !important; }
-.seat__x { border-radius: 6px !important; background: #fff !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px var(--a-ink) !important; }
+.seat__x { border-radius: 8px !important; background: #fff !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px var(--a-ink) !important; }
 .seat .dealerTag, .dealerTag { border-radius: 4px !important; background: var(--a-yellow) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px var(--a-ink) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
 .addRow input, .targetInput, .directInput, .menuPlayers input { border-radius: 8px !important; border: 0 !important; background: #000 !important; color: #fff !important;
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.3) !important; font-family: var(--a-mono) !important; }
@@ -229,8 +229,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 .addRow input { font-size: 16px !important; letter-spacing: -0.02em; padding-left: 12px !important; padding-right: 8px !important; }
 
 /* Flip 7: Führungs-Tafel */
-.board { border-radius: 10px !important; background: radial-gradient(120% 140% at 15% 15%, color-mix(in srgb, var(--c) 60%, #fff), color-mix(in srgb, var(--c) 65%, var(--a-ink)) 90%) !important;
-  box-shadow: inset 0 0 0 4px var(--c), 0 0 0 3px var(--a-ink), 0 0 0 7px var(--a-yellow), 6px 7px 0 7px var(--a-ink) !important; margin: 10px 6px 18px; }
+.board { border-radius: 12px !important; background: radial-gradient(120% 140% at 15% 15%, color-mix(in srgb, var(--c) 60%, #fff), color-mix(in srgb, var(--c) 65%, var(--a-ink)) 90%) !important;
+  box-shadow: inset 0 0 0 4px var(--c), 0 0 0 3px var(--a-ink), 0 0 0 7px var(--a-yellow), 4px 5px 0 7px var(--a-ink) !important; margin: 10px 6px 18px; }
 .board.is-tie { background: var(--a-panel) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
 .board__crown { border-radius: 8px !important; background: var(--a-yellow) !important; color: var(--a-ink) !important; fill: #fff !important; box-shadow: 0 0 0 3px var(--a-ink) !important; }
 .board__label { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow) !important; opacity: 1 !important; text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
@@ -238,12 +238,12 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 .board__score { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow) !important; text-shadow: 3px 3px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
 .board__meta, .board__left { color: #fff !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
 .board__gap { border-radius: 4px !important; background: #000 !important; text-shadow: none !important; }
-.board__chev { border-radius: 6px !important; background: #fff !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px var(--a-ink); }
+.board__chev { border-radius: 8px !important; background: #fff !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px var(--a-ink); }
 .peek { border-radius: 4px !important; background: #000 !important; font-family: var(--a-mono) !important; font-weight: 400 !important; box-shadow: 0 0 0 2px var(--a-ink); }
-.peek b { border-radius: 3px !important; box-shadow: 0 0 0 1.5px #fff !important; background: var(--c) !important; color: var(--a-ink) !important; }
+.peek b { border-radius: 4px !important; box-shadow: 0 0 0 1.5px #fff !important; background: var(--c) !important; color: var(--a-ink) !important; }
 .peek i { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow); }
 .board__list { border-radius: 8px !important; }
-.rank { border-radius: 6px !important; }
+.rank { border-radius: 8px !important; }
 .rank__place { border-radius: 4px !important; }
 .rank__name { font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; }
 /* Spielerkarten: Fortschrittsbalken als gelbe Energieleiste, Zahl lesbar */
@@ -257,13 +257,13 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 .historyTable { font-family: var(--a-mono) !important; }
 .historyTable th, .historyTable td { font-family: var(--a-mono) !important; font-weight: 400 !important; border-bottom: 1px dashed rgba(255, 255, 255, 0.18) !important; }
 .historyTable thead th, .historyTable th[scope="row"] { background: var(--a-panel) !important; color: var(--a-yellow) !important; }
-.historyTable thead th .dot { border-radius: 2px !important; }
+.historyTable thead th .dot { border-radius: 4px !important; }
 .historyTable tfoot td, .historyTable tfoot th { background: #000 !important; color: #fff !important; }
 .historyTable tfoot th[scope="row"] { color: var(--a-yellow) !important; }
 .historyTable tfoot tr.sum td { color: var(--a-yellow) !important; font-size: 1.15rem !important; text-shadow: 0 0 8px rgba(255, 242, 0, 0.45); }
 .historyTable td.is-bust { color: #ff8a8f !important; }
 .historyTable small { color: rgba(255, 255, 255, 0.7) !important; }
-.tag { border-radius: 3px !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
+.tag { border-radius: 4px !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
 .legend { color: rgba(255, 255, 255, 0.85); font-family: var(--a-mono); font-size: 0.78rem; }
 
 /* Wizard Einrichtung */
@@ -273,7 +273,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
   font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; font-size: 0.8rem !important; }
 .setupPlayer { border-radius: 8px !important; background: #000 !important; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.2) !important; }
 .setupPlayer .seat { border-radius: 4px !important; background: var(--a-ink) !important; color: #fff !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
-.setupPlayer__name { font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; color: #fff !important; border-radius: 6px !important; }
+.setupPlayer__name { font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; color: #fff !important; border-radius: 8px !important; }
 .setupPlayer .iconBtn, .setupPlayer .dealerBtn { box-shadow: 0 0 0 2px var(--a-ink), 2px 3px 0 var(--a-ink) !important; }
 .setupPlayer .dealerBtn:not([aria-pressed="true"]) { background: transparent !important; color: #fff !important; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35) !important; }
 .iconBtn:disabled { opacity: 0.35 !important; box-shadow: none !important; }
@@ -283,7 +283,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 /* Wizard Spiel: Phasen-Tabs, Ansage-Zahlen, gesperrter Hauptknopf */
 .segmented button[aria-selected="true"] { background: var(--a-yellow) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px var(--a-ink) !important; }
 .segmented--phase { background: #000 !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
-.pCard .chip { border-radius: 6px !important; border: 0 !important; background: #000 !important; color: #fff !important; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.3) !important;
+.pCard .chip { border-radius: 8px !important; border: 0 !important; background: #000 !important; color: #fff !important; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.3) !important;
   font-family: var(--a-mono) !important; font-weight: 400 !important; font-size: 1.15rem !important; }
 .pCard .chip[aria-checked="true"] { background: linear-gradient(180deg, #fffbb0, var(--a-yellow)) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; }
 .pCard__meta, .pCard__bid { font-family: var(--a-mono) !important; font-weight: 400 !important; color: rgba(255, 255, 255, 0.85) !important; }
@@ -291,20 +291,20 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.3) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; letter-spacing: 0.04em; }
 
 /* Tic Tac Toe: „Spieler nennen“ und andere Blätter */
-.modal-card { border-radius: 14px 14px 0 0 !important; background: var(--a-panel) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+.modal-card { border-radius: 12px 14px 0 0 !important; background: var(--a-panel) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
 .modal-grabber { background: rgba(255, 255, 255, 0.5) !important; border-radius: 0 !important; }
 .sheet-nav__title { font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; color: var(--a-yellow) !important; }
 .sheet-nav__btn { font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; color: #fff !important; }
 .sheet-nav__btn--bold { color: var(--a-yellow) !important; }
-.modal-team { font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; background: #000 !important; color: #fff !important; border-radius: 6px !important; padding: 6px 10px !important; box-shadow: 0 0 0 2px #fff; }
+.modal-team { font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; background: #000 !important; color: #fff !important; border-radius: 8px !important; padding: 6px 10px !important; box-shadow: 0 0 0 2px #fff; }
 .modal-vs { color: var(--a-yellow) !important; font-family: var(--a-black) !important; font-weight: 900 !important; }
 .modal-sub, .modal-hint { color: #fff !important; font-family: var(--a-mono) !important; }
 .modal-input { border-radius: 8px !important; background: #000 !important; color: #fff !important; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35) !important; font-family: var(--a-mono) !important; }
 .modal-input:focus { box-shadow: inset 0 0 0 2px var(--a-yellow) !important; }
-.player-suggestion { border-radius: 6px !important; }
+.player-suggestion { border-radius: 8px !important; }
 .player-suggestion strong { font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; color: #fff !important; }
 .modal-feedback { font-family: var(--a-mono) !important; }
-.modal-feedback.is-success, .modal-feedback.is-warn, .modal-feedback.is-error { border-radius: 6px !important; background: #000 !important; }
+.modal-feedback.is-success, .modal-feedback.is-warn, .modal-feedback.is-error { border-radius: 8px !important; background: #000 !important; }
 .modal-feedback.is-success { color: #87c540 !important; box-shadow: inset 4px 0 0 #87c540 !important; }
 .modal-feedback.is-warn { color: #fff !important; box-shadow: inset 4px 0 0 var(--a-yellow) !important; }
 .modal-feedback.is-error { color: #ff8a8f !important; box-shadow: inset 4px 0 0 #ff4040 !important; }
@@ -345,7 +345,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 
 /* Wizard: Spielerkarten in Spielerfarbe wie überall */
 .pCard { background: radial-gradient(110% 140% at 15% 10%, color-mix(in srgb, var(--c, #3b8cff) 50%, #fff), color-mix(in srgb, var(--c, #3b8cff) 55%, var(--a-ink)) 85%) !important;
-  box-shadow: inset 0 0 0 4px var(--c, #3b8cff), 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; border-radius: 10px !important; }
+  box-shadow: inset 0 0 0 4px var(--c, #3b8cff), 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; border-radius: 12px !important; }
 .pCard--turn { box-shadow: inset 0 0 0 4px var(--c, #3b8cff), 0 0 0 3px var(--a-ink), 0 0 0 7px var(--a-yellow), 4px 5px 0 7px var(--a-ink) !important; }
 .pCard__name { font-size: 1.5rem !important; }
 .pCard__name .crown { color: var(--a-yellow) !important; fill: var(--a-yellow) !important; }
@@ -359,6 +359,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 .roundCard__hand { box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; }
 .roundCard__num { font-family: var(--a-mono) !important; font-weight: 400 !important; }
 /* Hinweis unten (Rückgängig) lesbar */
-.toast { background: var(--a-panel) !important; color: #fff !important; border-radius: 10px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+.toast { background: var(--a-panel) !important; color: #fff !important; border-radius: 12px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
 .toast__btn { background: linear-gradient(180deg, #fffbb0, var(--a-yellow)) !important; color: var(--a-ink) !important; border-radius: 8px !important; box-shadow: 0 0 0 2px var(--a-ink) !important;
   font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; }
+/* Unslop-Politur: längere Hinweise ruhig in der Grundschrift */
+.modal-feedback, .modal-sub, .modal-hint, .legend, .hint { font-family: "Overused Grotesk", system-ui, sans-serif !important; font-weight: 600 !important; letter-spacing: 0 !important; }

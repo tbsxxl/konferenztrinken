@@ -746,7 +746,7 @@ function showTransferHistory(rows, attempted, teamA, teamB){
     if (looksIncomplete) {
       const warn = document.createElement("li");
       warn.className = "transfer-history__empty";
-      warn.textContent = "⚠ Vermutlich unvollständig (Transfermarkt lädt die volle Historie oft nach) – über den Link oben selbst prüfen.";
+      warn.textContent = "Vermutlich unvollständig (Transfermarkt lädt die volle Historie oft nach) – über den Link oben selbst prüfen.";
       list.appendChild(warn);
     }
     wrap.classList.add("is-visible");
