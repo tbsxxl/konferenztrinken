@@ -357,3 +357,37 @@ h2.sec, .sec { text-transform: uppercase !important; font-style: oblique 12deg !
 .tabbar button { border-radius: 8px !important; color: #fff !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.04em; font-size: 10px !important; }
 .tabbar button[aria-selected="true"] { background: linear-gradient(180deg, #fffbb0, var(--a-yellow)) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; }
 .tabbar button[aria-selected="true"] svg { stroke-width: 2.4; }
+
+/* ---------- Konferenztrinken: Live-Hinweis, Zu verteilen, Tabelle ---------- */
+/* Live-Hinweis oben (Tore usw.) als Arcade-Tafel, Schrift weiß */
+.toast { background: var(--a-panel) !important; color: #fff !important; border: 0 !important; border-radius: 10px !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink), 5px 6px 0 6px rgba(5, 18, 48, 0.45) !important; }
+.toast::before { color: var(--a-yellow) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.08em !important; }
+.toast strong { color: #fff !important; font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; font-style: oblique 12deg; font-size: 1rem !important; margin-top: 6px; }
+.toast ul, .toast li { color: rgba(255, 255, 255, 0.85) !important; }
+.toast > div { color: var(--a-yellow) !important; font-family: var(--a-mono) !important; }
+
+/* Besitzer-Schilder an den Spielkarten: weiße Schrift auf Schwarz */
+.own .who { color: #fff !important; }
+
+/* Zu verteilen */
+.todo { border-radius: 10px !important; background: var(--a-panel) !important; color: #fff !important; overflow: hidden;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink), inset 6px 0 0 var(--c, var(--a-yellow)) !important; margin: 14px 6px 0 !important; }
+.todo-head { background: #000 !important; color: #fff !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
+.todo .what { color: #fff !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; }
+.todo .what .dot { border-radius: 2px !important; box-shadow: 0 0 0 2px #fff; }
+.todo .targets button { border-radius: 8px !important; color: var(--a-ink) !important; font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase;
+  box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; min-width: 48px; }
+.todo .targets button.person { background: var(--c) !important; }
+.todo .targets button.done { background: #fff !important; color: var(--a-ink) !important; }
+.todo .targets button:active { translate: 2px 3px; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
+
+/* Tabelle: Spielerkarten */
+.p { border-radius: 10px !important; background: var(--a-panel) !important; color: #fff !important; box-shadow: 0 0 0 3px var(--a-ink), 5px 6px 0 var(--a-ink) !important; margin: 0 6px; }
+.p .row-main { color: #fff !important; background-image: radial-gradient(90% 140% at 20% 20%, color-mix(in srgb, var(--c) 55%, #fff), color-mix(in srgb, var(--c) 60%, var(--a-ink))) !important; box-shadow: inset 0 0 0 4px var(--c); }
+.p .disc { border-radius: 8px !important; background: var(--c) !important; color: #fff !important; box-shadow: 0 0 0 3px var(--a-ink) !important;
+  font: 900 oblique 12deg 30px/1 var(--a-black) !important; -webkit-text-stroke: 5px var(--a-ink); paint-order: stroke fill; }
+.p .rank { border-radius: 4px !important; background: var(--a-yellow) !important; color: var(--a-ink) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; box-shadow: 0 0 0 2px var(--a-ink); -webkit-text-stroke: 0; }
+.p .name { color: #fff !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; }
+.pick-btn { border-radius: 6px !important; background: #000 !important; color: #fff !important; box-shadow: 0 0 0 2px var(--a-ink); -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.p .panel { background: #000 !important; }
