@@ -252,3 +252,23 @@ body:has(.a-hud) { --a-sky-top: calc(272px + env(safe-area-inset-top)); }
 .wt.done.won::before { inset: auto 0 14% 0 !important; color: #fff !important; opacity: 1 !important; text-shadow: none;
   font: 900 oblique 12deg clamp(1.3rem, 6vw, 2rem)/1 var(--a-loud) !important; -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; }
 .wt.done.none { opacity: 0.5; }
+
+/* Trinkmodus-Moment: statt Glaslinsen ein großes „PROST!“ wie ein Arcade-Treffer */
+.kl-moment svg { display: none !important; }
+.kl-moment::after { content: "PROST!"; position: relative; font: 900 oblique 12deg clamp(3.2rem, 17vw, 6rem)/1 var(--a-loud); text-transform: uppercase;
+  background: linear-gradient(180deg, #fff 0 25%, var(--a-yellow) 45%, var(--a-orange) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: 3px var(--a-ink); paint-order: stroke fill; filter: drop-shadow(5px 6px 0 var(--a-ink)); animation: a-prost 1.15s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+:root[data-drink="off"] .kl-moment::after { content: "PAUSE"; background-image: linear-gradient(180deg, #fff 0 38%, var(--a-sky) 52%, var(--a-blue) 100%); }
+@keyframes a-prost { 0% { transform: scale(0.3) rotate(-8deg); opacity: 0; } 35% { transform: scale(1.12) rotate(2deg); opacity: 1; } 70% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+.kl-moment.is-still::after { animation: a-fade 0.7s ease both; }
+@keyframes a-fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+
+/* „Läuft“-Leiste unten als Arcade-Tafel */
+.nowplaying { border-radius: 10px !important; background: var(--a-panel) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink), 5px 6px 0 6px rgba(5, 18, 48, 0.4) !important; }
+.nowplaying .mini-art { border-radius: 6px !important; background: var(--a-yellow) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px #000; }
+.nowplaying .mini-art * { color: var(--a-ink) !important; background: none !important; }
+.nowplaying small { font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.08em; color: var(--a-yellow) !important; }
+.nowplaying b { font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; color: #fff !important; }
+.nowplaying .play { border-radius: 8px; background: linear-gradient(180deg, #fff, var(--a-yellow)) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink); width: 44px !important; height: 44px !important; }
+.brand .brand-mark, .brand .glass-btn { z-index: 3; }
+.brand .brand-mark:active, .brand .glass-btn:active { translate: 2px calc(-50% + 3px) !important; scale: 1 !important; }
