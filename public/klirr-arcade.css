@@ -391,3 +391,19 @@ h2.sec, .sec { text-transform: uppercase !important; font-style: oblique 12deg !
 .p .name { color: #fff !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; }
 .pick-btn { border-radius: 6px !important; background: #000 !important; color: #fff !important; box-shadow: 0 0 0 2px var(--a-ink); -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .p .panel { background: #000 !important; }
+
+/* ---------- Datenschutz ---------- */
+.legal-page main > section { background: var(--a-panel) !important; border-radius: 10px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink), 5px 6px 0 6px rgba(5, 18, 48, 0.4) !important; margin: 0 6px 22px !important; }
+.legal-page main > section h2 { color: var(--a-yellow) !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; }
+.legal-page main > section p, .legal-page main > section li { color: rgba(255, 255, 255, 0.88) !important; }
+.legal-page main > section a { color: var(--a-yellow) !important; }
+.legal-page main > section .todo { all: unset; display: block; margin: 6px 0; color: #ff8a8f !important; font-weight: 700; }
+.legal-page h1 { font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; color: var(--a-yellow) !important; -webkit-text-stroke: 6px var(--a-ink); paint-order: stroke fill; filter: drop-shadow(3px 3px 0 var(--a-ink)); }
+.legal-page .back { color: var(--a-yellow) !important; font-family: var(--a-mono) !important; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem !important; }
+.legal-page footer { color: var(--a-ink) !important; }
+.legal-page main > section p.todo { background: none !important; box-shadow: none !important; border-radius: 0 !important; margin: 6px 0 !important; padding: 0 !important; }
+/* TV-Verbinden: Überschrift auf dem hellen Boden lesbar, Eingabe als Tafel */
+.join .eyebrow, .tv-join .eyebrow { color: var(--a-ink) !important; }
+.join input { background: var(--a-panel) !important; color: #fff !important; border: 0 !important; border-radius: 10px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; font-family: var(--a-mono) !important; letter-spacing: 0.3em; text-transform: uppercase; }
+.join button { border-radius: 10px !important; box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; }
+.join h1 { font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; color: var(--a-yellow) !important; -webkit-text-stroke: 6px var(--a-ink); paint-order: stroke fill; }
