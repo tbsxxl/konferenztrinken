@@ -584,7 +584,7 @@ function renderMatchSummary(result, teamA, teamB){
   const el = document.getElementById("matchSummary");
   if (!el) return;
   el.innerHTML = "";
-  if (!result || !result.id) return;
+  if (!result || !(result.id || result.source === "wikidata")) return;
   const title = document.createElement("div");
   title.className = "match-summary__title";
   title.textContent = "Prüfung";
@@ -606,7 +606,16 @@ function renderMatchSummary(result, teamA, teamB){
 async function wikidataOnly(wdJob, name, teamA, teamB, fallback){
   const wd = await wdJob;
   const both = wd.find((p) => p.clubs.some((c) => clubNameMatchesTeam(c, teamA)) && p.clubs.some((c) => clubNameMatchesTeam(c, teamB)));
-  if (!both) return fallback;
+  if (!both) {
+    // Transfermarkt war nicht erreichbar oder kannte den Namen nicht, Wikidata aber kennt
+    // genau einen Spieler dieses Namens: dann dessen Stationen zeigen statt „nicht möglich“.
+    const same = fallback ? wd.filter((p) => normalizeName(p.name || "") === normalizeName(name)) : [];
+    if (same.length !== 1 || !same[0].clubs.length) return fallback;
+    const p = same[0];
+    const hasA = p.clubs.some((c) => clubNameMatchesTeam(c, teamA));
+    const hasB = p.clubs.some((c) => clubNameMatchesTeam(c, teamB));
+    return { status: "checked_no_match", id: null, displayName: p.name || name, hasA, hasB, clubs: p.clubs, transfers: p.clubs, photoUrl: null, source: "wikidata" };
+  }
   return { status: "valid", id: null, displayName: both.name || name, hasA: true, hasB: true, matchedTeams: [teamA, teamB], clubs: both.clubs, transfers: both.clubs, photoUrl: null, source: "wikidata" };
 }
 
@@ -1091,7 +1100,9 @@ async function checkAnswer(){
     pending.candidatePhoto = result.photoUrl || null;
     confirmBtn.disabled = false;
   } else if (result.status === "checked_no_match") {
-    setModalFeedback(`${result.displayName} gefunden, aber laut Karrierestationen nicht eindeutig für beide Vereine. Selbst prüfen und bei Einigkeit bestätigen.`, "warn");
+    setModalFeedback(result.source === "wikidata"
+      ? `${result.displayName} gefunden, aber laut Wikidata nicht für beide Vereine (Transfermarkt war nicht erreichbar). Selbst prüfen und bei Einigkeit bestätigen.`
+      : `${result.displayName} gefunden, aber laut Karrierestationen nicht eindeutig für beide Vereine. Selbst prüfen und bei Einigkeit bestätigen.`, "warn");
     showManualConfirm(true);
     showTransfermarktLink(true, result.displayName, result.id);
     showTransferHistory(result.transfers, true, pending.teamA, pending.teamB);

@@ -90,3 +90,11 @@ body { font-family: "Overused Grotesk", system-ui, sans-serif; }
 :root:not([data-theme="dark"]) { --red: #a72144 !important; --green: #1a7444 !important; --tint: #112f2c !important; }
 :root[data-theme="dark"] { --tint: #fbe6a0 !important; }
 .back-link, :root:not([data-theme="dark"]) .back-link { color: var(--klirr-tint) !important; }
+
+/* Tic Tac Toe „Spieler nennen“: Hinweis, Link und gesperrter Knopf in G4 statt Apple-Orange/-Blau */
+.modal-feedback.is-warn { color: var(--label) !important; box-shadow: inset 4px 0 0 #f99d1b; }
+.modal-tm-link, .legal__section a { color: var(--tint) !important; text-decoration: underline; text-underline-offset: 3px; }
+.alert__btn--bold { background: var(--tint) !important; color: var(--bg, #112f2c) !important; }
+:root[data-theme="dark"] .alert__btn--bold { color: #112f2c !important; }
+:root:not([data-theme="dark"]) .alert__btn--bold { color: #fbe6a0 !important; }
+#modalConfirm:disabled { opacity: 1 !important; background: color-mix(in srgb, var(--label) 12%, transparent) !important; color: color-mix(in srgb, var(--label) 55%, transparent) !important; box-shadow: none !important; }
