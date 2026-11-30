@@ -177,20 +177,20 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 .shout a[href="/flip7/"] { --c: #e31f26; } .shout a[href="/konferenz.html"] { --c: #fdc57e; }
 
 /* Mitspieler als Spielerkarten */
-#players { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 12px; padding: 14px !important; }
-#players .prow:not(.add) { position: relative; display: block !important; min-height: 0; aspect-ratio: 3 / 4; border-radius: 6px; padding: 4px; background: var(--c, #fff200);
+body:has(.a-hud) #players { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 12px; padding: 14px !important; }
+body:has(.a-hud) #players .prow:not(.add) { position: relative; display: block !important; min-height: 0; aspect-ratio: 3 / 4; border-radius: 6px; padding: 4px; background: var(--c, #fff200);
   box-shadow: 0 0 0 2px #000, 0 0 12px color-mix(in srgb, var(--c, #fff200) 40%, transparent); }
-#players .prow::before { display: none !important; }
-#players .prow:not(.add) .av { display: grid !important; place-items: center; width: 100% !important; height: 100% !important; border-radius: 3px !important;
+body:has(.a-hud) #players .prow::before { display: none !important; }
+body:has(.a-hud) #players .prow:not(.add) .av { display: grid !important; place-items: center; width: 100% !important; height: 100% !important; border-radius: 3px !important;
   background: radial-gradient(90% 70% at 50% 30%, color-mix(in srgb, var(--c) 55%, #fff), color-mix(in srgb, var(--c) 40%, var(--a-ink)) 80%) !important;
   color: #fff !important; font: 900 oblique 12deg 2.2rem/1 var(--a-loud) !important; -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; box-shadow: none !important; }
-#players .prow:not(.add) b { position: absolute; left: 4px; right: 4px; bottom: 4px; padding: 2px 4px; background: rgba(5, 18, 48, 0.85); color: #fff !important; text-align: center;
+body:has(.a-hud) #players .prow:not(.add) b { position: absolute; left: 4px; right: 4px; bottom: 4px; padding: 2px 4px; background: rgba(5, 18, 48, 0.85); color: #fff !important; text-align: center;
   font: 400 0.7rem/1.4 var(--a-mono) !important; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 0 0 3px 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#players .prow:not(.add) button { position: absolute; top: -8px; right: -8px; width: 28px; height: 28px; border-radius: 50%; background: var(--a-ink) !important; color: #fff !important; font-size: 1rem; box-shadow: 0 0 0 2px #fff; }
-#players .prow.add { grid-column: 1 / -1; display: grid !important; grid-template-columns: 32px minmax(0, 1fr) 0 !important; gap: 12px; min-height: 48px; align-items: center; }
-#players .prow.add .av { width: 32px !important; height: 32px !important; background: var(--a-yellow) !important; color: var(--a-ink) !important; border-radius: 6px !important; box-shadow: 0 0 0 2px #000 !important; display: grid !important; place-items: center; }
-#players .prow.add input { color: #fff !important; font-family: var(--a-mono) !important; font-weight: 400; }
-#players .prow.add input::placeholder { color: rgba(255, 255, 255, 0.75) !important; }
+body:has(.a-hud) #players .prow:not(.add) button { position: absolute; top: -8px; right: -8px; width: 28px; height: 28px; border-radius: 50%; background: var(--a-ink) !important; color: #fff !important; font-size: 1rem; box-shadow: 0 0 0 2px #fff; }
+body:has(.a-hud) #players .prow.add { grid-column: 1 / -1; display: grid !important; grid-template-columns: 32px minmax(0, 1fr) 0 !important; gap: 12px; min-height: 48px; align-items: center; }
+body:has(.a-hud) #players .prow.add .av { width: 32px !important; height: 32px !important; background: var(--a-yellow) !important; color: var(--a-ink) !important; border-radius: 6px !important; box-shadow: 0 0 0 2px #000 !important; display: grid !important; place-items: center; }
+body:has(.a-hud) #players .prow.add input { color: #fff !important; font-family: var(--a-mono) !important; font-weight: 400; }
+body:has(.a-hud) #players .prow.add input::placeholder { color: rgba(255, 255, 255, 0.75) !important; }
 
 .a-foot { display: flex; justify-content: space-between; align-items: end; margin: 26px 4px 10px; }
 .a-foot .a-loud { font-size: clamp(1.6rem, 6vw, 2.2rem); }
@@ -228,17 +228,17 @@ body:has(.a-hud) { --a-sky-top: calc(272px + env(safe-area-inset-top)); }
 .brand .glass-btn:active { translate: 2px 3px; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
 
 /* Spieler entfernen: kleiner roter Arcade-Knopf */
-#players .prow:not(.add) button { top: -10px !important; right: -10px !important; width: 30px !important; height: 30px !important; border-radius: 6px !important;
+body:has(.a-hud) #players .prow:not(.add) button { top: -10px !important; right: -10px !important; width: 30px !important; height: 30px !important; border-radius: 6px !important;
   background: linear-gradient(180deg, #ff8a8f, var(--a-red)) !important; color: #fff !important; box-shadow: 0 0 0 2px var(--a-ink), 2px 3px 0 var(--a-ink) !important;
   font: 900 1.1rem/1 var(--a-loud) !important; -webkit-text-stroke: 3px var(--a-ink); paint-order: stroke fill; display: grid; place-items: center; padding: 0; }
-#players .prow:not(.add) button:active { translate: 1px 2px; box-shadow: 0 0 0 2px var(--a-ink), 0 0 0 var(--a-ink) !important; }
-#players .prow:not(.add) button::after { content: ""; position: absolute; inset: -7px; }   /* Tippfläche ≥ 44px */
+body:has(.a-hud) #players .prow:not(.add) button:active { translate: 1px 2px; box-shadow: 0 0 0 2px var(--a-ink), 0 0 0 var(--a-ink) !important; }
+body:has(.a-hud) #players .prow:not(.add) button::after { content: ""; position: absolute; inset: -7px; }   /* Tippfläche ≥ 44px */
 /* Mitspieler hinzufügen: Plus-Knopf und Feld sauber in einer Zeile, Fokus als Rahmen um die Zeile */
-#players .prow.add { grid-template-columns: 36px minmax(0, 1fr) !important; gap: 12px; padding: 4px 6px; border-radius: 8px; min-height: 52px; }
-#players .prow.add > span:last-child { display: none; }
-#players .prow.add .av { width: 36px !important; height: 36px !important; font: 900 1.4rem/1 var(--a-loud) !important; }
-#players .prow.add input { min-height: 44px; outline: none !important; background: transparent !important; font-size: 16px !important; }
-#players .prow.add:focus-within { box-shadow: 0 0 0 3px var(--a-yellow); }
+body:has(.a-hud) #players .prow.add { grid-template-columns: 36px minmax(0, 1fr) !important; gap: 12px; padding: 4px 6px; border-radius: 8px; min-height: 52px; }
+body:has(.a-hud) #players .prow.add > span:last-child { display: none; }
+body:has(.a-hud) #players .prow.add .av { width: 36px !important; height: 36px !important; font: 900 1.4rem/1 var(--a-loud) !important; }
+body:has(.a-hud) #players .prow.add input { min-height: 44px; outline: none !important; background: transparent !important; font-size: 16px !important; }
+body:has(.a-hud) #players .prow.add:focus-within { box-shadow: 0 0 0 3px var(--a-yellow); }
 
 :root[data-scanlines="off"] body::after { display: none !important; }
 #scanRow { grid-template-columns: 30px minmax(0, 1fr) auto !important; }
@@ -272,3 +272,8 @@ body:has(.a-hud) { --a-sky-top: calc(272px + env(safe-area-inset-top)); }
 .nowplaying .play { border-radius: 8px; background: linear-gradient(180deg, #fff, var(--a-yellow)) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink); width: 44px !important; height: 44px !important; }
 .brand .brand-mark, .brand .glass-btn { z-index: 3; }
 .brand .brand-mark:active, .brand .glass-btn:active { translate: 2px calc(-50% + 3px) !important; scale: 1 !important; }
+/* Unterzeilen in lauten Überschriften: ruhig und lesbar */
+.sec small, .shelf-title small { -webkit-text-stroke: 0 !important; color: var(--a-ink) !important; font: 400 0.72rem/1.3 var(--a-mono) !important; text-transform: none; letter-spacing: 0.02em !important; filter: none; text-align: right; }
+.list .sec small, .surface .sec small { color: rgba(255, 255, 255, 0.82) !important; }
+.empty { background: var(--a-panel) !important; color: #fff !important; border-radius: 10px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+.empty a { color: var(--a-yellow) !important; }
