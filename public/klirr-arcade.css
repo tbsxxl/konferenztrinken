@@ -5,6 +5,9 @@
    Schrift: Overused Grotesk (laut und Lesetext), Departure Mono (Anzeigen). Beide SIL OFL 1.1.
    Farben: Sanzo Wada. Wird als letztes Stylesheet geladen und stellt die G4-Variablen um. */
 
+/* Feste Schwarz-Schnitte ohne überlappende Konturen: der dicke Umriss zeichnet sonst innere Kanten (K, Ä, R …) */
+@font-face { font-family: "Klirr Black"; src: url(/fonts/overused-grotesk-900.woff2) format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Klirr Black"; src: url(/fonts/overused-grotesk-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
 @font-face { font-family: "Departure Mono"; src: url(/fonts/departure-mono.woff2) format("woff2"); font-display: swap; }
 
 :root {
@@ -17,6 +20,7 @@
   --a-cab: #0b0a14;      /* Gehäuse */
   --a-loud: "Overused Grotesk", system-ui, sans-serif;
   --a-mono: "Departure Mono", ui-monospace, monospace;
+  --a-black: "Klirr Black", "Overused Grotesk", system-ui, sans-serif;
   --a-sky-top: 230px;
 
   /* G4-Variablen umstellen */
@@ -183,7 +187,7 @@ body:has(.a-hud) #players .prow:not(.add) { position: relative; display: block !
 body:has(.a-hud) #players .prow::before { display: none !important; }
 body:has(.a-hud) #players .prow:not(.add) .av { display: grid !important; place-items: center; width: 100% !important; height: 100% !important; border-radius: 3px !important;
   background: radial-gradient(90% 70% at 50% 30%, color-mix(in srgb, var(--c) 55%, #fff), color-mix(in srgb, var(--c) 40%, var(--a-ink)) 80%) !important;
-  color: #fff !important; font: 900 oblique 12deg 2.2rem/1 var(--a-loud) !important; -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; box-shadow: none !important; }
+  color: #fff !important; font: 900 oblique 12deg 2.2rem/1 var(--a-black) !important; -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; box-shadow: none !important; }
 body:has(.a-hud) #players .prow:not(.add) b { position: absolute; left: 4px; right: 4px; bottom: 4px; padding: 2px 4px; background: rgba(5, 18, 48, 0.85); color: #fff !important; text-align: center;
   font: 400 0.7rem/1.4 var(--a-mono) !important; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 0 0 3px 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 body:has(.a-hud) #players .prow:not(.add) button { position: absolute; top: -8px; right: -8px; width: 28px; height: 28px; border-radius: 50%; background: var(--a-ink) !important; color: #fff !important; font-size: 1rem; box-shadow: 0 0 0 2px #fff; }
@@ -216,7 +220,7 @@ body:has(.a-hud) { --a-sky-top: calc(272px + env(safe-area-inset-top)); }
   background: radial-gradient(circle at 35% 30%, #fff 0 8%, #ffe96b 18%, var(--a-yellow) 45%, var(--a-orange) 100%) !important;
   box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink), inset 0 0 0 5px rgba(5, 18, 48, 0.16) !important; display: grid !important; place-items: center; }
 .brand .brand-mark svg { display: none !important; }
-.brand .brand-mark::before { content: "★"; font: 900 1.25rem/1 var(--a-loud); color: #fff; -webkit-text-stroke: 3px var(--a-ink); paint-order: stroke fill; }
+.brand .brand-mark::before { content: "★"; font: 900 1.25rem/1 var(--a-black); color: #fff; -webkit-text-stroke: 3px var(--a-ink); paint-order: stroke fill; }
 .brand .brand-mark[data-on="true"] { background: radial-gradient(circle at 35% 30%, #fff 0 8%, #ffc2cc 18%, var(--a-pink) 50%, var(--a-red) 100%) !important; }
 .brand .brand-mark:active { translate: 2px 3px; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
 
@@ -224,25 +228,25 @@ body:has(.a-hud) { --a-sky-top: calc(272px + env(safe-area-inset-top)); }
 .brand .glass-btn { width: 42px !important; height: 42px !important; border-radius: 8px !important; border: 0 !important;
   background: linear-gradient(180deg, #fff, var(--a-teal)) !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; display: grid !important; place-items: center; }
 .brand .glass-btn svg { display: none !important; }
-.brand .glass-btn::before { content: "i"; font: 900 oblique 12deg 1.5rem/1 var(--a-loud); color: #fff; -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; }
+.brand .glass-btn::before { content: "i"; font: 900 oblique 12deg 1.5rem/1 var(--a-black); color: #fff; -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; }
 .brand .glass-btn:active { translate: 2px 3px; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
 
 /* Spieler entfernen: kleiner roter Arcade-Knopf */
 body:has(.a-hud) #players .prow:not(.add) button { top: -10px !important; right: -10px !important; width: 30px !important; height: 30px !important; border-radius: 6px !important;
   background: linear-gradient(180deg, #ff8a8f, var(--a-red)) !important; color: #fff !important; box-shadow: 0 0 0 2px var(--a-ink), 2px 3px 0 var(--a-ink) !important;
-  font: 900 1.1rem/1 var(--a-loud) !important; -webkit-text-stroke: 3px var(--a-ink); paint-order: stroke fill; display: grid; place-items: center; padding: 0; }
+  font: 900 1.1rem/1 var(--a-black) !important; -webkit-text-stroke: 3px var(--a-ink); paint-order: stroke fill; display: grid; place-items: center; padding: 0; }
 body:has(.a-hud) #players .prow:not(.add) button:active { translate: 1px 2px; box-shadow: 0 0 0 2px var(--a-ink), 0 0 0 var(--a-ink) !important; }
 body:has(.a-hud) #players .prow:not(.add) button::after { content: ""; position: absolute; inset: -7px; }   /* Tippfläche ≥ 44px */
 /* Mitspieler hinzufügen: Plus-Knopf und Feld sauber in einer Zeile, Fokus als Rahmen um die Zeile */
 body:has(.a-hud) #players .prow.add { grid-template-columns: 36px minmax(0, 1fr) !important; gap: 12px; padding: 4px 6px; border-radius: 8px; min-height: 52px; }
 body:has(.a-hud) #players .prow.add > span:last-child { display: none; }
-body:has(.a-hud) #players .prow.add .av { width: 36px !important; height: 36px !important; font: 900 1.4rem/1 var(--a-loud) !important; }
+body:has(.a-hud) #players .prow.add .av { width: 36px !important; height: 36px !important; font: 900 1.4rem/1 var(--a-black) !important; }
 body:has(.a-hud) #players .prow.add input { min-height: 44px; outline: none !important; background: transparent !important; font-size: 16px !important; }
 body:has(.a-hud) #players .prow.add:focus-within { box-shadow: 0 0 0 3px var(--a-yellow); }
 
 :root[data-scanlines="off"] body::after { display: none !important; }
 #scanRow { grid-template-columns: 30px minmax(0, 1fr) auto !important; }
-#scanRow .ico { font: 900 1.2rem/1 var(--a-loud); color: var(--a-yellow); }
+#scanRow .ico { font: 900 1.2rem/1 var(--a-black); color: var(--a-yellow); }
 
 /* Quizwand: gespielte Felder – Gewinner groß als Initiale in seiner Farbe, Wert klein darüber */
 .wt.done.won { position: relative; display: grid; place-items: start center; padding-top: 6px !important;
@@ -250,12 +254,12 @@ body:has(.a-hud) #players .prow.add:focus-within { box-shadow: 0 0 0 3px var(--a
   box-shadow: inset 0 0 0 3px var(--p), 0 0 0 3px var(--a-ink) !important; color: #fff !important; -webkit-text-stroke: 0 !important;
   font: 400 0.72rem/1 var(--a-mono) !important; letter-spacing: 0.04em; text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); opacity: 0.92; }
 .wt.done.won::before { inset: auto 0 14% 0 !important; color: #fff !important; opacity: 1 !important; text-shadow: none;
-  font: 900 oblique 12deg clamp(1.3rem, 6vw, 2rem)/1 var(--a-loud) !important; -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; }
+  font: 900 oblique 12deg clamp(1.3rem, 6vw, 2rem)/1 var(--a-black) !important; -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; }
 .wt.done.none { opacity: 0.5; }
 
 /* Trinkmodus-Moment: statt Glaslinsen ein großes „PROST!“ wie ein Arcade-Treffer */
 .kl-moment svg { display: none !important; }
-.kl-moment::after { content: "PROST!"; position: relative; font: 900 oblique 12deg clamp(3.2rem, 17vw, 6rem)/1 var(--a-loud); text-transform: uppercase;
+.kl-moment::after { content: "PROST!"; position: relative; font: 900 oblique 12deg clamp(3.2rem, 17vw, 6rem)/1 var(--a-black); text-transform: uppercase;
   background: linear-gradient(180deg, #fff 0 25%, var(--a-yellow) 45%, var(--a-orange) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
   -webkit-text-stroke: 3px var(--a-ink); paint-order: stroke fill; filter: drop-shadow(5px 6px 0 var(--a-ink)); animation: a-prost 1.15s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 :root[data-drink="off"] .kl-moment::after { content: "PAUSE"; background-image: linear-gradient(180deg, #fff 0 38%, var(--a-sky) 52%, var(--a-blue) 100%); }
@@ -277,3 +281,8 @@ body:has(.a-hud) #players .prow.add:focus-within { box-shadow: 0 0 0 3px var(--a
 .list .sec small, .surface .sec small { color: rgba(255, 255, 255, 0.82) !important; }
 .empty { background: var(--a-panel) !important; color: #fff !important; border-radius: 10px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
 .empty a { color: var(--a-yellow) !important; }
+
+/* Alles Dicke mit Umriss im festen Schwarz-Schnitt */
+.a-loud, .lt h1, .hero-title, .shout .gm .name, .sec, .shelf-title, .turn b, .turnbox b, .winner b, .qv .res b,
+.btn:not(.ghost), .btn.ghost, .judge button, .guess button, .dp b, .sc small, .team b, .wt, .wh, .qv .buzz button, .qv .who button,
+.hero-sub, .nowplaying b { font-family: var(--a-black) !important; }
