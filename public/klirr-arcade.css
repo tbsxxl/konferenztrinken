@@ -204,3 +204,32 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 main .list.rows, main .list.links { background: var(--a-panel) !important; padding: 14px !important; border-radius: 10px !important; margin: 0 6px; }
 main .list.links { padding: 0 14px !important; }
 .brand .hero-title, .hero-title.wordmark { text-transform: uppercase !important; }
+
+/* ---------- Hub-Kopf: Münze statt Linsen-Logo, Arcade-Knöpfe ---------- */
+/* Himmel reicht bis unter „Spiel wählen“ (auch mit iPhone-Statusleiste) */
+body:has(.a-hud) { --a-sky-top: calc(272px + env(safe-area-inset-top)); }
+.a-coin { background: none !important; color: #fff !important; -webkit-text-fill-color: #fff; -webkit-text-stroke: 4px var(--a-ink) !important; filter: none !important; }
+.a-coin small { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: #fff !important; -webkit-text-fill-color: #fff; filter: none !important; font-style: normal; }
+
+/* Logo-Knopf (Trinkmodus) als Münze: gleicher Knopf, nur anders gezeichnet */
+.brand .brand-mark { width: 42px !important; height: 42px !important; border-radius: 50% !important; overflow: visible !important;
+  background: radial-gradient(circle at 35% 30%, #fff 0 8%, #ffe96b 18%, var(--a-yellow) 45%, var(--a-orange) 100%) !important;
+  box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink), inset 0 0 0 5px rgba(5, 18, 48, 0.16) !important; display: grid !important; place-items: center; }
+.brand .brand-mark svg { display: none !important; }
+.brand .brand-mark::before { content: "★"; font: 900 1.25rem/1 var(--a-loud); color: #fff; -webkit-text-stroke: 3px var(--a-ink); paint-order: stroke fill; }
+.brand .brand-mark[data-on="true"] { background: radial-gradient(circle at 35% 30%, #fff 0 8%, #ffc2cc 18%, var(--a-pink) 50%, var(--a-red) 100%) !important; }
+.brand .brand-mark:active { translate: 2px 3px; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
+
+/* Info-Knopf als dicker Arcade-Knopf */
+.brand .glass-btn { width: 42px !important; height: 42px !important; border-radius: 8px !important; border: 0 !important;
+  background: linear-gradient(180deg, #fff, var(--a-teal)) !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; display: grid !important; place-items: center; }
+.brand .glass-btn svg { display: none !important; }
+.brand .glass-btn::before { content: "i"; font: 900 oblique 12deg 1.5rem/1 var(--a-loud); color: #fff; -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; }
+.brand .glass-btn:active { translate: 2px 3px; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
+
+/* Spieler entfernen: kleiner roter Arcade-Knopf */
+#players .prow:not(.add) button { top: -10px !important; right: -10px !important; width: 30px !important; height: 30px !important; border-radius: 6px !important;
+  background: linear-gradient(180deg, #ff8a8f, var(--a-red)) !important; color: #fff !important; box-shadow: 0 0 0 2px var(--a-ink), 2px 3px 0 var(--a-ink) !important;
+  font: 900 1.1rem/1 var(--a-loud) !important; -webkit-text-stroke: 3px var(--a-ink); paint-order: stroke fill; display: grid; place-items: center; padding: 0; }
+#players .prow:not(.add) button:active { translate: 1px 2px; box-shadow: 0 0 0 2px var(--a-ink), 0 0 0 var(--a-ink) !important; }
+#players .prow:not(.add) button::after { content: ""; position: absolute; inset: -7px; }   /* Tippfläche ≥ 44px */
