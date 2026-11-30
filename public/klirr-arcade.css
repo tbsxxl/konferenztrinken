@@ -469,3 +469,14 @@ html body .winner span { color: #fff !important; opacity: 1 !important; font-fam
 .rank .nm { font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; letter-spacing: 0.08em; color: #fff !important; }
 .rank .st2, .rank > span:last-child { font-family: var(--a-mono) !important; font-weight: 400 !important; color: rgba(255, 255, 255, 0.85) !important; }
 .rank + .rank::before { border-top: 1px dashed rgba(255, 255, 255, 0.25) !important; }
+
+/* ---------- Quizwand: Punktekarten und Hinweiszeile ---------- */
+/* gleichmäßig verteilen: 2, 3 oder 4 nebeneinander je nach Anzahl */
+.scores:has(> .sc:nth-child(4):last-child), .scores:has(> .sc:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+@media (min-width: 560px) { .scores:has(> .sc:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+/* Schlucke (zweite Kleinzeile) ruhig in Pixel-Schrift */
+.sc small ~ small { font: 400 0.72rem/1.3 var(--a-mono) !important; -webkit-text-stroke: 0 !important; text-transform: none !important; letter-spacing: 0.02em !important; }
+/* „… ist dran und wählt ein Feld“ als Schild */
+.hint-line { display: table !important; margin: 14px auto 10px !important; padding: 6px 12px !important; border-radius: 6px; background: var(--a-ink); color: #fff !important;
+  font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem !important; box-shadow: 0 0 0 2px #fff; }
+.hint-line b { color: var(--a-yellow) !important; font-weight: 400 !important; }
