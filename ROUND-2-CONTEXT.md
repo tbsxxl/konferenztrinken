@@ -124,3 +124,9 @@ für Vorschau 1, dann „Das hier doch besser“ zu Vorschau 2. **Festgelegt ist
 
 **Umsetzung:** `public/klirr-arcade.css` (als letztes Stylesheet auf allen Klirr-Seiten), Arcade-Block in `public/klirr-game.css`
 (Wizard, Flip 7, Tic Tac Toe: Nachthimmel als Grund). `klirr-g4.css` bleibt als Unterbau; Hellmodus-Regeln sind abgeschaltet.
+
+**Nachtrag Spielerfarben (Besitzer: „Bei den Spielerfarben kannst du jetzt auch wieder klassische Farben nehmen“):**
+Spieler 1–10 klassisch statt Wada: Rot #ff4040, Blau #3b8cff, Grün #2fd85a, Orange #ff8c1a, Gelb #ffe100, Lila #b36bff,
+Cyan #26d9ff, Pink #ff5cc8, Limette #b4f03c, Weiß #f0f0f0 – alle mit Indigo-Schrift ≥ 5,3:1, jedes Paar ΔE ≥ 37.
+Teams: Rot, Blau, Grün, Gelb (alte Wada-Teams werden samt Namen umgestellt). Flip 7 (weiße Schrift): kräftigere
+klassische Töne ≥ 4,9:1. Gespeicherte Stände werden beim Laden umgestellt.

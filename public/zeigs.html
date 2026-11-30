@@ -167,7 +167,7 @@
   };
   const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const lines = (text) => String(text || '').split('\n').map((s) => s.trim()).filter(Boolean);
-  const TEAMS = [['Team Blau', '#78cdd0'], ['Team Orange', '#f99d1b'], ['Team Violett', '#b5b1d8'], ['Team Gelb', '#f8ed43']];
+  const TEAMS = [['Team Rot', '#ff4040'], ['Team Blau', '#3b8cff'], ['Team Grün', '#2fd85a'], ['Team Gelb', '#ffe100']];
   const MODES = { talk: ['talk', 'Erklären', 'Ohne den Begriff oder Teile davon zu sagen.'], draw: ['draw', 'Zeichnen', 'Keine Buchstaben, keine Zahlen.'], act: ['act', 'Vormachen', 'Ohne Worte und Geräusche.'] };
   const LEVELS = { 1: 'leicht', 2: 'mittel', 3: 'schwer' };
 
@@ -219,16 +219,21 @@
   // Farbumzug: Spielstände von vor dem Update tragen alte Spieler-, Team- und Spaltenfarben.
   // Sie werden beim Laden auf die heutige Palette abgebildet (gleiche Position).
   const OLD_PALETTES = [
+    ['#78cdd0', '#f99d1b', '#b5b1d8', '#f9c1ce', '#f8ed43', '#b09f36', '#eea78c', '#b7c2a9', '#f27291', '#fdbf68'],
     ['#0a6ed1', '#8e44c9', '#b85400', '#0b7285', '#4c4cdb', '#946800', '#c2185b', '#7a5a35'],
     ['#006eb8', '#6450a1', '#ae5224', '#547076', '#6b7140', '#986f2d', '#b73f74', '#8c4c62'],
   ];
-  const OLD_TEAM_COLORS = [['#0a6ed1', '#b85400', '#8e44c9', '#0b7285'], ['#006eb8', '#ae5224', '#6450a1', '#547076']];
+  const OLD_TEAM_COLORS = [['#0a6ed1', '#b85400', '#8e44c9', '#0b7285'], ['#006eb8', '#ae5224', '#6450a1', '#547076'], ['#78cdd0', '#f99d1b', '#b5b1d8', '#f8ed43']];
+  // Wada-Teams (bis Arcade) hießen nach ihrer Farbe – Namen mit umstellen
+  const WADA_TEAM_NAMES = { '#78cdd0': 'Team Rot', '#f99d1b': 'Team Blau', '#b5b1d8': 'Team Grün', '#f8ed43': 'Team Gelb' };
+  const OLD_TEAM_NAMES = ['Team Blau', 'Team Orange', 'Team Violett', 'Team Gelb', 'Team Petrol'];
+  const renameTeam = (t) => { const c = String(t.color).toLowerCase(); if (WADA_TEAM_NAMES[c] && OLD_TEAM_NAMES.includes(t.name)) t.name = WADA_TEAM_NAMES[c]; };
   function newColor(c, olds, now) {
     for (const old of olds) { const k = old.indexOf(String(c).toLowerCase()); if (k >= 0) return now[k % now.length]; }
     return c;
   }
   if (S && Array.isArray(S.teams)) {
-    S.teams.forEach((t) => { if (t.name === 'Team Petrol') t.name = 'Team Gelb'; t.color = newColor(t.color, OLD_TEAM_COLORS, TEAMS.map((x) => x[1])); });
+    S.teams.forEach((t) => { if (t.name === 'Team Petrol') t.name = 'Team Gelb'; renameTeam(t); t.color = newColor(t.color, OLD_TEAM_COLORS, TEAMS.map((x) => x[1])); });
     store.set('zeigs-state', S);
   }
   const save = () => { store.set('zeigs-state', S); tvPush(); };

@@ -233,3 +233,9 @@ body:has(.a-hud) { --a-sky-top: calc(272px + env(safe-area-inset-top)); }
   font: 900 1.1rem/1 var(--a-loud) !important; -webkit-text-stroke: 3px var(--a-ink); paint-order: stroke fill; display: grid; place-items: center; padding: 0; }
 #players .prow:not(.add) button:active { translate: 1px 2px; box-shadow: 0 0 0 2px var(--a-ink), 0 0 0 var(--a-ink) !important; }
 #players .prow:not(.add) button::after { content: ""; position: absolute; inset: -7px; }   /* Tippfläche ≥ 44px */
+/* Mitspieler hinzufügen: Plus-Knopf und Feld sauber in einer Zeile, Fokus als Rahmen um die Zeile */
+#players .prow.add { grid-template-columns: 36px minmax(0, 1fr) !important; gap: 12px; padding: 4px 6px; border-radius: 8px; min-height: 52px; }
+#players .prow.add > span:last-child { display: none; }
+#players .prow.add .av { width: 36px !important; height: 36px !important; font: 900 1.4rem/1 var(--a-loud) !important; }
+#players .prow.add input { min-height: 44px; outline: none !important; background: transparent !important; font-size: 16px !important; }
+#players .prow.add:focus-within { box-shadow: 0 0 0 3px var(--a-yellow); }

@@ -306,7 +306,7 @@
   const el = (tag, props = {}, ...children) => { const n = Object.assign(document.createElement(tag), props); n.append(...children.filter(Boolean)); return n; };
   const read = (k, f = null) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch { return f; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-  const PALETTE = ['#78cdd0', '#f99d1b', '#b5b1d8', '#f9c1ce', '#f8ed43', '#b09f36', '#eea78c', '#b7c2a9', '#f27291', '#fdbf68']; // ohne Rot/Grün: die bedeuten „trinken“/„verteilen“
+  const PALETTE = ['#ff4040', '#3b8cff', '#2fd85a', '#ff8c1a', '#ffe100', '#b36bff', '#26d9ff', '#ff5cc8', '#b4f03c', '#f0f0f0']; // klassische Arcade-Farben, alle mit dunkler Schrift ≥ 5:1
   const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
   // Laufende Runden auf diesem Gerät

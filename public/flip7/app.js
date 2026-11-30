@@ -11,11 +11,15 @@ const LEGACY_KEY = "flip7_state_v10";
 const MAX_PLAYERS = 18;
 const MAX_UNDO = 40;
 
-// Apple-Systemfarben (iOS), kräftig genug für vollflächige Kacheln
-// Spielerfarben nach Sanzo Wada (A Dictionary of Color Combinations), alle mit weißer Schrift ≥ 4.5:1.
-// Gleiche Reihenfolge wie die frühere Apple-Palette (Blau, Grün, Orange, Lila, Rot, Türkis, Indigo, Pink,
-// Mint, Gelb, Braun, Grau), damit gespeicherte Spieler ihren Farbton behalten.
+// Klassische Arcade-Farben, kräftig genug für weiße Schrift (≥ 4.9:1). Gleiche Reihenfolge wie die frühere
+// Apple-Palette (Blau, Grün, Orange, Lila, Rot, Türkis, Indigo, Pink, Mint, Gelb, Braun, Grau),
+// damit gespeicherte Spieler ihren Farbton behalten.
 const PALETTE = [
+  "#1f5fd6", "#1d7f3a", "#b85000", "#7b3fd1", "#d02030", "#0b7894",
+  "#4a3fc4", "#b8237f", "#0d7a6c", "#8a6d00", "#8a4b20", "#5f6670"
+];
+// Sanzo-Wada-Farben der Vorversion (bis zum Arcade-Design)
+const WADA_PALETTE = [
   "#006eb8", "#437742", "#ae5224", "#6450a1", "#b73f74", "#007190",
   "#1c4286", "#8c4c62", "#547076", "#986f2d", "#7c4226", "#70727c"
 ];
@@ -105,7 +109,7 @@ function load() {
   if (s && s.game && Array.isArray(s.game.players)) {
     game = { ...newGame(), ...s.game };
     game.players.forEach((p) => {
-      for (const prev of [OLD_PALETTE, APPLE_PALETTE]) { const k = prev.indexOf(p.color); if (k >= 0) { p.color = PALETTE[k]; break; } }
+      for (const prev of [OLD_PALETTE, APPLE_PALETTE, WADA_PALETTE]) { const k = prev.indexOf(p.color); if (k >= 0) { p.color = PALETTE[k]; break; } }
     });
     undoStack = Array.isArray(s.undo) ? s.undo.slice(-MAX_UNDO) : [];
     lastDeltas = s.lastDeltas || null;
