@@ -314,3 +314,40 @@ h2.sec, .sec { text-transform: uppercase !important; font-style: oblique 12deg !
 .qv .soft { background: #fff !important; color: var(--a-ink) !important; }
 .qv .main:active, .qv .soft:active { translate: 2px 3px; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
 .qv .label { color: var(--a-yellow) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; opacity: 1 !important; }
+
+/* ---------- Konferenztrinken im Arcade-Stil ---------- */
+/* Spielkarten: Vereinsfarben bleiben, Form und Anzeigetafel werden Arcade */
+.row { border-radius: 10px !important; box-shadow: 0 0 0 3px var(--a-ink), 5px 6px 0 var(--a-ink) !important; margin: 0 6px; }
+.game { border-radius: 10px !important; box-shadow: 0 0 0 3px var(--a-ink), 5px 6px 0 var(--a-ink) !important; background: transparent !important; }
+.cells { border-radius: 4px !important; background: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 0 0 0 5px #fff !important; gap: 2px !important; }
+.cells > * { background: #000 !important; }
+.cells span { font: 400 12px/1 var(--a-mono) !important; color: #fff !important; letter-spacing: 0.06em; }
+.cells b { font: 400 30px/1.1 var(--a-mono) !important; color: var(--a-yellow) !important; text-shadow: 0 0 8px rgba(255, 242, 0, 0.5); }
+.cells b.dim { color: rgba(255, 242, 0, 0.35) !important; text-shadow: none; }
+.st { font: 400 11px/1.4 var(--a-mono) !important; text-transform: uppercase; letter-spacing: 0.06em; background: #000 !important; color: #fff !important; border-radius: 3px !important; box-shadow: 0 0 0 2px var(--a-ink); padding: 2px 6px !important; }
+.own .who { border-radius: 3px !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; background: #000 !important; }
+
+/* „… ist dran“ beim Auslosen: Spielerkarte mit Rahmen */
+.turn { border-radius: 10px !important;
+  background: radial-gradient(90% 120% at 30% 20%, color-mix(in srgb, var(--c, #fff200) 60%, #fff), color-mix(in srgb, var(--c, #fff200) 60%, var(--a-ink))) !important;
+  box-shadow: inset 0 0 0 4px var(--c, #fff200), 0 0 0 3px var(--a-ink), 5px 6px 0 var(--a-ink) !important; color: #fff !important; }
+.turn::before { display: none !important; }
+.turn .ini { border-radius: 6px !important; background: var(--c, #fff200) !important; color: #fff !important; box-shadow: 0 0 0 3px var(--a-ink) !important;
+  font: 900 oblique 12deg 26px/1 var(--a-black) !important; -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; }
+.turn span { color: #fff !important; opacity: 1 !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
+
+/* Glücksrad: dicker Indigo-Ring, gelbe Pfeilspitze, DREH als Arcade-Knopf */
+.wheel-wrap::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; background: var(--a-ink); box-shadow: 0 0 0 4px #fff, 6px 8px 0 4px var(--a-ink),
+  0 0 0 12px var(--a-ink); z-index: 0; }
+.wheel-wrap::after { content: ""; position: absolute; inset: -20px; border-radius: 50%; z-index: 0; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, var(--a-yellow) 0 4deg, transparent 4deg 15deg); -webkit-mask: radial-gradient(circle, transparent 0 calc(50% - 8px), #000 calc(50% - 7px) calc(50% - 2px), transparent calc(50% - 1px));
+  mask: radial-gradient(circle, transparent 0 calc(50% - 8px), #000 calc(50% - 7px) calc(50% - 2px), transparent calc(50% - 1px)); animation: a-blink 1.2s steps(1) infinite; }
+#wheel { position: relative; z-index: 1; filter: none !important; }
+#wheel text { font-family: var(--a-black) !important; font-weight: 900 !important; }
+.pointer { z-index: 4 !important; border-top-color: var(--a-yellow) !important; filter: drop-shadow(0 0 0 var(--a-ink)) drop-shadow(2px 0 0 var(--a-ink)) drop-shadow(-2px 0 0 var(--a-ink)) drop-shadow(0 3px 0 var(--a-ink)) !important; }
+.hub { border: 0 !important; border-radius: 50% !important; background: radial-gradient(circle at 35% 30%, #fff 0 8%, #fffbb0 20%, var(--a-yellow) 55%, #f99d1b 100%) !important;
+  color: var(--a-ink) !important; box-shadow: 0 0 0 4px var(--a-ink), 3px 5px 0 4px var(--a-ink) !important; font: 900 oblique 12deg 1.25rem/1 var(--a-black) !important; text-transform: uppercase; }
+.hub:active { translate: -50% calc(-50% + 3px) !important; transform: none !important; box-shadow: 0 0 0 4px var(--a-ink) !important; }
+.wheel-result .won { border-radius: 10px !important; background: var(--a-panel) !important; color: #fff !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important;
+  font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; }
+.wheel-result .won img, .wheel-result .won .crest { border-radius: 6px !important; }
