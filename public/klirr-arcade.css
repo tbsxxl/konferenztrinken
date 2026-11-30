@@ -420,3 +420,15 @@ h2.sec, .sec { text-transform: uppercase !important; font-style: oblique 12deg !
 .p .panel .chip { border-radius: 6px !important; border: 0 !important; background: #000 !important; color: #fff !important; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--a-ink) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
 /* Pfeil hinter dem Namen ohne Umriss */
 .p .name::after { -webkit-text-stroke: 0 !important; color: #fff !important; opacity: 0.85 !important; }
+
+/* Konferenz-Tabelle aufgeräumt: Verlauf nicht kacheln, Name größer, Picks kompakt */
+.p .row-main { background-size: 100% 100% !important; background-repeat: no-repeat !important; background-position: center !important; gap: 14px !important; padding: 12px 14px !important; }
+.p .name { font-size: 1.45rem !important; }
+.p .sub { gap: 6px !important; margin-top: 6px !important; }
+.pick-btn { padding: 4px 8px !important; font-size: 0.75rem !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
+.p .panel { padding: 14px 16px 18px !important; gap: 12px !important; }
+.p .panel .stepper span { font-size: 0.95rem; }
+.p .panel .more { display: flex; flex-wrap: wrap; gap: 10px; }
+.p .panel .chip { font-size: 0.78rem !important; padding: 8px 10px !important; }
+/* Status-Pille im Kopf (Offline, Live …) */
+.lt .pill, #status { border-radius: 4px !important; background: #000 !important; color: #fff !important; font-family: var(--a-mono) !important; text-transform: uppercase; letter-spacing: 0.08em; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4); }
