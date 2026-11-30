@@ -448,3 +448,24 @@ html body .judge button { border-radius: 10px !important; box-shadow: 0 0 0 3px 
 html body .judge .right, html body .judge .yes { background: linear-gradient(180deg, #c6f5a0, #87c540) !important; }
 html body .judge .wrong, html body .judge .no { background: linear-gradient(180deg, #ffb3b3, #ff4040) !important; }
 html body .judge button:active { translate: 2px 3px; transform: none !important; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
+
+/* ---------- Siegerbildschirm (Der Dümmste fliegt) ---------- */
+html body .winner { position: relative; border-radius: 10px !important; padding: 22px 16px 24px !important; color: #fff !important; overflow: hidden;
+  background: radial-gradient(90% 80% at 50% 25%, color-mix(in srgb, var(--c) 55%, #fff), color-mix(in srgb, var(--c) 55%, var(--a-ink)) 90%) !important;
+  box-shadow: inset 0 0 0 5px var(--c), 0 0 0 3px var(--a-ink), 0 0 0 8px var(--a-yellow), 6px 8px 0 8px var(--a-ink) !important; margin: 12px 8px 0 !important; }
+html body .winner::before { content: "WINNER!"; display: block; margin-bottom: 10px; font: 900 oblique 12deg clamp(2.2rem, 11vw, 3.2rem)/1 var(--a-black);
+  background: linear-gradient(180deg, #fff 0 25%, var(--a-yellow) 45%, var(--a-orange) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: 3px var(--a-ink); paint-order: stroke fill; filter: drop-shadow(3px 4px 0 var(--a-ink)); animation: a-blink 1.2s steps(1) infinite; }
+html body .winner .crown { display: none !important; }
+html body .winner .ini { width: 84px !important; height: 84px !important; border-radius: 10px !important; background: var(--c) !important; color: #fff !important;
+  box-shadow: 0 0 0 4px var(--a-ink), 4px 5px 0 4px var(--a-ink) !important; font: 900 oblique 12deg 48px/1 var(--a-black) !important; -webkit-text-stroke: 6px var(--a-ink); paint-order: stroke fill; margin-bottom: 14px !important; }
+html body .winner b { color: #fff !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase;
+  font-size: clamp(2rem, 10vw, 2.8rem) !important; -webkit-text-stroke: 6px var(--a-ink); paint-order: stroke fill; }
+html body .winner span { color: #fff !important; opacity: 1 !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.06em;
+  text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
+/* Rangliste wie eine Bestenliste */
+.rank .pos { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow) !important; }
+.rank:first-child .pos, .rank:first-child .nm { color: var(--a-yellow) !important; }
+.rank .nm { font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; letter-spacing: 0.08em; color: #fff !important; }
+.rank .st2, .rank > span:last-child { font-family: var(--a-mono) !important; font-weight: 400 !important; color: rgba(255, 255, 255, 0.85) !important; }
+.rank + .rank::before { border-top: 1px dashed rgba(255, 255, 255, 0.25) !important; }
