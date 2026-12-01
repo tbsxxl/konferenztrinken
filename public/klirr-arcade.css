@@ -697,3 +697,6 @@ body::after { background:
   body > nav > .tabbar { position: static !important; transform: none !important; right: auto !important; top: auto !important; }
 }
 .hof-reset { display: block; margin: 10px 6px 0 auto; min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--a-ink); font: 400 0.72rem/1 var(--a-mono); text-transform: uppercase; letter-spacing: 0.06em; text-decoration: underline; text-underline-offset: 3px; }
+.toast .toast-lines { margin: 2px 0 8px; color: rgba(255, 255, 255, 0.88); font-weight: 600; font-size: 0.88rem; line-height: 1.35; }
+.toast strong + strong { margin-top: 8px; }
+.toast > div { margin-top: 2px; font-size: 0.8rem; }

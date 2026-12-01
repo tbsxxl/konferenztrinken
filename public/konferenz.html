@@ -1038,12 +1038,12 @@
   function notify(entries) {
     const t = $('toast');
     t.innerHTML = '';
-    for (const e of entries.slice(0, 3)) {
-      const ul = el('ul');
-      e.lines.forEach((line) => ul.append(el('li', { textContent: line })));
-      t.append(el('strong', {}, evTag(e.icon), e.title), ul);
+    // Kompakt: höchstens zwei Ereignisse, Folgen in einer Zeile – der Rest steht im Ticker
+    for (const e of entries.slice(0, 2)) {
+      t.append(el('strong', {}, evTag(e.icon), e.title));
+      if (e.lines.length) t.append(el('p', { className: 'toast-lines', textContent: e.lines.join(' · ') }));
     }
-    if (entries.length > 3) t.append(el('div', { textContent: `+ ${entries.length - 3} weitere im Ticker` }));
+    if (entries.length > 2) t.append(el('div', { textContent: `+ ${entries.length - 2} weitere im Ticker` }));
     t.hidden = false;
     // Klirr-Moment, wenn jemand trinken oder exen muss
     if (entries.some((e) => e.lines.some((l) => / trinkt | muss exen/.test(l)))) window.Klirr?.moment();
