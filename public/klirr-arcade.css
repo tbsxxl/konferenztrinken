@@ -714,3 +714,15 @@ body::after { background:
 .feed .entry .title { color: #fff; font-weight: 800; }
 .feed .entry + .entry { border-top: 1px dashed rgba(255, 255, 255, 0.2) !important; }
 .pick-btn span { white-space: nowrap; }
+
+/* Konferenz-Regeln: einheitliche Pixel-Schilder links, Werte als eckige Arcade-Knöpfe rechts */
+.rules li .ico { background: #000 !important; color: var(--a-yellow) !important; }
+.rules li[data-rule="red"] .ico { color: #ff6b6b !important; }
+.rules .tag { border-radius: 8px !important; padding: 6px 10px !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-size: 0.78rem !important;
+  text-transform: uppercase; background: #fff !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px var(--a-ink), 2px 3px 0 var(--a-ink) !important; }
+.rules .tag.give { background: #87c540 !important; }
+.rules .tag.ex { background: #ff6b6b !important; }
+.rules .tag.off { background: rgba(255, 255, 255, 0.25) !important; color: #fff !important; box-shadow: none !important; }
+.rules .tag:empty { display: none; }
+.rules li[data-rule] .tag::after { opacity: 1 !important; }
+.rules .auto-dot { background: var(--a-yellow) !important; border-radius: 1px !important; }
