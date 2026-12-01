@@ -700,3 +700,17 @@ body::after { background:
 .toast .toast-lines { margin: 2px 0 8px; color: rgba(255, 255, 255, 0.88); font-weight: 600; font-size: 0.88rem; line-height: 1.35; }
 .toast strong + strong { margin-top: 8px; }
 .toast > div { margin-top: 2px; font-size: 0.8rem; }
+
+/* Konferenz-Tabelle: Wappenreihe darf nicht in die Anzeige laufen */
+.p .row-main { grid-template-columns: 58px minmax(0, 1fr) auto !important; }
+.p .info { min-width: 0; overflow: hidden; }
+.p .sub { flex-wrap: wrap !important; max-width: 100%; }
+.p .crests { flex-wrap: wrap !important; max-width: 100%; row-gap: 3px; }
+.pick-btn { max-width: 100% !important; }
+/* Ticker: Minute als schwarzes Pixel-Schild, kein doppeltes „Ende“ */
+.ticker .entry .min, .feed .min { border-radius: 4px !important; background: #000 !important; color: var(--a-yellow) !important; font: 400 0.75rem/1.3 var(--a-mono) !important; padding: 3px 6px !important; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
+.feed .entry .title .ev-tag { display: none; }
+.ticker .entry ul, .feed .entry ul { color: rgba(255, 255, 255, 0.85) !important; }
+.feed .entry .title { color: #fff; font-weight: 800; }
+.feed .entry + .entry { border-top: 1px dashed rgba(255, 255, 255, 0.2) !important; }
+.pick-btn span { white-space: nowrap; }
