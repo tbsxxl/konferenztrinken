@@ -726,3 +726,30 @@ body::after { background:
 .rules .tag:empty { display: none; }
 .rules li[data-rule] .tag::after { opacity: 1 !important; }
 .rules .auto-dot { background: var(--a-yellow) !important; border-radius: 1px !important; }
+
+/* ---------- Quizwand-Finale ---------- */
+html body .fin { border-radius: 12px !important; color: #fff !important; text-align: center;
+  background: radial-gradient(90% 80% at 50% 0%, #1b3a8a, var(--a-ink) 75%) !important;
+  box-shadow: 0 0 0 3px var(--a-yellow), 0 0 0 6px var(--a-ink), 4px 5px 0 6px var(--a-ink) !important; }
+html body .fin h2 { font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; font-size: clamp(2rem, 10vw, 3rem) !important;
+  background: linear-gradient(180deg, #fff 0 25%, var(--a-yellow) 45%, var(--a-orange) 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important;
+  -webkit-text-stroke: 3px var(--a-ink); paint-order: stroke fill; filter: drop-shadow(3px 4px 0 var(--a-ink)); }
+html body .fin p { font-weight: 600 !important; opacity: 1 !important; color: #fff !important; }
+/* Finalfrage selbst: ruhiger, gut lesbar */
+html body .fin p + h2 { background: none; color: #fff !important; -webkit-text-stroke: 0; filter: none; font-style: normal; text-transform: none; font-size: clamp(1.3rem, 5.4vw, 1.8rem) !important; line-height: 1.25 !important; }
+html body .fin p:first-child { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow) !important; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; }
+/* Einsätze: Spielerkarten mit LED-Einsatz */
+html body .bet { border-radius: 12px !important; color: #fff !important; padding: 12px 14px !important;
+  background: radial-gradient(110% 140% at 15% 10%, color-mix(in srgb, var(--c) 55%, #fff), color-mix(in srgb, var(--c) 60%, var(--a-ink)) 85%) !important;
+  box-shadow: inset 0 0 0 4px var(--c), 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; }
+html body .bet b { font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; font-size: 1.3rem; color: #fff !important;
+  -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; }
+html body .bet small { color: #fff !important; opacity: 1 !important; font-family: var(--a-mono) !important; font-weight: 400 !important; font-size: 0.75rem;
+  text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
+html body .bet .ctl { background: #000; border-radius: 8px; padding: 6px; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--a-ink); }
+html body .bet .ctl button { border-radius: 8px !important; background: #fff !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px var(--a-ink), 2px 3px 0 var(--a-ink) !important;
+  font-family: var(--a-black) !important; font-weight: 900 !important; width: 40px !important; height: 40px !important; }
+html body .bet .ctl button:last-child:not(.n) { background: linear-gradient(180deg, #fffbb0, var(--a-yellow)) !important; }
+html body .bet .ctl output { font: 400 1.4rem/1 var(--a-mono) !important; color: var(--a-yellow) !important; text-shadow: 0 0 8px rgba(255, 242, 0, 0.5); min-width: 5ch; }
+html body .bet .ctl button[aria-pressed="true"].y { background: #87c540 !important; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--a-ink) !important; }
+html body .bet .ctl button[aria-pressed="true"].n { background: #ff4040 !important; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--a-ink) !important; }

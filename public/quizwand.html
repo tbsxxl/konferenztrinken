@@ -617,7 +617,7 @@
         el('div', { className: 'judge' },
           el('button', { className: 'yes', textContent: `✓ Richtig ${signed(cell.v)}`, onclick: () => judge(true) }),
           el('button', { className: 'no', textContent: `✗ Falsch${S.cfg.minus ? ` ${signed(-cell.v)}` : ''}`, onclick: () => judge(false) })),
-        S.cfg.play === 'turns' && !stealing ? null : el('button', { className: 'soft', textContent: 'Doch jemand anderes', onclick: () => choose(null) }));
+        S.cfg.play === 'turns' && !stealing ? '' : el('button', { className: 'soft', textContent: 'Doch jemand anderes', onclick: () => choose(null) }));
     }
     if (!cur.result) {
       inner.append(el('div', { className: 'judge' },
