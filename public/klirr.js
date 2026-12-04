@@ -53,6 +53,15 @@
     if (busy) return;
     busy = true;
     const still = reduced();
+    if (document.documentElement.dataset.skin !== 'arcade') {   // Standard-Skin: großes Klirr-Logo, Gläser stoßen an
+      const c = document.createElement('div');
+      c.className = 'kl-moment kl-m-clean' + (still ? ' is-still' : '');
+      c.setAttribute('aria-hidden', 'true');
+      c.innerHTML = '<div class="kl-tile"><i class="a"></i><i class="b"></i><i class="p1"></i><i class="p2"></i></div>';
+      document.body.append(c);
+      setTimeout(() => { c.remove(); busy = false; }, still ? 900 : 1400);
+      return;
+    }
     const A = [80, 92, 46], B = [120, 66, 30];     // Endlage wie im Logo
     const o = document.createElement('div');
     o.className = 'kl-moment' + (still ? ' is-still' : '');

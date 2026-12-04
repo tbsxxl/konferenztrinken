@@ -427,8 +427,14 @@
     const on = !drinkAll();
     try { localStorage.setItem('klirr-drink:all', on ? '1' : '0'); } catch {}
     showDrink(on);
-    if (on) { setTimeout(() => window.Klirr?.moment(), 250); window.Klirr?.note('Trinkmodus an'); }
-    else window.Klirr?.note('Trinkmodus aus');
+    const m = $('drinkMark');
+    if (document.documentElement.dataset.skin === 'arcade') {
+      if (on) { setTimeout(() => window.Klirr?.moment(), 250); window.Klirr?.note('Trinkmodus an'); }
+      else window.Klirr?.note('Trinkmodus aus');
+    } else {   // Standard: das Logo selbst stößt an, der Hinweis kommt danach
+      m.classList.remove('clink', 'unclink'); void m.offsetWidth; m.classList.add(on ? 'clink' : 'unclink');
+      setTimeout(() => window.Klirr?.note(on ? 'Trinkmodus an' : 'Trinkmodus aus'), 650);
+    }
   });
 
   // Sound, Tastentöne und Bestenliste (klirr-arcade.js)
