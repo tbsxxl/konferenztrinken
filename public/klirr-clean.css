@@ -162,3 +162,69 @@ main .list.rows { background: var(--cell) !important; border-radius: 14px !impor
 #players .prow.add input { color: var(--label) !important; }
 /* Namen nirgends kursiv */
 .dp b, .sc small, .team b, .bet b, .turn b, .p .name, .seat__name, .pCard__name, .player__name, .board__name { font-style: normal !important; font-family: var(--k-font) !important; -webkit-text-stroke: 0 !important; }
+
+/* ================= Apple-Feinschliff (apple-design-web) ================= */
+/* Typografie: Laufweite je Größe – große Titel eng, Fließtext neutral, kleiner Text minimal offen */
+body { letter-spacing: 0 !important; -webkit-font-smoothing: antialiased; font-optical-sizing: auto; }
+.lt h1, .hero-title { letter-spacing: -0.025em !important; line-height: 1.08 !important; }
+.sec, .shelf-title, .dp b, .sc b, .turn b, .verdict b, .winner b { letter-spacing: -0.015em !important; }
+small, .eyebrow, .foot, .hint-line, .mode-info { letter-spacing: 0.005em !important; }
+.dp .meta, .sc b, .wt, .cells b, .hof-row .n, .board .t b { font-variant-numeric: tabular-nums; }
+
+/* Reaktion beim Berühren (nicht erst beim Loslassen): kurzer, sofortiger Druck */
+.btn, .gm, .wt:not(.done), .judge button, .guess button, .qv .buzz button, .qv .main, .qv .soft, .levels button, .vote-grid button,
+button.dp, .sc, .todo .targets button, .accent-dots button, .kl-sheet-btn, .rchip button, .seg button, .tabbar button {
+  transition: transform 0.12s cubic-bezier(0.25, 0.1, 0.25, 1), background-color 0.2s, opacity 0.2s; -webkit-tap-highlight-color: transparent; }
+.btn:active, .gm:active, .wt:not(.done):active, .judge button:active, .guess button:active, .qv .buzz button:active, .qv .main:active, .qv .soft:active,
+.levels button:active, .vote-grid button:active, button.dp:active, .todo .targets button:active, .accent-dots button:active, .rchip button:active, .seg button:active { transform: scale(0.97); opacity: 1 !important; }
+.shout .gm:active { transform: scale(0.97); background: var(--cell2) !important; }
+.kl-sheet-btn:active { background: var(--fill) !important; }
+
+/* Material: schwebende Leisten aus Glas, Inhalt läuft darunter; heller Lichtrand oben */
+.glass, .tabbar, .nowplaying, .kl-note, .kl-undo {
+  background: color-mix(in srgb, var(--cell) 72%, transparent) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important; backdrop-filter: blur(28px) saturate(180%) !important;
+  border: 0.5px solid color-mix(in srgb, var(--label) 10%, transparent) !important; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16), inset 0 0.5px 0 rgba(255, 255, 255, 0.25) !important; }
+.cta-bar { background: linear-gradient(color-mix(in srgb, var(--bg) 0%, transparent), color-mix(in srgb, var(--bg) 88%, transparent) 40%) !important;
+  -webkit-backdrop-filter: blur(12px) !important; backdrop-filter: blur(12px) !important; -webkit-mask: linear-gradient(transparent, #000 28px); mask: linear-gradient(transparent, #000 28px); }
+/* Aktionsblatt wie iOS: Hintergrund tritt zurück, Gruppen aus Material */
+.kl-sheet-bg.is-open { background: rgba(0, 0, 0, 0.32) !important; }
+.kl-sheet-group, .kl-sheet-btn.cancel { background: color-mix(in srgb, var(--cell) 86%, transparent) !important; -webkit-backdrop-filter: blur(30px) saturate(180%) !important; backdrop-filter: blur(30px) saturate(180%) !important; border-radius: 14px !important; }
+.kl-sheet-btn { color: var(--k-accent) !important; font-family: var(--k-font) !important; text-transform: none !important; font-weight: 400 !important; }
+.kl-sheet-btn.cancel { font-weight: 600 !important; }
+.kl-sheet-btn.danger { color: var(--k-bad) !important; }
+.kl-sheet-title { color: var(--secondary) !important; font-family: var(--k-font) !important; text-transform: none !important; letter-spacing: 0 !important; }
+.kl-sheet { transition: translate 0.38s cubic-bezier(0.32, 0.72, 0, 1) !important; }
+
+/* Einblendungen kritisch gedämpft (kein Überschwingen ohne Wurf) */
+.verdict, .qv .res, .winner { animation: kc-rise 0.32s cubic-bezier(0.32, 0.72, 0, 1) both !important; }
+@keyframes kc-rise { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: none; } }
+.ka-delta { animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1) !important; }
+
+/* Gruppierte Listen wie Einstellungen: Abstand der Gruppen, Überschriften näher an ihrer Gruppe */
+.shelf-title { margin: 28px 4px 8px !important; }
+main .list.links { background: var(--cell) !important; border-radius: 14px !important; }
+.links .prow small, .prow small { color: var(--secondary) !important; }
+.links .prow .chev { color: var(--tertiary) !important; }
+
+/* Auswahl und Status in der Hauptfarbe, sonst ruhig */
+.seg { background: var(--fill) !important; border-radius: 10px !important; padding: 2px !important; }
+.seg button { border-radius: 8px !important; font-family: var(--k-font) !important; font-weight: 500 !important; text-transform: none !important; }
+.seg button[aria-pressed="true"] { font-weight: 600 !important; }
+.qcat, .qv .cat { background: color-mix(in srgb, var(--k-accent) 16%, transparent) !important; color: var(--k-accent) !important; border-radius: 999px !important; font-weight: 600 !important; text-transform: none !important; box-shadow: none !important; }
+@media (prefers-color-scheme: light) { .qcat, .qv .cat { color: color-mix(in srgb, var(--k-accent) 75%, #000) !important; } }
+
+/* Barrierefreiheit: Transparenz reduzieren / Kontrast erhöhen */
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .tabbar, .nowplaying, .kl-note, .kl-undo, .kl-sheet-group, .kl-sheet-btn.cancel, .cta-bar { background: var(--cell) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+@media (prefers-contrast: more) {
+  .list, .surface, .qcard, .shout .gm, .glass, .tabbar { box-shadow: inset 0 0 0 1px var(--label) !important; }
+  :root { --secondary: var(--label); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .verdict, .qv .res, .winner { animation: kc-fade 0.2s ease both !important; }
+  @keyframes kc-fade { from { opacity: 0; } }
+  .btn:active, .gm:active, .wt:active, .judge button:active { transform: none !important; opacity: 0.7 !important; }
+}
+html body .dp b, html body .dp b * { font-style: normal !important; font-family: var(--k-font) !important; font-weight: 700 !important; }

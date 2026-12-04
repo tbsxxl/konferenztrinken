@@ -28,3 +28,13 @@ body { font-family: var(--k-font); }
 .ttt-name { position: absolute; left: 50%; top: calc(100% + 6px); translate: -50% 0; white-space: nowrap; max-width: 90px; overflow: hidden; text-overflow: ellipsis;
   font: 600 0.72rem/1.3 var(--k-font); color: var(--label-2); }
 .status-row { margin-bottom: 16px; }
+
+/* Apple-Feinschliff: Druck-Reaktion sofort, Leisten aus Material, Typografie */
+body { letter-spacing: 0; -webkit-font-smoothing: antialiased; }
+.topbar h1, .large-title, .brand h1 { letter-spacing: -0.025em !important; }
+.btn, .iconBtn, .cell, .player__btn, .seat, .chip, .toolbar__btn, .seg button, .segmented button { -webkit-tap-highlight-color: transparent; transition: transform 0.12s cubic-bezier(0.25, 0.1, 0.25, 1), background-color 0.2s; }
+.btn:active:not(:disabled), .iconBtn:active, .cell:active, .player__btn:active, .chip:active, .toolbar__btn:active { transform: scale(0.97) !important; }
+.toolbar, .bottombar__row, .glass, .topbar { -webkit-backdrop-filter: blur(28px) saturate(180%) !important; backdrop-filter: blur(28px) saturate(180%) !important; }
+.btn--primary, .btn-primary { border-radius: 14px !important; }
+@media (prefers-reduced-transparency: reduce) { .toolbar, .bottombar__row, .glass, .topbar { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--surface) !important; } }
+@media (prefers-reduced-motion: reduce) { .btn:active, .iconBtn:active, .cell:active, .player__btn:active, .chip:active, .toolbar__btn:active { transform: none !important; } }
