@@ -486,3 +486,19 @@ html body #stage .card .big { font-family: var(--k-font) !important; font-weight
 /* Logo: ohne Leuchtschatten */
 .brand .brand-mark { box-shadow: none !important; background: var(--k-accent) !important; }
 html body:has(a.back-link) .lt .eyebrow { color: var(--secondary) !important; }
+
+/* Spiel-Icons (Lucide, ISC): eigenes Symbol je Spiel, Strich in der Spielfarbe auf getönter Kachel */
+.shout .gm { padding-left: 64px !important; min-height: 64px; }
+.shout .gm::after { content: "" !important; left: 16px !important; top: 50% !important; translate: 0 -50%; width: 34px !important; height: 34px !important; border-radius: 9px !important;
+  background: color-mix(in srgb, var(--g) 16%, transparent) !important; box-shadow: none !important; }
+.shout .gm::before { content: "" !important; display: block !important; position: absolute; left: 24px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; background: var(--g) !important; border-radius: 0 !important;
+  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; z-index: 1; }
+.shout a[href="/dumm.html"] { --icon: url(/icons/heart-crack.svg); }
+.shout a[href="/quizwand.html"] { --icon: url(/icons/layout-grid.svg); }
+.shout a[href="/imposter.html"] { --icon: url(/icons/venetian-mask.svg); }
+.shout a[href="/zeigs.html"] { --icon: url(/icons/drama.svg); }
+.shout a[href="/tictactoe/"] { --icon: url(/icons/hash.svg); }
+.shout a[href="/wizard/"] { --icon: url(/icons/wand.svg); }
+.shout a[href="/flip7/"] { --icon: url(/icons/layers.svg); }
+.shout a[href="/konferenz.html"] { --icon: url(/icons/radio.svg); }
+.shout .gm:has(.live:not([hidden])) { padding-left: 64px !important; }
