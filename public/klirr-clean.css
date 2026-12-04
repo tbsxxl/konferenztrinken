@@ -502,3 +502,31 @@ html body:has(a.back-link) .lt .eyebrow { color: var(--secondary) !important; }
 .shout a[href="/flip7/"] { --icon: url(/icons/layers.svg); }
 .shout a[href="/konferenz.html"] { --icon: url(/icons/radio.svg); }
 .shout .gm:has(.live:not([hidden])) { padding-left: 64px !important; }
+
+/* ================= Mehr Farbe – dort, wo sie etwas bedeutet ================= */
+/* Hub: Icon-Kacheln voll in der Spielfarbe, Symbol weiß */
+.shout .gm::after { background: var(--g) !important; }
+.shout .gm::before { background: #fff !important; }
+/* Spielseiten: Zeile über dem Titel in der Spielfarbe */
+html body:has(a.back-link) .lt .eyebrow { color: var(--game, var(--k-accent)) !important; }
+/* Spieler-Pulte: in der Spielerfarbe getönt */
+.dp, .sc, html body .board .t, .bet, .team { background: color-mix(in srgb, var(--c) 16%, var(--pult)) !important; border-color: color-mix(in srgb, var(--c) 30%, transparent) !important; }
+@media (prefers-color-scheme: light) { .dp, .sc, html body .board .t, .bet, .team { background: color-mix(in srgb, var(--c) 12%, #fff) !important; } }
+.dp.now, .sc.pick, html body .board .t.on { outline: 2px solid var(--c) !important; outline-offset: 1px; }
+/* Quizwand: Felder in der Spaltenfarbe getönt, Zahl farbig */
+.wt:not(.done) { background: color-mix(in srgb, var(--k) 20%, var(--pult)) !important; color: color-mix(in srgb, var(--k) 70%, #fff) !important; border-color: color-mix(in srgb, var(--k) 35%, transparent) !important; box-shadow: none !important; }
+@media (prefers-color-scheme: light) { .wt:not(.done) { background: color-mix(in srgb, var(--k) 14%, #fff) !important; color: color-mix(in srgb, var(--k) 75%, #000) !important; } }
+.wh { color: color-mix(in srgb, var(--k) 75%, var(--label)) !important; }
+/* Richtig / Falsch wieder in Farbe */
+.judge .yes, .judge .right, .guess .yes { background: #30d158 !important; color: #062512 !important; }
+.judge .no, .judge .wrong, .guess .no { background: color-mix(in srgb, #ff453a 18%, var(--pult)) !important; color: #ff6961 !important; border-color: color-mix(in srgb, #ff453a 35%, transparent) !important; }
+@media (prefers-color-scheme: light) { .judge .no, .judge .wrong, .guess .no { background: #ffe9e7 !important; color: #d70015 !important; } }
+/* Ergebnisse getönt */
+.verdict, .winner, .qv .res { background: color-mix(in srgb, var(--c, var(--k-accent)) 18%, var(--pult)) !important; border-color: color-mix(in srgb, var(--c, var(--k-accent)) 35%, transparent) !important; }
+@media (prefers-color-scheme: light) { .verdict, .winner, .qv .res { background: color-mix(in srgb, var(--c, var(--k-accent)) 12%, #fff) !important; } }
+.qanswer, .qv-a { background: color-mix(in srgb, #30d158 16%, var(--pult)) !important; }
+@media (prefers-color-scheme: light) { .qanswer, .qv-a { background: #e6f8ec !important; } }
+/* Kategorie in der Spielfarbe */
+.qcat, .qv .cat { color: var(--game, var(--k-accent)) !important; font-weight: 600 !important; }
+/* Bestenliste: Platz 1 golden */
+.hof-row.top { background: color-mix(in srgb, var(--gold) 16%, var(--pult)) !important; border-color: color-mix(in srgb, var(--gold) 40%, transparent) !important; }
