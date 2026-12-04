@@ -173,7 +173,7 @@ footer { color: var(--secondary); } /* tertiary (2.4:1) war zu schwach für Text
 
 
 /* ---------- Heller Modus (folgt der iPhone-Einstellung, kein eigener Schalter) ---------- */
-@media (prefers-color-scheme: klirr-light) {
+@media (prefers-color-scheme: light) {
   :root {
     /* Heller Grund: Salvia Blue, stark aufgehellt – kühl, damit er zum Indigo der Nacht gehört */
     --night: #f8f9fb; --night-deep: #eef2f6; --bg: #eef2f6;
@@ -202,7 +202,7 @@ footer { color: var(--secondary); } /* tertiary (2.4:1) war zu schwach für Text
   .glass { background: rgba(255, 255, 255, 0.72) !important; border-color: rgba(0, 0, 0, 0.08) !important; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important; }
 }
 /* Heller Modus: Bereiche mit fest weißer Schrift auf jetzt hellem Grund (Konferenztrinken) */
-@media (prefers-color-scheme: klirr-light) {
+@media (prefers-color-scheme: light) {
   .sheet, .ticker, .todo, .todo-head, .p .panel, .min, .ticker .min, .todo-head .min { color: var(--label); }
   .sheet-sub, .sheet-value output small { color: var(--secondary); }
   .sheet-value button, .sheet-opts button, .ask-btns button:not(.btn), .p .panel .stepper button, .p .panel .chip, .p .panel .pick-input input, .ask-input { color: var(--label); background: var(--fill); }
@@ -213,10 +213,10 @@ footer { color: var(--secondary); } /* tertiary (2.4:1) war zu schwach für Text
   .ticker .entry + .entry::before { border-top-color: var(--sep); }
   .ticker .min { background: var(--fill); }
 }
-@media (prefers-color-scheme: klirr-light) and (prefers-contrast: more) {
+@media (prefers-color-scheme: light) and (prefers-contrast: more) {
   :root { --secondary: rgba(5, 18, 48, 0.9); --tertiary: rgba(5, 18, 48, 0.7); --sep: rgba(64, 69, 106, 0.45); }
 }
-@media (prefers-color-scheme: klirr-light) and (prefers-reduced-transparency: reduce), (prefers-color-scheme: klirr-light) and (prefers-contrast: more) {
+@media (prefers-color-scheme: light) and (prefers-reduced-transparency: reduce), (prefers-color-scheme: light) and (prefers-contrast: more) {
   .glass, .nowplaying, .cta-bar, .tabbar, .sheet { background: #ffffff !important; }
 }
 

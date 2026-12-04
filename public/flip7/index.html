@@ -33,7 +33,7 @@
   <script src="/flip7/rules.js" defer></script>
   <script src="/flip7/app.js" defer></script>
   <script src="/klirr.js" defer></script>
-  <script>try{document.documentElement.dataset.scanlines=localStorage.getItem("klirr-scanlines")||"on"}catch(e){}</script>
+  <script>/* Klirr-Skin: Standard (Apple) oder Arcade (Easter Egg) – vor dem ersten Zeichnen */(function(){var d=document.documentElement,g=function(k,v){try{return localStorage.getItem(k)||v}catch(e){return v}};var s=g("klirr-skin","clean")==="arcade"?"arcade":"clean";d.dataset.skin=s;d.dataset.scanlines=g("klirr-scanlines","on");var a=g("klirr-accent","");if(a){d.style.setProperty("--k-accent",a);d.style.setProperty("--k-accent-ink",g("klirr-accent-ink","#fff"))}var f=s==="arcade"?["/klirr-game-arcade.css","/klirr-fx-arcade.css"]:["/klirr-game-clean.css"];for(var i=0;i<f.length;i++)document.write('<link rel="stylesheet" href="'+f[i]+'">');var m=document.querySelectorAll('meta[name="theme-color"]');for(var j=0;j<m.length;j++){var md=m[j].getAttribute("media")||"";m[j].setAttribute("content",s==="arcade"?"#12354e":(md.indexOf("light")>-1?"#f2f2f7":"#000000"))}})();</script>
 </head>
 
 <body>

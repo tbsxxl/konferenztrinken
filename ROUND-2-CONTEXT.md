@@ -138,3 +138,13 @@ Arcade bleibt Markenstil (Umrissschrift, Verlauf in Titeln, LED-Zahlen, Lichtlei
 - Einheitliche Maße: Radius 4 (Schild), 8 (Bedienelement), 12 (Karte/Tafel); Umriss 3px Indigo; Versatzschatten 3/4 (klein) bzw. 4/5 (groß).
 - Laut nur in Momenten (Titel, Namen, Treffer, Zahlen); Erklärtexte ruhig in Overused Grotesk.
 - Blinken nur bei „Mitmachen“, „Läuft“ und der ablaufenden Uhr; keine Dauerschleifen sonst.
+
+## Zwei Skins (Besitzer: „Mache den Skin als Easter Egg und mach mir einen cleaned Skin im Apple Design als Standard, bei dem man die Hauptfarbe anpassen kann“)
+
+- **Standard („Clean“)**: aufgeräumter Apple-Look, Systemschrift, folgt Hell/Dunkel, Flächen in iOS-Grautönen,
+  Hauptfarbe im Hub wählbar (Blau, Indigo, Lila, Pink, Rot, Orange, Gelb, Grün, Mint, Grau; Schrift darauf automatisch
+  weiß oder schwarz). Dateien: `public/klirr-clean.css` (Klirr-Seiten), `public/klirr-game-clean.css` (Wizard, Flip 7, TTT).
+- **Arcade (Easter Egg)**: 7× schnell auf „Klirr“ im Hub tippen schaltet um (und zurück). Dateien: `klirr-arcade.css`,
+  `klirr-fx-arcade.css`, `klirr-game-arcade.css`. Münz-Start und Röhren-Einschalten nur im Arcade-Skin.
+- Ein Skin-Lader im `<head>` jeder Seite setzt `data-skin` und lädt die passenden Dateien vor dem ersten Zeichnen.
+- Gemeinsam in beiden: Spielerfarben, Sound/Tastentöne, Bestenliste, Treffer-Sterne, Punkte-Hochzählen.

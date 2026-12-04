@@ -4,6 +4,7 @@
 (function () {
   if (window.KlirrArcade) return;
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const arcade = () => document.documentElement.dataset.skin === 'arcade';
   const get = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
   const set = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
@@ -68,7 +69,7 @@
     const a = e.target.closest && e.target.closest('#games a.gm');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
     sfx('coin');
-    if (reduced()) return;
+    if (reduced() || !arcade()) return;
     e.preventDefault();
     const r = a.getBoundingClientRect();
     const coin = document.createElement('span'); coin.className = 'ka-coin';
@@ -162,7 +163,7 @@
   const start = () => { mo.observe(document.body, { subtree: true, childList: true, characterData: true }); scanScores(); document.querySelectorAll('#wheel').forEach(watchWheel); };
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
   // Bildschirm kurz einschalten wie eine Röhre (nur beim Laden)
-  if (!reduced()) document.documentElement.classList.add('ka-boot');
+  if (!reduced() && arcade()) document.documentElement.classList.add('ka-boot');
   setTimeout(() => document.documentElement.classList.remove('ka-boot'), 500);
 
   window.KlirrArcade = { sfx, stars, shake, win, wins,

@@ -753,3 +753,6 @@ html body .bet .ctl button:last-child:not(.n) { background: linear-gradient(180d
 html body .bet .ctl output { font: 400 1.4rem/1 var(--a-mono) !important; color: var(--a-yellow) !important; text-shadow: 0 0 8px rgba(255, 242, 0, 0.5); min-width: 5ch; }
 html body .bet .ctl button[aria-pressed="true"].y { background: #87c540 !important; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--a-ink) !important; }
 html body .bet .ctl button[aria-pressed="true"].n { background: #ff4040 !important; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--a-ink) !important; }
+
+/* Hellmodus darf den Arcade-Look nicht aufhellen */
+html body .dp .meta, html body .sc b, html body .dp b { color: #fff !important; opacity: 1 !important; }

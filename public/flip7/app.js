@@ -1110,7 +1110,7 @@ function applyPrefs() {
   const dark = prefs.theme === "dark" || (prefs.theme === "system" && darkMq.matches);
   if (dark) document.documentElement.dataset.theme = "dark";
   else delete document.documentElement.dataset.theme;
-  document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#051230" : "#051230");
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", document.documentElement.dataset.skin === "arcade" ? "#12354e" : (dark ? "#000000" : "#f2f2f7"));
   document.documentElement.classList.toggle("hc", prefs.contrast);
   document.body.classList.toggle("compact", prefs.compact);
   updateWakeLock();

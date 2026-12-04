@@ -6,7 +6,7 @@
   <meta name="darkreader-lock" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#051230" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#051230" media="(prefers-color-scheme: klirr-light)" />
+  <meta name="theme-color" content="#051230" media="(prefers-color-scheme: light)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Klirr" />
@@ -152,7 +152,7 @@
     /* Antippen sichtbar machen, ohne etwas zu verraten */
     .brand-mark { transition: scale 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
     .brand-mark:active { scale: 0.9; }
-    @media (prefers-color-scheme: klirr-light) { html:not([data-drink-all="on"]) .wordmark .perl { background: rgba(60, 60, 67, 0.28); } }
+    @media (prefers-color-scheme: light) { html:not([data-drink-all="on"]) .wordmark .perl { background: rgba(60, 60, 67, 0.28); } }
     .brand-mark .bm-perls { transition: fill 0.35s 0.25s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
     .wordmark .perl { transition: background 0.35s, box-shadow 0.35s; }
     html:not([data-drink-all="on"]) .wordmark .perl { background: rgba(255, 255, 255, 0.3); box-shadow: none; }
@@ -238,8 +238,7 @@
   .links .prow small { color: var(--secondary); }
   footer { color: var(--secondary); }
   </style>
-  <link rel="stylesheet" href="/klirr-arcade.css" />
-  <script>try{document.documentElement.dataset.scanlines=localStorage.getItem("klirr-scanlines")||"on"}catch(e){}</script>
+  <script>/* Klirr-Skin: Standard (Apple) oder Arcade (Easter Egg) – vor dem ersten Zeichnen */(function(){var d=document.documentElement,g=function(k,v){try{return localStorage.getItem(k)||v}catch(e){return v}};var s=g("klirr-skin","clean")==="arcade"?"arcade":"clean";d.dataset.skin=s;d.dataset.scanlines=g("klirr-scanlines","on");var a=g("klirr-accent","");if(a){d.style.setProperty("--k-accent",a);d.style.setProperty("--k-accent-ink",g("klirr-accent-ink","#fff"))}var f=s==="arcade"?["/klirr-arcade.css","/klirr-fx-arcade.css"]:["/klirr-clean.css"];for(var i=0;i<f.length;i++)document.write('<link rel="stylesheet" href="'+f[i]+'">');var m=document.querySelectorAll('meta[name="theme-color"]');for(var j=0;j<m.length;j++){var md=m[j].getAttribute("media")||"";m[j].setAttribute("content",s==="arcade"?"#12354e":(md.indexOf("light")>-1?"#f2f2f7":"#000000"))}})();</script>
 </head>
 <body>
 <main>
@@ -298,6 +297,7 @@
   <div class="list links" style="padding: 0 14px">
     <a class="prow" href="/datenschutz.html"><span class="ico" style="--t:#636366" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><span>Datenschutz</span><span class="chev" aria-hidden="true">›</span></a>
     <a class="prow" href="/tv.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M8.5 20h7M12 16.5V20"/></svg></span><span>Am Fernseher anzeigen<small>Zweites Gerät, Code vom Spiel-Handy</small></span><span class="chev" aria-hidden="true">›</span></a>
+    <div class="prow accent-row" id="accentRow"><span>Hauptfarbe<small>Knöpfe und Hervorhebungen</small></span><div class="accent-dots" id="accentDots" role="group" aria-label="Hauptfarbe"></div></div>
     <label class="prow" id="soundRow"><span class="ico" aria-hidden="true">♪</span><span>Sound<small>8-Bit-Töne bei Treffern, Uhr und Sieg</small></span><input type="checkbox" class="switch" id="soundSwitch" /></label>
     <label class="prow" id="keysRow"><span class="ico" aria-hidden="true">♫</span><span>Tastentöne<small>Leises Klicken bei jedem Knopf</small></span><input type="checkbox" class="switch" id="keysSwitch" /></label>
     <label class="prow" id="scanRow"><span class="ico" aria-hidden="true">≡</span><span>Bildschirmzeilen<small>Feine Querlinien wie auf alten Röhren</small></span><input type="checkbox" class="switch" id="scanSwitch" /></label>
@@ -448,6 +448,33 @@
     const before = lsGet('klirr-wins', '{}');
     lsSet('klirr-wins', '{}'); renderHof();
     window.Klirr?.undoToast('Bestenliste zurückgesetzt', () => { lsSet('klirr-wins', before); renderHof(); });
+  });
+  // Hauptfarbe (Standard-Skin) und verstecktes Arcade (7× auf „Klirr“ tippen)
+  const ACCENTS = [['Blau', '#0a84ff'], ['Indigo', '#5e5ce6'], ['Lila', '#bf5af2'], ['Pink', '#ff375f'], ['Rot', '#ff453a'], ['Orange', '#ff9f0a'], ['Gelb', '#ffd60a'], ['Grün', '#30d158'], ['Mint', '#63e6e2'], ['Grau', '#8e8e93']];
+  const lum = (hex) => { const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const inkFor = (hex) => (1.05 / (lum(hex) + 0.05) >= (lum(hex) + 0.05) / 0.05 ? '#ffffff' : '#000000');
+  function renderAccents() {
+    const cur = lsGet('klirr-accent', '#0a84ff');
+    $('accentDots').replaceChildren(...ACCENTS.map(([name, hex]) => {
+      const b = el('button', { type: 'button', title: name });
+      b.style.setProperty('--sw', hex); b.setAttribute('aria-label', name); b.setAttribute('aria-pressed', String(cur.toLowerCase() === hex));
+      b.onclick = () => { lsSet('klirr-accent', hex); lsSet('klirr-accent-ink', inkFor(hex));
+        document.documentElement.style.setProperty('--k-accent', hex); document.documentElement.style.setProperty('--k-accent-ink', inkFor(hex)); renderAccents(); };
+      return b;
+    }));
+  }
+  renderAccents();
+  if (document.documentElement.dataset.skin === 'arcade') $('accentRow').hidden = true;
+  let eggTaps = 0, eggTimer = null;
+  document.querySelector('.hero-title')?.addEventListener('click', () => {
+    eggTaps++; clearTimeout(eggTimer); eggTimer = setTimeout(() => { eggTaps = 0; }, 2500);
+    if (eggTaps < 7) return;
+    eggTaps = 0;
+    const toArcade = document.documentElement.dataset.skin !== 'arcade';
+    lsSet('klirr-skin', toArcade ? 'arcade' : 'clean');
+    window.Klirr?.note(toArcade ? 'Arcade-Modus freigeschaltet' : 'Zurück zum Standard');
+    try { window.KlirrArcade?.sfx('win'); } catch {}
+    setTimeout(() => location.reload(), 900);
   });
   // Bereits installiert? Dann keinen Installationshinweis zeigen.
   const scan = $('scanSwitch');

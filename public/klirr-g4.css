@@ -35,7 +35,7 @@
   --sep: rgba(251, 230, 160, 0.16); --fill: rgba(251, 230, 160, 0.12);
 }
 /* Heller Modus (Vorschlag): Grund Naples, Schrift Slate. Grenadine trägt auf Naples keine Schrift (2,1:1). */
-@media (prefers-color-scheme: klirr-light) {
+@media (prefers-color-scheme: light) {
   :root {
     --night: var(--g-naples); --night-deep: var(--g-naples); --bg: var(--g-naples);
     --cell: #efd994; --cell2: #e3cd8a;   /* Naples + 6 % / 12 % Slate */
@@ -78,16 +78,16 @@ body { color: var(--label); font-family: var(--g-loud); font-weight: 450; letter
 .seg button[aria-pressed="true"] { background: var(--accent-fill) !important; color: var(--accent-ink) !important; box-shadow: none !important; }
 input, select, textarea, button { font-family: inherit; }
 .switch:checked { background: var(--g-grenadine); }
-@media (prefers-color-scheme: klirr-light) { .switch:checked { background: var(--g-slate); } }
+@media (prefers-color-scheme: light) { .switch:checked { background: var(--g-slate); } }
 .back-link { color: var(--label); font-weight: 600; }
 .glass { background: rgba(36, 62, 53, 0.86) !important; border-color: rgba(251, 230, 160, 0.14) !important; }
-@media (prefers-color-scheme: klirr-light) { .glass { background: rgba(239, 217, 148, 0.92) !important; border-color: rgba(17, 47, 44, 0.12) !important; } }
+@media (prefers-color-scheme: light) { .glass { background: rgba(239, 217, 148, 0.92) !important; border-color: rgba(17, 47, 44, 0.12) !important; } }
 :focus-visible { outline: 3px solid var(--focus) !important; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 
 /* Hinweise und Rückgängig-Leiste (klirr.js) in G4 */
 .kl-note, .kl-undo { background: rgba(36, 62, 53, 0.95) !important; color: var(--g-naples) !important; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important; font-family: var(--g-loud) !important; }
-@media (prefers-color-scheme: klirr-light) { .kl-note, .kl-undo { background: rgba(17, 47, 44, 0.95) !important; color: var(--g-naples) !important; } }
+@media (prefers-color-scheme: light) { .kl-note, .kl-undo { background: rgba(17, 47, 44, 0.95) !important; color: var(--g-naples) !important; } }
 .kl-undo button { color: var(--g-slate) !important; background: var(--g-grenadine) !important; }
 
 /* ---------- Spielfarben (G4, wieder geöffnet wegen Bedienbarkeit – siehe ROUND-2-CONTEXT.md) ----------
@@ -97,7 +97,7 @@ input, select, textarea, button { font-family: inherit; }
 :root { --ok: #c7d14f; --bad: #f58e84; }       /* Light Green Yellow / Coral Red */
 [style*="--c:"] { color: var(--g-slate) !important; }
 [style*="--c:"] .meta, [style*="--c:"] small { color: var(--g-slate) !important; opacity: 1 !important; }
-@media (prefers-color-scheme: klirr-light) { [style*="--c:"] { box-shadow: inset 0 0 0 1.5px rgba(17, 47, 44, 0.22) !important; } }
+@media (prefers-color-scheme: light) { [style*="--c:"] { box-shadow: inset 0 0 0 1.5px rgba(17, 47, 44, 0.22) !important; } }
 
 /* Richtig / Falsch */
 .judge .yes, .judge .right, .guess .yes { background: var(--ok) !important; color: var(--g-slate) !important; box-shadow: none !important; }
@@ -110,13 +110,13 @@ input, select, textarea, button { font-family: inherit; }
 .wt.done.won { background: var(--cell) !important; color: var(--label) !important; box-shadow: inset 0 -7px 0 var(--p) !important; }
 .wt.done.won::before { font-family: var(--g-person); font-style: italic; text-transform: none; color: var(--label); opacity: 1 !important; }
 .wh { background: transparent !important; color: var(--k) !important; font-family: var(--g-loud) !important; font-weight: 900 !important; text-transform: uppercase; letter-spacing: -0.02em; }
-@media (prefers-color-scheme: klirr-light) {
+@media (prefers-color-scheme: light) {
   .wt:not(.done) { box-shadow: inset 0 0 0 1.5px rgba(17, 47, 44, 0.22) !important; }
   .wh { color: var(--g-slate) !important; }
 }
 .qv { background: color-mix(in srgb, var(--k) 38%, var(--g-slate)) !important; color: var(--g-naples) !important; }
 .qv .cat { background: var(--k) !important; color: var(--g-slate) !important; }
-@media (prefers-color-scheme: klirr-light) { .qv { background: color-mix(in srgb, var(--k) 45%, var(--g-naples)) !important; color: var(--g-slate) !important; } }
+@media (prefers-color-scheme: light) { .qv { background: color-mix(in srgb, var(--k) 45%, var(--g-naples)) !important; color: var(--g-slate) !important; } }
 .qv .buzz button, .qv .who button { color: var(--g-slate) !important; font-family: var(--g-person) !important; font-style: italic; font-weight: 600 !important; font-size: 1.5rem !important; box-shadow: none !important; }
 .qv .main { background: var(--accent-fill) !important; color: var(--accent-ink) !important; }
 .qv .soft { background: var(--fill) !important; color: inherit !important; }
@@ -126,14 +126,14 @@ input, select, textarea, button { font-family: inherit; }
 .sc small { font-family: var(--g-person); font-style: italic; font-weight: 600; font-size: 1.05rem !important; }
 .sc b { font-family: var(--g-loud) !important; font-weight: 900 !important; }
 .sc.pick, .dp.now { outline: 3px solid var(--g-naples); outline-offset: 2px; transform: translateY(-3px); }
-@media (prefers-color-scheme: klirr-light) { .sc.pick, .dp.now { outline-color: var(--g-slate); } }
+@media (prefers-color-scheme: light) { .sc.pick, .dp.now { outline-color: var(--g-slate); } }
 .sc.pick::after { display: none !important; }
 
 /* Teams und Namens-Chips in ihrer Farbe, Namen kursiv */
 .team { background: color-mix(in srgb, var(--c) 30%, var(--g-slate)) !important; color: var(--g-naples) !important; box-shadow: none !important; }
 .team b { color: var(--g-naples) !important; }
 .team .who span { background: var(--c); color: var(--g-slate) !important; font-family: var(--g-person); font-style: italic; font-weight: 600; }
-@media (prefers-color-scheme: klirr-light) { .team { background: color-mix(in srgb, var(--c) 45%, var(--g-naples)) !important; color: var(--g-slate) !important; } .team b { color: var(--g-slate) !important; } }
+@media (prefers-color-scheme: light) { .team { background: color-mix(in srgb, var(--c) 45%, var(--g-naples)) !important; color: var(--g-slate) !important; } .team b { color: var(--g-slate) !important; } }
 .rchip { color: var(--g-slate) !important; font-family: var(--g-person); font-style: italic; font-weight: 600; }
 .rchip .ini { background: rgba(17, 47, 44, 0.16) !important; color: var(--g-slate) !important; font-family: var(--g-loud); font-style: normal; }
 .turnbox { color: var(--g-slate) !important; box-shadow: none !important; }
@@ -141,11 +141,11 @@ input, select, textarea, button { font-family: inherit; }
 
 /* Imposter: geheime Karte – bewusst gleich für alle Rollen, sonst verrät die Farbe die Rolle */
 .card { background: var(--g-grenadine) !important; color: var(--g-slate) !important; box-shadow: none !important; }
-@media (prefers-color-scheme: klirr-light) { .card { background: var(--g-slate) !important; color: var(--g-naples) !important; } }
+@media (prefers-color-scheme: light) { .card { background: var(--g-slate) !important; color: var(--g-naples) !important; } }
 
 /* TV: Verbinden */
 .join button { background: var(--accent-fill) !important; color: var(--accent-ink) !important; }
-@media (prefers-color-scheme: klirr-light) { .turn b { color: var(--g-slate); } }
+@media (prefers-color-scheme: light) { .turn b { color: var(--g-slate); } }
 
 /* Zeig’s!: Punktetafel liegt auf der Fläche – Schrift bleibt G4, die Teamfarbe zeigt der Punkt und der Balken */
 .board .t { color: var(--label) !important; }
@@ -156,7 +156,7 @@ input, select, textarea, button { font-family: inherit; }
 .p .row-main { color: var(--g-slate) !important; }
 .bar, .p, .turn, .board .t { box-shadow: none !important; }
 .qv .stepper2 button { background: rgba(17, 47, 44, 0.22) !important; color: inherit !important; }
-@media (prefers-color-scheme: klirr-light) { .qv .stepper2 button { background: rgba(17, 47, 44, 0.12) !important; } }
+@media (prefers-color-scheme: light) { .qv .stepper2 button { background: rgba(17, 47, 44, 0.12) !important; } }
 
 /* Kontrastprüfung (alle Seiten, hell und dunkel): letzte Lücken */
 /* Quizwand-Finale: Einsatz-Knöpfe auf Spielerfarben mit Slate-Schrift */
@@ -166,7 +166,7 @@ input, select, textarea, button { font-family: inherit; }
 .bet .ctl button[aria-pressed="true"].n { background: var(--bad) !important; box-shadow: 0 0 0 2px var(--g-slate) !important; }
 /* Quizwand: Antwortfeld */
 .qv-a small { opacity: 1 !important; }
-@media (prefers-color-scheme: klirr-light) { .qv-a { background: rgba(251, 230, 160, 0.5) !important; } }
+@media (prefers-color-scheme: light) { .qv-a { background: rgba(251, 230, 160, 0.5) !important; } }
 /* Imposter: Tipp auf der Grenadine-Karte */
 .card .tip { background: rgba(251, 230, 160, 0.55) !important; color: var(--g-slate) !important; }
 /* Konferenztrinken: Rot/Grün als Schrift */
@@ -176,9 +176,9 @@ input, select, textarea, button { font-family: inherit; }
 /* Knopfleiste unten (Dümmste, Quizwand, Imposter, Zeig’s): Grund statt altem Nachtblau */
 .cta-bar { background: linear-gradient(rgba(17, 47, 44, 0), var(--g-slate) 32%) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .cta-bar .btn.ghost { background: var(--cell) !important; color: var(--label) !important; border: 0 !important; }
-@media (prefers-color-scheme: klirr-light) { .cta-bar { background: linear-gradient(rgba(251, 230, 160, 0), var(--g-naples) 32%) !important; } }
+@media (prefers-color-scheme: light) { .cta-bar { background: linear-gradient(rgba(251, 230, 160, 0), var(--g-naples) 32%) !important; } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .glass, .nowplaying, .cta-bar, .tabbar, .kl-undo, .sheet { background: var(--g-slate) !important; } }
-@media (prefers-color-scheme: klirr-light) and (prefers-reduced-transparency: reduce), (prefers-color-scheme: klirr-light) and (prefers-contrast: more) { .glass, .nowplaying, .cta-bar, .tabbar, .sheet { background: var(--g-naples) !important; } }
+@media (prefers-color-scheme: light) and (prefers-reduced-transparency: reduce), (prefers-color-scheme: light) and (prefers-contrast: more) { .glass, .nowplaying, .cta-bar, .tabbar, .sheet { background: var(--g-naples) !important; } }
 /* „Alle spielen einzeln“: neutrale Fläche statt Mischton aus Akzentfarbe */
 .team[style*="var(--accent)"] { background: var(--cell2) !important; box-shadow: none !important; }
 .team[style*="var(--accent)"] > b { color: var(--label) !important; }

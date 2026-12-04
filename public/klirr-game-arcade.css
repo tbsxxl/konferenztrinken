@@ -1,0 +1,352 @@
+/* Klirr Arcade-Skin für Wizard, Flip 7, Tic Tac Toe (nur im Arcade-Modus geladen, siehe Skin-Lader im <head>).
+   Enthält den G4-Unterbau und den Arcade-Block. */
+/* ---------- Klirr G4 (ROUND-2-CONTEXT.md): Wada-Kombination 166, Overused Grotesk ----------
+   Für die übernommenen Apps (Wizard, Flip 7, Tic Tac Toe). Funktionale Farben bleiben:
+   Kartenfarben (Wizard), Bust/Spielerfarben (Flip 7), X/O und Vereinswappen (Tic Tac Toe). */
+@font-face { font-family: "Overused Grotesk"; src: url(/fonts/overused-grotesk-vf.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+:root[data-theme="dark"] {
+  --bg: #112f2c !important; --surface: #243e35 !important; --surface-2: #32493c !important; --fill: rgba(251, 230, 160, 0.12) !important; --fill-2: rgba(251, 230, 160, 0.18) !important; --fill-strong: rgba(251, 230, 160, 0.2) !important;
+  --ink: #fbe6a0 !important; --ink-2: rgba(251, 230, 160, 0.74) !important; --ink-3: rgba(251, 230, 160, 0.68) !important;
+  --label: #fbe6a0 !important; --label-2: rgba(251, 230, 160, 0.74) !important; --label-3: rgba(251, 230, 160, 0.68) !important;
+  --line: rgba(251, 230, 160, 0.14) !important; --line-strong: rgba(251, 230, 160, 0.26) !important; --separator: rgba(251, 230, 160, 0.16) !important;
+  --primary: #fbe6a0 !important; --primary-bg: #fbe6a0 !important; --primary-ink: #112f2c !important; --primary-soft: rgba(251, 230, 160, 0.14) !important;
+  --sheet-bg: rgba(36, 62, 53, 0.96) !important; --glass: rgba(36, 62, 53, 0.86) !important; --glass-strong: rgba(36, 62, 53, 0.94) !important; --glass-bg: rgba(36, 62, 53, 0.86) !important;
+  --klirr-tint: #fbe6a0 !important;
+}
+:root:not([data-theme="dark"]) {
+  --bg: #fbe6a0 !important; --surface: #efd994 !important; --surface-2: #e3cd8a !important; --fill: rgba(17, 47, 44, 0.1) !important; --fill-2: rgba(17, 47, 44, 0.16) !important; --fill-strong: rgba(17, 47, 44, 0.18) !important;
+  --ink: #112f2c !important; --ink-2: rgba(17, 47, 44, 0.78) !important; --ink-3: rgba(17, 47, 44, 0.74) !important;
+  --label: #112f2c !important; --label-2: rgba(17, 47, 44, 0.78) !important; --label-3: rgba(17, 47, 44, 0.74) !important;
+  --line: rgba(17, 47, 44, 0.14) !important; --line-strong: rgba(17, 47, 44, 0.26) !important; --separator: rgba(17, 47, 44, 0.16) !important;
+  --primary: #112f2c !important; --primary-bg: #112f2c !important; --primary-ink: #fbe6a0 !important; --primary-soft: rgba(17, 47, 44, 0.12) !important;
+  --sheet-bg: rgba(239, 217, 148, 0.97) !important; --glass: rgba(239, 217, 148, 0.9) !important; --glass-strong: rgba(239, 217, 148, 0.96) !important; --glass-bg: rgba(239, 217, 148, 0.9) !important;
+  --klirr-tint: #112f2c !important;
+}
+:root { --font: "Overused Grotesk", system-ui, sans-serif !important; --font-display: "Overused Grotesk", system-ui, sans-serif !important; --font-round: "Overused Grotesk", system-ui, sans-serif !important; --font-rounded: "Overused Grotesk", system-ui, sans-serif !important; }
+html, body, html[data-theme] body, :root[data-theme="dark"] body.ios, :root:not([data-theme="dark"]) body.ios { background: var(--bg) !important; }
+body { font-family: "Overused Grotesk", system-ui, sans-serif; }
+/* Laute Momente: Seitentitel in schweren Versalien */
+.topbar h1, .header h1, .title h1, h1.title, .app-title, header h1 { font-family: "Overused Grotesk", system-ui, sans-serif !important; font-weight: 900 !important; text-transform: uppercase; letter-spacing: -0.035em !important; line-height: 0.86 !important; }
+.klirr-back { color: var(--klirr-tint) !important; font-weight: 600; }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root[data-theme="dark"] :is(.glass, .toolbar, .bottombar__row, .toast, .sheet) { background: #243e35 !important; }
+  :root:not([data-theme="dark"]) :is(.glass, .toolbar, .bottombar__row, .toast, .sheet) { background: #efd994 !important; }
+}
+
+/* G4: Schrift auf Akzentflächen folgt der Akzentschrift (Flip 7 setzte fest Weiß) */
+.toast__btn, .modCard--x2[aria-pressed="true"], .badge--primary, .numCard.is-picked::after { color: var(--primary-ink) !important; }
+.dealerBtn[aria-pressed="true"] { background: var(--primary-bg) !important; color: var(--primary-ink) !important; border-color: transparent !important; }
+:root[data-theme="dark"] .seg button[aria-checked="true"], :root[data-theme="dark"] .tabs button[aria-selected="true"] { background: var(--primary-bg) !important; color: var(--primary-ink) !important; }
+/* Tic Tac Toe: X-Rot und Grün lesbar halten (funktionale Farben, nur aufgehellt bzw. abgedunkelt) */
+:root[data-theme="dark"] { --red: #f58e84 !important; }
+:root:not([data-theme="dark"]) { --red: #a72144 !important; --green: #1a7444 !important; --tint: #112f2c !important; }
+:root[data-theme="dark"] { --tint: #fbe6a0 !important; }
+.back-link, :root:not([data-theme="dark"]) .back-link { color: var(--klirr-tint) !important; }
+
+/* Tic Tac Toe „Spieler nennen“: Hinweis, Link und gesperrter Knopf in G4 statt Apple-Orange/-Blau */
+.modal-feedback.is-warn { color: var(--label) !important; box-shadow: inset 4px 0 0 #f99d1b; }
+.modal-tm-link, .legal__section a { color: var(--tint) !important; text-decoration: underline; text-underline-offset: 3px; }
+.alert__btn--bold { background: var(--tint) !important; color: var(--bg, #112f2c) !important; }
+:root[data-theme="dark"] .alert__btn--bold { color: #112f2c !important; }
+:root:not([data-theme="dark"]) .alert__btn--bold { color: #fbe6a0 !important; }
+#modalConfirm:disabled { opacity: 1 !important; background: color-mix(in srgb, var(--label) 12%, transparent) !important; color: color-mix(in srgb, var(--label) 55%, transparent) !important; box-shadow: none !important; }
+
+/* ---------- Klirr Arcade (ROUND-2-CONTEXT.md, „Arcade“, Vorschau 2) – für Wizard, Flip 7, Tic Tac Toe ----------
+   Nachthimmel des Automatenbildschirms als Grund, dunkle Tafeln, dicke schräge Titel, gelbe Hauptknöpfe.
+   Gleich in Hell- und Dunkelmodus. Funktionale Farben bleiben: Kartenfarben (Wizard), Spielerfarben/Bust
+   (Flip 7), X/O und Wappen (Tic Tac Toe). */
+@font-face { font-family: "Departure Mono"; src: url(/fonts/departure-mono.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Klirr Black"; src: url(/fonts/overused-grotesk-900.woff2) format("woff2"); font-weight: 900; font-display: swap; }
+:root[data-theme="dark"], :root:not([data-theme="dark"]) {
+  --bg: #12354e !important; --surface: #0b1d47 !important; --surface-2: #13285e !important;
+  --fill: rgba(255, 255, 255, 0.12) !important; --fill-2: rgba(255, 255, 255, 0.18) !important; --fill-strong: rgba(255, 255, 255, 0.2) !important;
+  --ink: #ffffff !important; --ink-2: rgba(255, 255, 255, 0.82) !important; --ink-3: rgba(255, 255, 255, 0.7) !important;
+  --label: #ffffff !important; --label-2: rgba(255, 255, 255, 0.82) !important; --label-3: rgba(255, 255, 255, 0.7) !important;
+  --line: rgba(255, 255, 255, 0.18) !important; --line-strong: rgba(255, 255, 255, 0.3) !important; --separator: rgba(255, 255, 255, 0.16) !important;
+  --primary: #fff200 !important; --primary-bg: #fff200 !important; --primary-ink: #051230 !important; --primary-soft: rgba(255, 242, 0, 0.16) !important;
+  --sheet-bg: #0b1d47 !important; --glass: #0b1d47 !important; --glass-strong: #0b1d47 !important; --glass-bg: #0b1d47 !important;
+  --klirr-tint: #fff200 !important; --tint: #fff200 !important;
+  --red: #f58e84 !important; --green: #87c540 !important;
+  --font: "Overused Grotesk", system-ui, sans-serif !important; --font-display: "Overused Grotesk", system-ui, sans-serif !important;
+  --font-round: "Overused Grotesk", system-ui, sans-serif !important; --font-rounded: "Overused Grotesk", system-ui, sans-serif !important;
+  color-scheme: dark;
+}
+html, body, html[data-theme] body, :root body.ios { background: #12354e !important; color: #fff; }
+body { font-family: "Overused Grotesk", system-ui, sans-serif; font-weight: 600; }
+body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px); }
+body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; pointer-events: none;
+  background: repeating-linear-gradient(90deg, #87c540 0 10px, transparent 10px 18px, #006eb8 18px 28px, transparent 28px 36px, #f37f94 36px 46px, transparent 46px 54px) top / 100% 4px no-repeat; }
+.topbar h1, .header h1, .title h1, h1.title, .app-title, header h1 { font-family: "Klirr Black", "Overused Grotesk", system-ui, sans-serif !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase;
+  letter-spacing: 0.01em !important; line-height: 1 !important; color: #fff200 !important;
+  -webkit-text-stroke: 5px #051230; paint-order: stroke fill; filter: drop-shadow(2px 2px 0 #051230); }
+.klirr-back, .back-link { color: #fff200 !important; font-family: "Departure Mono", ui-monospace, monospace !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.1em; }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { body::after { display: none; } }
+:root .alert__btn--bold, :root[data-theme="dark"] .alert__btn--bold, :root:not([data-theme="dark"]) .alert__btn--bold { background: #fff200 !important; color: #051230 !important; }
+
+:root[data-scanlines="off"] body::after { display: none !important; }
+
+/* ---------- Arcade-Bauteile für Wizard und Flip 7 (Tic Tac Toe teilt .btn) ---------- */
+:root { --a-ink: #051230; --a-panel: #0b1d47; --a-yellow: #fff200; --a-black: "Klirr Black", "Overused Grotesk", system-ui, sans-serif; --a-mono: "Departure Mono", ui-monospace, monospace; }
+@font-face { font-family: "Klirr Black"; src: url(/fonts/overused-grotesk-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+
+/* Tafeln */
+.card, .panel, .roundCard, .endCard, .sheet, .modal { background: var(--a-panel) !important; border: 0 !important; border-radius: 12px !important;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink), 5px 6px 0 6px rgba(5, 18, 48, 0.45) !important; }
+.panel__title, .card__head h2, .card__head h3, .roundCard__title, .menuSec h3, .sheet__head h2 {
+  font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; letter-spacing: 0.01em !important; color: var(--a-yellow) !important; }
+
+/* Knöpfe */
+.btn, .iconBtn, .dealerBtn { border: 0 !important; border-radius: 12px !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; }
+.btn:not(.btn--primary):not(.btn-primary) { background: #fff !important; color: var(--a-ink) !important; }
+.btn { font-family: var(--a-black) !important; font-weight: 800 !important; text-transform: uppercase; letter-spacing: 0.01em; }
+.btn--primary, .btn-primary { background: linear-gradient(180deg, #fffbb0, var(--a-yellow)) !important; color: var(--a-ink) !important; font-weight: 900 !important; font-style: oblique 12deg; }
+.btn:active:not(:disabled), .iconBtn:active { transform: translate(2px, 3px) !important; box-shadow: 0 0 0 3px var(--a-ink), 1px 1px 0 var(--a-ink) !important; }
+.btn:disabled { opacity: 0.5 !important; }
+.iconBtn { background: linear-gradient(180deg, #fff, #78cdd0) !important; color: var(--a-ink) !important; }
+.iconBtn svg { stroke: var(--a-ink) !important; }
+
+/* Umschalter */
+.seg, .segmented, .tabs { background: rgba(0, 0, 0, 0.35) !important; border-radius: 8px !important; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18) !important; }
+.seg button, .segmented button, .tabs button { border-radius: 8px !important; font-family: var(--a-black) !important; font-weight: 800 !important; text-transform: uppercase; }
+.seg button[aria-checked="true"], .segmented button[aria-checked="true"], .segmented button[aria-pressed="true"], .segmented button.is-active, .tabs button[aria-selected="true"] {
+  background: var(--a-yellow) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px var(--a-ink) !important; }
+
+/* Flip 7: Spielerkarten im Farbrahmen */
+.player__btn { border-radius: 8px !important;
+  background: radial-gradient(90% 80% at 50% 25%, color-mix(in srgb, var(--c) 70%, #fff), color-mix(in srgb, var(--c) 70%, var(--a-ink)) 90%) !important;
+  box-shadow: inset 0 0 0 4px var(--c), 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; }
+.player.is-leader .player__btn { box-shadow: inset 0 0 0 4px var(--c), 0 0 0 3px var(--a-ink), 0 0 0 7px var(--a-yellow), 4px 5px 0 7px var(--a-ink) !important; }
+.player__name, .pCard__name { font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; color: #fff !important;
+  -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; letter-spacing: 0.01em !important; }
+.board__score, .player__total b, .player__total strong, .roundCard__num, .pCard__pts { font-family: var(--a-mono) !important; font-weight: 400 !important; }
+.player__rank { border-radius: 4px !important; background: var(--a-ink) !important; color: #fff !important; }
+.player.is-leader .player__rank { background: var(--a-yellow) !important; color: var(--a-ink) !important; }
+.player__btn .btn, .quickBust { background: #fff !important; color: var(--a-ink) !important; }
+.seat { border-radius: 8px !important; box-shadow: 0 0 0 2px var(--a-ink) !important; }
+.bottombar__row { background: var(--a-panel) !important; border: 0 !important; border-radius: 12px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+.toast { background: var(--a-panel) !important; border-radius: 12px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+
+/* Wizard: Spielerkarten */
+.pCard { background: var(--a-panel) !important; border: 0 !important; border-radius: 8px !important; box-shadow: 0 0 0 3px var(--a-ink), inset 0 0 0 2px rgba(255, 255, 255, 0.22) !important; }
+.pCard--turn { box-shadow: 0 0 0 3px var(--a-ink), 0 0 0 7px var(--a-yellow), inset 0 0 0 2px rgba(255, 255, 255, 0.22) !important; }
+.tag--turn { background: var(--a-yellow) !important; color: var(--a-ink) !important; border-radius: 4px !important; text-transform: uppercase; font-family: var(--a-mono) !important; }
+.roundCard__hand { border-radius: 8px !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; }
+.chip, .tag { border-radius: 4px !important; }
+.pCard__name .tag, .player__name .tag, .pCard__name .chip { -webkit-text-stroke: 0 !important; font-style: normal !important; color: var(--a-ink) !important; vertical-align: middle; }
+.pCard__name .tag:not(.tag--turn) { background: #fff !important; }
+/* Flip 7: Namen nicht anschneiden (Umriss und Schräglage brauchen etwas Luft) */
+.player__name { padding: 3px 8px 3px 3px !important; margin: -3px -8px -3px -3px !important; }
+.player__btn .player__total, .player__btn small, .player__foot { color: var(--on) !important; }
+/* Flip 7: Bust-Knopf auf den Spielerkarten im Arcade-Stil */
+.quickBust, .player__btn .btn { border-radius: 8px !important; background: #fff !important; color: #051230 !important; box-shadow: 0 0 0 3px #051230, 3px 4px 0 #051230 !important; font-family: "Klirr Black", "Overused Grotesk", system-ui, sans-serif !important; font-weight: 900 !important; text-transform: uppercase; font-style: oblique 12deg; }
+
+/* ---------- Tic Tac Toe im Arcade-Stil ---------- */
+.team-logo { border-radius: 8px !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; }
+.team-logo span { font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.02em; text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
+.team-fallback { font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; }
+.cell { border-radius: 8px !important; background: var(--a-panel) !important; box-shadow: 0 0 0 3px var(--a-ink), inset 0 0 0 2px rgba(255, 255, 255, 0.2) !important; }
+.cell-content:not(.player-x):not(.player-o) { font-family: var(--a-black) !important; font-weight: 900 !important; color: var(--a-yellow) !important; opacity: 1 !important;
+  -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; font-style: oblique 12deg; }
+.cell:has(.player-x) { background: radial-gradient(90% 90% at 50% 25%, #ff8a8f, #b3122a) !important; box-shadow: 0 0 0 3px var(--a-ink), inset 0 0 0 3px #ff4040 !important; }
+.cell:has(.player-o) { background: radial-gradient(90% 90% at 50% 25%, #8fbcff, #1f4fb8) !important; box-shadow: 0 0 0 3px var(--a-ink), inset 0 0 0 3px #3b8cff !important; }
+.cell-content.player-x, .cell-content.player-o { font-family: var(--a-black) !important; font-weight: 900 !important; color: #fff !important; -webkit-text-stroke: 6px var(--a-ink); paint-order: stroke fill; }
+.corner-cell { color: var(--a-yellow) !important; font-family: var(--a-black) !important; }
+.turn-pill { border-radius: 8px !important; font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase;
+  background: #fff !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; }
+.turn-pill.is-x { background: linear-gradient(180deg, #ff9a9a, #ff4040) !important; }
+.turn-pill.is-o { background: linear-gradient(180deg, #a8ccff, #3b8cff) !important; }
+.turn-pill::before { background: var(--a-ink) !important; border-radius: 4px !important; animation: kl-blink 1s steps(1) infinite; }
+@keyframes kl-blink { 50% { opacity: 0; } }
+.scoreboard { border-radius: 12px !important; background: var(--a-panel) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+.scoreboard__score { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow) !important; }
+.scoreboard__mark { border-radius: 8px !important; font-family: var(--a-black) !important; box-shadow: 0 0 0 2px var(--a-ink) !important; }
+.group__header { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow) !important; letter-spacing: 0.1em; }
+.group__body { background: var(--a-panel) !important; border-radius: 12px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; margin: 0 6px; }
+.toolbar { border-radius: 12px !important; background: var(--a-panel) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; border: 0 !important; }
+.toolbar__btn span { font-family: var(--a-black) !important; font-weight: 800 !important; text-transform: uppercase; font-size: 0.72rem; }
+.toolbar__btn--tint { color: var(--a-yellow) !important; }
+@media (prefers-reduced-motion: reduce) { .turn-pill::before { animation: none; } }
+
+/* Flip 7 Einrichtung: Spielerzeilen, Felder */
+.seat { border-radius: 8px !important; background: radial-gradient(120% 160% at 15% 20%, color-mix(in srgb, var(--c) 65%, #fff), var(--c) 70%) !important;
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--c) 70%, #000), 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; color: var(--on) !important; }
+.seat__name { font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; font-size: 1.15rem !important;
+  color: #fff !important; -webkit-text-stroke: 4px var(--a-ink); paint-order: stroke fill; padding: 2px 6px 2px 2px; }
+.seat__no { width: 24px !important; height: 24px; display: grid; place-items: center; border-radius: 4px; background: var(--a-ink); color: #fff !important; font-family: var(--a-mono) !important; font-weight: 400 !important; opacity: 1 !important; }
+.seat__x { border-radius: 8px !important; background: #fff !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px var(--a-ink) !important; }
+.seat .dealerTag, .dealerTag { border-radius: 4px !important; background: var(--a-yellow) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px var(--a-ink) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
+.addRow input, .targetInput, .directInput, .menuPlayers input { border-radius: 8px !important; border: 0 !important; background: #000 !important; color: #fff !important;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.3) !important; font-family: var(--a-mono) !important; }
+.addRow input::placeholder, .menuPlayers input::placeholder { color: rgba(255, 255, 255, 0.7) !important; }
+.addRow input { font-size: 16px !important; letter-spacing: -0.02em; padding-left: 12px !important; padding-right: 8px !important; }
+
+/* Flip 7: Führungs-Tafel */
+.board { border-radius: 12px !important; background: radial-gradient(120% 140% at 15% 15%, color-mix(in srgb, var(--c) 60%, #fff), color-mix(in srgb, var(--c) 65%, var(--a-ink)) 90%) !important;
+  box-shadow: inset 0 0 0 4px var(--c), 0 0 0 3px var(--a-ink), 0 0 0 7px var(--a-yellow), 4px 5px 0 7px var(--a-ink) !important; margin: 10px 6px 18px; }
+.board.is-tie { background: var(--a-panel) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+.board__crown { border-radius: 8px !important; background: var(--a-yellow) !important; color: var(--a-ink) !important; fill: #fff !important; box-shadow: 0 0 0 3px var(--a-ink) !important; }
+.board__label { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow) !important; opacity: 1 !important; text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
+.board__name { font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; color: #fff !important; -webkit-text-stroke: 5px var(--a-ink); paint-order: stroke fill; }
+.board__score { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow) !important; text-shadow: 3px 3px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
+.board__meta, .board__left { color: #fff !important; font-family: var(--a-mono) !important; font-weight: 400 !important; text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
+.board__gap { border-radius: 4px !important; background: #000 !important; text-shadow: none !important; }
+.board__chev { border-radius: 8px !important; background: #fff !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px var(--a-ink); }
+.peek { border-radius: 4px !important; background: #000 !important; font-family: var(--a-mono) !important; font-weight: 400 !important; box-shadow: 0 0 0 2px var(--a-ink); }
+.peek b { border-radius: 4px !important; box-shadow: 0 0 0 1.5px #fff !important; background: var(--c) !important; color: var(--a-ink) !important; }
+.peek i { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow); }
+.board__list { border-radius: 8px !important; }
+.rank { border-radius: 8px !important; }
+.rank__place { border-radius: 4px !important; }
+.rank__name { font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; }
+/* Spielerkarten: Fortschrittsbalken als gelbe Energieleiste, Zahl lesbar */
+.player__bar, .player__progress, .player__btn [class*="bar"] { border-radius: 0 !important; background: #000 !important; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4); }
+.player__bar > *, .player__progress > *, .player__btn [class*="bar"] > * { border-radius: 0 !important; background: linear-gradient(var(--a-yellow), #f99d1b) !important; }
+.player__total b, .player__total strong, .player__total > :first-child { color: #fff !important; text-shadow: 2px 2px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
+
+/* Flip 7: Verlauf & Statistik als Punktetafel */
+.history summary span, .history summary { font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; color: var(--a-yellow) !important; }
+.history .chev { color: var(--a-yellow) !important; }
+.historyTable { font-family: var(--a-mono) !important; }
+.historyTable th, .historyTable td { font-family: var(--a-mono) !important; font-weight: 400 !important; border-bottom: 1px dashed rgba(255, 255, 255, 0.18) !important; }
+.historyTable thead th, .historyTable th[scope="row"] { background: var(--a-panel) !important; color: var(--a-yellow) !important; }
+.historyTable thead th .dot { border-radius: 4px !important; }
+.historyTable tfoot td, .historyTable tfoot th { background: #000 !important; color: #fff !important; }
+.historyTable tfoot th[scope="row"] { color: var(--a-yellow) !important; }
+.historyTable tfoot tr.sum td { color: var(--a-yellow) !important; font-size: 1.15rem !important; text-shadow: 0 0 8px rgba(255, 242, 0, 0.45); }
+.historyTable td.is-bust { color: #ff8a8f !important; }
+.historyTable small { color: rgba(255, 255, 255, 0.7) !important; }
+.tag { border-radius: 4px !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
+.legend { color: rgba(255, 255, 255, 0.85); font-family: var(--a-mono); font-size: 0.78rem; }
+
+/* Wizard Einrichtung */
+.card h2, .card > h2, .card__head h2 { font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; color: var(--a-yellow) !important; }
+.card__head h2 .muted { font-family: var(--a-mono) !important; font-style: normal; color: #fff !important; }
+.chipBtn { border-radius: 8px !important; border: 0 !important; background: #fff !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important;
+  font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; font-size: 0.8rem !important; }
+.setupPlayer { border-radius: 8px !important; background: #000 !important; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.2) !important; }
+.setupPlayer .seat { border-radius: 4px !important; background: var(--a-ink) !important; color: #fff !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
+.setupPlayer__name { font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; color: #fff !important; border-radius: 8px !important; }
+.setupPlayer .iconBtn, .setupPlayer .dealerBtn { box-shadow: 0 0 0 2px var(--a-ink), 2px 3px 0 var(--a-ink) !important; }
+.setupPlayer .dealerBtn:not([aria-pressed="true"]) { background: transparent !important; color: #fff !important; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35) !important; }
+.iconBtn:disabled { opacity: 0.35 !important; box-shadow: none !important; }
+.stepper { border-radius: 8px !important; background: #000 !important; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.2) !important; }
+.stepper output, .stepper span { font-family: var(--a-mono) !important; font-weight: 400 !important; color: var(--a-yellow) !important; }
+
+/* Wizard Spiel: Phasen-Tabs, Ansage-Zahlen, gesperrter Hauptknopf */
+.segmented button[aria-selected="true"] { background: var(--a-yellow) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 2px var(--a-ink) !important; }
+.segmented--phase { background: #000 !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+.pCard .chip { border-radius: 8px !important; border: 0 !important; background: #000 !important; color: #fff !important; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.3) !important;
+  font-family: var(--a-mono) !important; font-weight: 400 !important; font-size: 1.15rem !important; }
+.pCard .chip[aria-checked="true"] { background: linear-gradient(180deg, #fffbb0, var(--a-yellow)) !important; color: var(--a-ink) !important; box-shadow: 0 0 0 3px var(--a-ink), 3px 4px 0 var(--a-ink) !important; }
+.pCard__meta, .pCard__bid { font-family: var(--a-mono) !important; font-weight: 400 !important; color: rgba(255, 255, 255, 0.85) !important; }
+.btn--primary:disabled, .btn-primary:disabled { opacity: 1 !important; background: #000 !important; color: rgba(255, 255, 255, 0.75) !important; font-style: normal;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.3) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; letter-spacing: 0.04em; }
+
+/* Tic Tac Toe: „Spieler nennen“ und andere Blätter */
+.modal-card { border-radius: 12px 14px 0 0 !important; background: var(--a-panel) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+.modal-grabber { background: rgba(255, 255, 255, 0.5) !important; border-radius: 0 !important; }
+.sheet-nav__title { font-family: var(--a-black) !important; font-weight: 900 !important; font-style: oblique 12deg; text-transform: uppercase; color: var(--a-yellow) !important; }
+.sheet-nav__btn { font-family: var(--a-mono) !important; font-weight: 400 !important; text-transform: uppercase; color: #fff !important; }
+.sheet-nav__btn--bold { color: var(--a-yellow) !important; }
+.modal-team { font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; background: #000 !important; color: #fff !important; border-radius: 8px !important; padding: 6px 10px !important; box-shadow: 0 0 0 2px #fff; }
+.modal-vs { color: var(--a-yellow) !important; font-family: var(--a-black) !important; font-weight: 900 !important; }
+.modal-sub, .modal-hint { color: #fff !important; font-family: var(--a-mono) !important; }
+.modal-input { border-radius: 8px !important; background: #000 !important; color: #fff !important; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35) !important; font-family: var(--a-mono) !important; }
+.modal-input:focus { box-shadow: inset 0 0 0 2px var(--a-yellow) !important; }
+.player-suggestion { border-radius: 8px !important; }
+.player-suggestion strong { font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; color: #fff !important; }
+.modal-feedback { font-family: var(--a-mono) !important; }
+.modal-feedback.is-success, .modal-feedback.is-warn, .modal-feedback.is-error { border-radius: 8px !important; background: #000 !important; }
+.modal-feedback.is-success { color: #87c540 !important; box-shadow: inset 4px 0 0 #87c540 !important; }
+.modal-feedback.is-warn { color: #fff !important; box-shadow: inset 4px 0 0 var(--a-yellow) !important; }
+.modal-feedback.is-error { color: #ff8a8f !important; box-shadow: inset 4px 0 0 #ff4040 !important; }
+.modal-actions .btn:disabled, #modalConfirm:disabled { opacity: 1 !important; background: #000 !important; color: rgba(255, 255, 255, 0.6) !important; font-style: normal;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25) !important; font-family: var(--a-mono) !important; font-weight: 400 !important; }
+
+/* ================= Querformat (Handy quer) für Tic Tac Toe, Flip 7, Wizard ================= */
+@media (orientation: landscape) and (max-height: 540px) {
+  /* Tic Tac Toe: Spielfeld rechts so groß wie die Höhe erlaubt, Rest links */
+  main.layout { max-width: none !important; display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; align-items: start;
+    padding-left: calc(16px + env(safe-area-inset-left)) !important; padding-right: calc(16px + env(safe-area-inset-right)) !important; }
+  main.layout > .board-card { grid-column: 2; grid-row: 1 / span 6; --cell: calc((100svh - 40px) / 4.25); --logo: calc(var(--cell) * 0.55); margin: 0 !important; }
+  main.layout > :not(.board-card) { grid-column: 1; }
+  main.layout > .status-row { flex-wrap: wrap; gap: 10px; }
+  header.topbar { padding-top: 6px !important; padding-bottom: 4px !important; }
+  .large-title { font-size: 1.6rem !important; }
+  .toolbar { left: calc(16px + env(safe-area-inset-left)) !important; transform: none !important; width: min(380px, calc(100vw - 100svh - 40px)) !important; }
+  /* Flip 7 / Wizard: Kopf flach, Inhalt breiter */
+  .topbar { position: relative !important; }
+  #main, .view, main { max-width: none !important; }
+  #main:has(> .setup) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 18px; align-items: start; }
+  #main > .setup, #main > .board { grid-column: 1; }
+  #main > .players, #main > .history { grid-column: 2; grid-row: 1 / span 4; }
+  #main > .players { grid-template-columns: 1fr !important; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  main.layout { --cellL: calc((100svh - 30px) / 4.4); grid-template-columns: minmax(0, 1fr) calc(var(--cellL) * 4.3) !important; }
+  main.layout > .board-card { --cell: var(--cellL); width: 100% !important; margin-top: -112px !important; }
+  body:has(main.layout) header.topbar { padding-right: calc(var(--cellL, 80px) * 4.3 + 40px) !important; }
+  body:has(main.layout) { --cellL: calc((100svh - 30px) / 4.4); }
+  /* Wizard */
+  #setupView:not([hidden]) { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 18px; align-items: start; max-width: none !important; }
+  #setupView > .center { grid-column: 1 / -1; }
+  #gameView:not([hidden]) { display: grid !important; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 0 18px; align-items: start; max-width: none !important; }
+  #gameView > .banner, #gameView > .roundCard, #gameView > .segmented--phase { grid-column: 1; }
+  #gameView > .playerList { grid-column: 2; grid-row: 1 / span 4; grid-template-columns: 1fr !important; }
+}
+
+/* Wizard: Spielerkarten in Spielerfarbe wie überall */
+.pCard { background: radial-gradient(110% 140% at 15% 10%, color-mix(in srgb, var(--c, #3b8cff) 50%, #fff), color-mix(in srgb, var(--c, #3b8cff) 55%, var(--a-ink)) 85%) !important;
+  box-shadow: inset 0 0 0 4px var(--c, #3b8cff), 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; border-radius: 12px !important; }
+.pCard--turn { box-shadow: inset 0 0 0 4px var(--c, #3b8cff), 0 0 0 3px var(--a-ink), 0 0 0 7px var(--a-yellow), 4px 5px 0 7px var(--a-ink) !important; }
+.pCard__name { font-size: 1.5rem !important; }
+.pCard__name .crown { color: var(--a-yellow) !important; fill: var(--a-yellow) !important; }
+.pCard__meta { color: #fff !important; text-shadow: 1px 1px 0 var(--a-ink), -1px -1px 0 var(--a-ink), 1px -1px 0 var(--a-ink), -1px 1px 0 var(--a-ink); }
+.pCard__meta .good { color: #b4f03c !important; } .pCard__meta .bad { color: #ff9a9a !important; }
+.pCard .chip { background: rgba(5, 18, 48, 0.85) !important; }
+.pCard--done { filter: saturate(0.75); }
+/* Runden-Karte: Fortschritt als Energieleiste */
+.progress { border-radius: 0 !important; background: #000 !important; height: 10px !important; box-shadow: 0 0 0 1px rgba(255,255,255,0.4); }
+.progress > * { border-radius: 0 !important; background: linear-gradient(var(--a-yellow), #f99d1b) !important; }
+.roundCard__hand { box-shadow: 0 0 0 3px var(--a-ink), 4px 5px 0 var(--a-ink) !important; }
+.roundCard__num { font-family: var(--a-mono) !important; font-weight: 400 !important; }
+/* Hinweis unten (Rückgängig) lesbar */
+.toast { background: var(--a-panel) !important; color: #fff !important; border-radius: 12px !important; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a-ink) !important; }
+.toast__btn { background: linear-gradient(180deg, #fffbb0, var(--a-yellow)) !important; color: var(--a-ink) !important; border-radius: 8px !important; box-shadow: 0 0 0 2px var(--a-ink) !important;
+  font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; }
+/* Unslop-Politur: längere Hinweise ruhig in der Grundschrift */
+.modal-feedback, .modal-sub, .modal-hint, .legend, .hint { font-family: "Overused Grotesk", system-ui, sans-serif !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+
+/* Pixel-Symbole statt feiner Strich-Icons */
+#undoBtn > svg, #menuBtn > svg, #tableBtn > svg, #skipBtn > svg, #newRoundBtn > svg, #rulesBtn > svg { display: none !important; }
+#undoBtn::before, #menuBtn::before, #tableBtn::before, #skipBtn::before, #newRoundBtn::before, #rulesBtn::before {
+  display: block; font: 400 1.35rem/1 "Departure Mono", ui-monospace, monospace; color: currentColor; }
+#undoBtn::before { content: "←"; } #skipBtn::before { content: "→"; } #newRoundBtn::before { content: "+"; } 
+#tableBtn::before { content: "#"; }
+/* Menü: drei Pixelbalken */
+#menuBtn::before, #rulesBtn::before { content: ""; width: 18px; height: 3px; background: currentColor; box-shadow: 0 6px 0 currentColor, 0 -6px 0 currentColor; }
+.toolbar__btn::before { margin-bottom: 4px; }
+body::after { background: radial-gradient(140% 100% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.32) 100%), repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px) !important; }
+/* Tic Tac Toe Dialog: Titel mittig, Prüf-Schilder eckig */
+.sheet-nav { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important; }
+.sheet-nav__title { grid-column: 2; justify-self: center; text-align: center; }
+.sheet-nav__btn { font-size: 0.72rem !important; letter-spacing: 0.04em; justify-self: start; }
+.sheet-nav > :last-child.sheet-nav__btn { justify-self: end; }
+.match-summary { background: #000 !important; border-radius: 8px !important; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.2) !important; }
+.match-summary__title { font-family: var(--a-mono) !important; color: var(--a-yellow) !important; }
+.match-summary__team { border-radius: 4px !important; font-family: var(--a-black) !important; font-weight: 900 !important; text-transform: uppercase; font-size: 0.78rem !important; }
+.match-summary__team.is-match { background: #87c540 !important; color: #051230 !important; }
+.match-summary__team.is-miss { background: #ff4040 !important; color: #051230 !important; }
+.career-toggle { font-family: var(--a-mono) !important; color: var(--a-yellow) !important; }
+@media (orientation: landscape) and (max-height: 540px) {
+  /* Flip 7: Knopfleiste unter der linken Spalte, Spielerliste rechts bleibt frei */
+  .bottombar { right: 50% !important; }
+  .bottombar__row { margin: 0 !important; max-width: none !important; }
+}
+/* Tic Tac Toe: Namen unter X/O */
+.scoreboard__side { position: relative; cursor: pointer; }
+.ttt-name { position: absolute; left: 50%; top: calc(100% + 8px); translate: -50% 0; white-space: nowrap; max-width: 90px; overflow: hidden; text-overflow: ellipsis;
+  font: 400 0.68rem/1.3 "Departure Mono", ui-monospace, monospace; color: #fff; text-transform: uppercase; background: #000; padding: 1px 5px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(255,255,255,0.4); }
+.status-row { margin-bottom: 18px; }
+
+html body .pCard .pCard__meta, html body .pCard .pCard__bid { color: #fff !important; opacity: 1 !important; }

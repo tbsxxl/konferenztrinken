@@ -6,7 +6,7 @@
   <meta name="darkreader-lock" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#051230" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#051230" media="(prefers-color-scheme: klirr-light)" />
+  <meta name="theme-color" content="#051230" media="(prefers-color-scheme: light)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -20,7 +20,7 @@
   <style>
     /* Eigener Akzent für „Zeig’s!“: Gelb mit dunkler Schrift (12:1) */
     :root { --accent: #d6b43e; --accent-fill: #d6b43e; --accent-ink: #051230; --tint: #d6b43e; }
-    @media (prefers-color-scheme: klirr-light) { :root { --tint: #644b1e; } }
+    @media (prefers-color-scheme: light) { :root { --tint: #644b1e; } }
     :root[data-drink="off"] .drink-only { display: none !important; }
     .cell .sub { display: block; color: var(--secondary); font-size: 0.8rem; margin-top: 2px; }
     .mode-info { padding: 0 16px 16px; color: var(--secondary); font-size: 0.9rem; line-height: 1.4; }
@@ -29,7 +29,7 @@
     .seg button { flex: 1; min-width: 44px; min-height: 44px; border: 0; border-radius: 11px; background: transparent; color: var(--label); font: inherit; font-weight: 600; font-size: 0.9rem; }
     .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
     .cta-bar { position: sticky; bottom: 0; z-index: 5; margin: 16px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(5, 18, 48, 0.85) 30%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-    @media (prefers-color-scheme: klirr-light) { .cta-bar { background: linear-gradient(rgba(242, 242, 247, 0), rgba(242, 242, 247, 0.9) 30%); } }
+    @media (prefers-color-scheme: light) { .cta-bar { background: linear-gradient(rgba(242, 242, 247, 0), rgba(242, 242, 247, 0.9) 30%); } }
     .cta-bar .btn { margin-top: 0; }
     .mini { display: flex; gap: 8px; margin-top: 12px; }
     .mini button { flex: 1; min-height: 44px; border: 0; border-radius: 999px; background: var(--fill); color: var(--label); font: inherit; font-weight: 600; }
@@ -67,7 +67,7 @@
     .word b { display: block; margin: 8px 0 4px; font: 600 2.4rem/1.1 -apple-system, "SF Pro Rounded", ui-rounded, Inter, sans-serif; overflow-wrap: anywhere; }
     .timer { margin-top: 16px; text-align: center; font: 600 4.4rem/1 -apple-system, "SF Pro Rounded", ui-rounded, Inter, sans-serif; font-variant-numeric: tabular-nums; }
     .timer.low { color: #f58e84; }
-    @media (prefers-color-scheme: klirr-light) { .timer.low { color: #cc1236; } }
+    @media (prefers-color-scheme: light) { .timer.low { color: #cc1236; } }
     .tbar { height: 8px; border-radius: 4px; background: var(--fill); overflow: hidden; margin-top: 8px; }
     .tbar i { display: block; height: 100%; background: var(--accent); transition: width 0.25s linear; }
     .judge { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
@@ -101,8 +101,7 @@
     .netpill.off::before { background: #f58e84; }
   </style>
   <link rel="stylesheet" href="/klirr-g4.css" />
-  <link rel="stylesheet" href="/klirr-arcade.css" />
-  <script>try{document.documentElement.dataset.scanlines=localStorage.getItem("klirr-scanlines")||"on"}catch(e){}</script>
+  <script>/* Klirr-Skin: Standard (Apple) oder Arcade (Easter Egg) – vor dem ersten Zeichnen */(function(){var d=document.documentElement,g=function(k,v){try{return localStorage.getItem(k)||v}catch(e){return v}};var s=g("klirr-skin","clean")==="arcade"?"arcade":"clean";d.dataset.skin=s;d.dataset.scanlines=g("klirr-scanlines","on");var a=g("klirr-accent","");if(a){d.style.setProperty("--k-accent",a);d.style.setProperty("--k-accent-ink",g("klirr-accent-ink","#fff"))}var f=s==="arcade"?["/klirr-arcade.css","/klirr-fx-arcade.css"]:["/klirr-clean.css"];for(var i=0;i<f.length;i++)document.write('<link rel="stylesheet" href="'+f[i]+'">');var m=document.querySelectorAll('meta[name="theme-color"]');for(var j=0;j<m.length;j++){var md=m[j].getAttribute("media")||"";m[j].setAttribute("content",s==="arcade"?"#12354e":(md.indexOf("light")>-1?"#f2f2f7":"#000000"))}})();</script>
 </head>
 <body>
 <main>

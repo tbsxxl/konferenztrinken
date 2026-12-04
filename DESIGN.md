@@ -23,7 +23,7 @@ shadow: { small: "3px 4px 0 #051230", large: "4px 5px 0 #051230" }
 
 # Design System: Klirr Arcade
 
-Festgelegte Richtung **Arcade** (ersetzt G4). Klirr sieht aus wie ein Spielautomat: Leuchtschild als Seitenkopf,
+Zwei Skins: **Standard** (aufgeräumter Apple-Look, Hauptfarbe wählbar, `public/klirr-clean.css`) und **Arcade** als Easter Egg (7× auf „Klirr“ tippen). Dieses Dokument beschreibt Arcade. Klirr sieht aus wie ein Spielautomat: Leuchtschild als Seitenkopf,
 Röhrenbildschirm mit Nachthimmel und hellblauem Boden, dicke Umrissschrift für laute Momente, LED-Zahlen.
 
 - Vollständige Regeln mit Beispielen: `STYLEGUIDE.html`

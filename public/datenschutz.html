@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#051230" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#051230" media="(prefers-color-scheme: klirr-light)" />
+  <meta name="theme-color" content="#051230" media="(prefers-color-scheme: light)" />
   <style>
     html { font-size: 17px; }
     @supports (font: -apple-system-body) { html { font: -apple-system-body; } }
@@ -25,13 +25,12 @@
     p, li { color: var(--secondary, rgba(235, 235, 245, 0.75)); margin: 6px 0; }
     ul { padding-left: 20px; margin: 6px 0; }
     .todo { color: #f58e84; font-weight: 600; }
-    @media (prefers-color-scheme: klirr-light) { .todo { color: #cc1236; } }
+    @media (prefers-color-scheme: light) { .todo { color: #cc1236; } }
     footer { color: var(--secondary, rgba(235, 235, 245, 0.6)); font-size: 0.8rem; text-align: center; margin-top: 20px; }
   </style>
   <link rel="stylesheet" href="/apple.css" />
   <link rel="stylesheet" href="/klirr-g4.css" />
-  <link rel="stylesheet" href="/klirr-arcade.css" />
-  <script>try{document.documentElement.dataset.scanlines=localStorage.getItem("klirr-scanlines")||"on"}catch(e){}</script>
+  <script>/* Klirr-Skin: Standard (Apple) oder Arcade (Easter Egg) – vor dem ersten Zeichnen */(function(){var d=document.documentElement,g=function(k,v){try{return localStorage.getItem(k)||v}catch(e){return v}};var s=g("klirr-skin","clean")==="arcade"?"arcade":"clean";d.dataset.skin=s;d.dataset.scanlines=g("klirr-scanlines","on");var a=g("klirr-accent","");if(a){d.style.setProperty("--k-accent",a);d.style.setProperty("--k-accent-ink",g("klirr-accent-ink","#fff"))}var f=s==="arcade"?["/klirr-arcade.css","/klirr-fx-arcade.css"]:["/klirr-clean.css"];for(var i=0;i<f.length;i++)document.write('<link rel="stylesheet" href="'+f[i]+'">');var m=document.querySelectorAll('meta[name="theme-color"]');for(var j=0;j<m.length;j++){var md=m[j].getAttribute("media")||"";m[j].setAttribute("content",s==="arcade"?"#12354e":(md.indexOf("light")>-1?"#f2f2f7":"#000000"))}})();</script>
 </head>
 <body class="legal-page">
 <main>
