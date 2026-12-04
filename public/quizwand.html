@@ -596,7 +596,7 @@
       const stole = turns && r.ok && r.by !== cur.owner;
       const nextLine = turns ? `Als Nächstes ist ${nextUp.name} dran.` : r.ok ? `${who.name} wählt das nächste Feld.` : `${picker.name} wählt weiter.`;
       inner.append(r.ok
-        ? el('div', { className: 'res', style: `--c: ${who.color}` }, el('b', { textContent: `${stole ? 'Geklaut! ' : ''}${who.name} ${signed(r.pts)}` }), el('p', { textContent: nextLine }))
+        ? el('div', { className: 'res', style: `--c: ${who.color}` }, el('b', { textContent: `${stole ? 'Geklaut: ' : ''}${who.name} ${signed(r.pts)}` }), el('p', { textContent: nextLine }))
         : el('div', { className: 'res', style: '--c: rgba(0,0,0,0.35)' }, el('b', { textContent: cur.stake ? `${who.name} ${signed(-r.pts)}` : 'Niemand hat’s gewusst' }),
             el('p', { textContent: nextLine })));
       inner.append(el('button', { className: 'main', textContent: allDone() ? (S.cfg.final ? 'Zum Finale' : 'Zur Auswertung') : 'Zurück zur Wand', onclick: closeCard }));

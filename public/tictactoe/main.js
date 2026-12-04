@@ -1202,7 +1202,7 @@ function commitMove(force = false){
   if (winner) {
     const drinkOn = !!window.Klirr?.drink("tictactoe");
     const wn = tttName(winner) || `Spieler ${winner}`, ln = tttName(winner === "X" ? "O" : "X") || `Spieler ${winner === "X" ? "O" : "X"}`;
-    const winText = drinkOn ? `${wn} gewinnt! ${ln} muss exen.` : `${wn} gewinnt!`;
+    const winText = drinkOn ? `${wn} gewinnt – ${ln} muss exen` : `${wn} gewinnt`;
     if (tttName(winner)) window.Klirr?.win?.("tictactoe", [tttName(winner)], `${Date.now()}`);
     roundOutcome = { winner };
     adjustScore(winner, +1);

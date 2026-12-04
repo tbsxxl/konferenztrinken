@@ -756,3 +756,4 @@ html body .bet .ctl button[aria-pressed="true"].n { background: #ff4040 !importa
 
 /* Hellmodus darf den Arcade-Look nicht aufhellen */
 html body .dp .meta, html body .sc b, html body .dp b { color: #fff !important; opacity: 1 !important; }
+.gsub { display: none !important; }

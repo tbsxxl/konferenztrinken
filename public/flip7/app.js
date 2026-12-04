@@ -978,7 +978,7 @@ function showWinner(w) {
   const tie = w.length > 1;
   if (!tie) window.Klirr?.win?.("flip7", [w[0].name], game.players.map((p) => `${p.name}:${p.total}`).join("|"));
   $("winKicker").textContent = `Spielende nach ${game.round} ${game.round === 1 ? "Runde" : "Runden"}`;
-  $("winTitle").textContent = tie ? "Gleichstand!" : `${w[0].name} gewinnt!`;
+  $("winTitle").textContent = tie ? "Gleichstand" : `${w[0].name} gewinnt`;
   $("winText").textContent = tie
     ? `${w.map((p) => p.name).join(" & ")} liegen mit ${w[0].total} Punkten gleichauf – spielt eine Entscheidungsrunde.`
     : `mit ${w[0].total} Punkten`;

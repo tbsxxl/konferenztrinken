@@ -228,3 +228,30 @@ main .list.links { background: var(--cell) !important; border-radius: 14px !impo
   .btn:active, .gm:active, .wt:active, .judge button:active { transform: none !important; opacity: 0.7 !important; }
 }
 html body .dp b, html body .dp b * { font-style: normal !important; font-family: var(--k-font) !important; font-weight: 700 !important; }
+
+/* ================= Unslop-Politur ================= */
+/* Gewichte: Titel 600, Hierarchie über Größe */
+.lt h1, .hero-title, .sec, .shelf-title, .dp b, .sc b, .turn b, .turnbox b, .verdict b, .winner b, .qv .res b, .wt, html body .dp b { font-weight: 600 !important; }
+.hero-title { font-size: 2.2rem !important; }
+/* Hub-Kacheln: Name + echte Unterzeile, kein Deko-Punkt */
+.shout .gm::before { display: none !important; }
+.shout .gm { min-height: 84px; justify-content: flex-end; gap: 4px; }
+.gsub { display: block; font: 400 0.82rem/1.3 var(--k-font); color: var(--secondary); }
+/* Signatur: Klirr-Zeichen (zwei anstoßende Kreise) in der Hauptfarbe – nur für „läuft“ und „ist dran“ */
+.shout .live { font-size: 0 !important; width: 22px; height: 14px; top: 12px !important; right: 12px !important;
+  background: radial-gradient(circle 6px at 7px 7px, color-mix(in srgb, var(--k-accent) 45%, transparent) 98%, transparent 100%),
+              radial-gradient(circle 6px at 15px 7px, var(--k-accent) 98%, transparent 100%); }
+.shout .live[hidden] { display: none !important; }
+html body .dp.now::before, html body .sc.pick::before { content: "" !important; display: block !important; position: absolute; top: 10px; right: 10px; left: auto; bottom: auto; inset: 10px 10px auto auto !important;
+  width: 22px; height: 14px; border-radius: 0; pointer-events: none;
+  background: radial-gradient(circle 6px at 7px 7px, rgba(0, 0, 0, 0.35) 98%, transparent 100%), radial-gradient(circle 6px at 15px 7px, #000 98%, transparent 100%) !important; }
+.sc.pick::after { display: none !important; }
+/* Kurze Texte ruhig */
+.foot { color: var(--secondary) !important; }
+.shout .gm .gsub { text-transform: none !important; letter-spacing: 0 !important; font-weight: 400 !important; }
+.shout .gm .name { padding-right: 28px; }
+.shout .live { top: 14px !important; right: 14px !important; }
+.shout .gm .name { padding-right: 0; }
+.shout .gm:has(.live:not([hidden])) .name { padding-right: 28px; }
+html body .dp.now::before, html body .sc.pick::before { width: 28px !important; height: 18px !important;
+  background: radial-gradient(circle 8px at 9px 9px, rgba(0, 0, 0, 0.3) 98%, transparent 100%), radial-gradient(circle 8px at 19px 9px, rgba(0, 0, 0, 0.85) 98%, transparent 100%) !important; }

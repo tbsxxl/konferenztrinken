@@ -38,3 +38,7 @@ body { letter-spacing: 0; -webkit-font-smoothing: antialiased; }
 .btn--primary, .btn-primary { border-radius: 14px !important; }
 @media (prefers-reduced-transparency: reduce) { .toolbar, .bottombar__row, .glass, .topbar { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--surface) !important; } }
 @media (prefers-reduced-motion: reduce) { .btn:active, .iconBtn:active, .cell:active, .player__btn:active, .chip:active, .toolbar__btn:active { transform: none !important; } }
+/* Unslop: Satzschreibung statt gesperrter Versalien, Titel 600 */
+.eyebrow, .group__header, .match-summary__title, .career-toggle, .board__label, .menuSec h3, .menuGroup__title, .endCard__label, .player__name small, .rank__live {
+  text-transform: none !important; letter-spacing: 0 !important; }
+.topbar h1, .large-title, .brand h1, .board__name, .player__name, .pCard__name { font-weight: 600 !important; }
