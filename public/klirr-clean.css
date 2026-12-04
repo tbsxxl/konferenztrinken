@@ -255,3 +255,39 @@ html body .dp.now::before, html body .sc.pick::before { content: "" !important; 
 .shout .gm:has(.live:not([hidden])) .name { padding-right: 28px; }
 html body .dp.now::before, html body .sc.pick::before { width: 28px !important; height: 18px !important;
   background: radial-gradient(circle 8px at 9px 9px, rgba(0, 0, 0, 0.3) 98%, transparent 100%), radial-gradient(circle 8px at 19px 9px, rgba(0, 0, 0, 0.85) 98%, transparent 100%) !important; }
+
+/* ================= Mehr Leben im Standard-Look ================= */
+/* Logo: Klirr-Zeichen in der Hauptfarbe (zwei anstoßende Gläser), nur CSS */
+.brand .brand-mark { width: 52px !important; height: 52px !important; border-radius: 13px !important; overflow: hidden; position: relative;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--k-accent) 82%, #fff), var(--k-accent)) !important;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--k-accent) 35%, transparent), inset 0 0.5px 0 rgba(255, 255, 255, 0.4) !important; }
+.brand .brand-mark svg { display: none !important; }
+.brand .brand-mark::before, .brand .brand-mark::after { content: ""; position: absolute; border-radius: 50%; transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1), background-color 0.3s; }
+.brand .brand-mark::before { width: 26px; height: 26px; left: 8px; top: 15px; background: rgba(255, 255, 255, 0.5); transform: translateX(-3px); }
+.brand .brand-mark::after { width: 20px; height: 20px; right: 8px; top: 10px; background: #fff; transform: translateX(3px); }
+.brand .brand-mark[data-on="true"]::before { transform: translateX(1px); }
+.brand .brand-mark[data-on="true"]::after { transform: translateX(-1px); background: #ffd60a; }
+.wordmark .perl { display: none !important; }
+.hero-title { font-size: 2.6rem !important; letter-spacing: -0.03em !important; }
+
+/* Spiele: jede Kachel mit eigenem App-Symbol in der Spielfarbe (wie Einstellungen/Home-Bildschirm) */
+.shout .gm { --g: var(--k-accent); padding-top: 60px !important; min-height: 116px !important; }
+.shout .gm::after { content: var(--glyph, "•"); position: absolute; left: 14px; top: 14px; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--g) 78%, #fff), var(--g)); color: #fff; font: 700 1.15rem/1 var(--k-font); letter-spacing: -0.02em;
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--g) 30%, transparent); }
+.shout a[href="/dumm.html"] { --g: #ff453a; --glyph: "?"; }
+.shout a[href="/quizwand.html"] { --g: #0a84ff; --glyph: "25"; }
+.shout a[href="/imposter.html"] { --g: #bf5af2; --glyph: "≠"; }
+.shout a[href="/zeigs.html"] { --g: #ff9f0a; --glyph: "✎"; }
+.shout a[href="/tictactoe/"] { --g: #30d158; --glyph: "×○"; }
+.shout a[href="/wizard/"] { --g: #5e5ce6; --glyph: "♠"; }
+.shout a[href="/flip7/"] { --g: #ff375f; --glyph: "7"; }
+.shout a[href="/konferenz.html"] { --g: #00c7be; --glyph: "1:0"; }
+.shout a[href="/konferenz.html"]::after { font-size: 0.85rem; }
+.shout .gm .name { font-size: 1.05rem !important; }
+/* Läuft-Leiste: Symbol in der Hauptfarbe statt schwarzem Kreis */
+.nowplaying .mini-art { background: var(--k-accent) !important; color: var(--k-accent-ink) !important; border-radius: 10px !important; }
+.nowplaying .mini-art * { color: inherit !important; background: none !important; }
+
+/* Spielseiten: Titelzeile trägt die Farbe des Spiels */
+body:has(a.back-link) .lt .eyebrow { color: var(--game, var(--k-accent)) !important; }

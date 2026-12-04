@@ -2,47 +2,18 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>Klirr App-Icon (Arcade)</title>
+<title>Klirr App-Icon (Standard)</title>
 <style>
-  /* Quelle des App-Icons, Richtung Arcade (ROUND-2-CONTEXT.md): Automatenbildschirm mit Nachthimmel,
-     Horizont und hellblauem Boden, darauf ein dickes, schräges, goldenes K mit Indigo-Umriss und Münze.
-     Nur HTML/CSS (kein SVG). Export: 1024 × 1024 PNG, daraus 512/192/180. Inhalt im inneren 80 % (maskierbar). */
-  @font-face { font-family: "Klirr Black"; src: url(../public/fonts/overused-grotesk-900.woff2) format("woff2"); font-weight: 900; }
-  html, body { margin: 0; background: #12354e; }
-  .icon { position: relative; width: 1024px; height: 1024px; overflow: hidden;
-    background: linear-gradient(180deg, #0b1d47 0%, #12354e 58%, #006eb8 58% 63%, #a7d4e4 63% 100%); }
-  /* Sterne */
-  .icon::before { content: ""; position: absolute; inset: 0 0 42% 0;
-    background:
-      radial-gradient(5px 5px at 14% 18%, #fff 50%, transparent 52%),
-      radial-gradient(4px 4px at 82% 12%, #fff 50%, transparent 52%),
-      radial-gradient(6px 6px at 88% 44%, #fff8 50%, transparent 52%),
-      radial-gradient(4px 4px at 8% 48%, #fff8 50%, transparent 52%),
-      radial-gradient(3px 3px at 30% 8%, #fffa 50%, transparent 52%); }
-  /* Bildzeilen */
-  .icon::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0 4px, transparent 4px 12px); }
-  /* Lichtleisten */
-  .lights { position: absolute; left: 0; right: 0; height: 22px;
-    background: repeating-linear-gradient(90deg, #87c540 0 44px, transparent 44px 70px, #3b8cff 70px 114px, transparent 114px 140px, #f37f94 140px 184px, transparent 184px 210px); }
-  .lights.top { top: 0; } .lights.bottom { bottom: 0; }
-  /* Das K */
-  .k { position: absolute; left: 0; right: 0; top: 150px; text-align: center; z-index: 2;
-    font: 900 oblique 12deg 760px/1 "Klirr Black", sans-serif; letter-spacing: 0;
-    background: linear-gradient(180deg, #fff 0 22%, #fff200 42%, #f99d1b 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
-    -webkit-text-stroke: 34px #051230; paint-order: stroke fill; filter: drop-shadow(26px 30px 0 #051230); }
-  /* Münze mit Stern */
-  .coin { position: absolute; z-index: 3; right: 150px; top: 150px; width: 190px; height: 190px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fff 0 8%, #ffc2cc 20%, #f37f94 52%, #ff4040 100%);
-    box-shadow: 0 0 0 16px #051230, 16px 20px 0 16px #051230; display: grid; place-items: center; }
-  .coin span { font: 900 130px/1 "Klirr Black", sans-serif; color: #fff; -webkit-text-stroke: 18px #051230; paint-order: stroke fill; translate: 0 6px; }
+  /* App-Icon im Standard-Look: Klirr-Zeichen (zwei anstoßende Gläser) weiß auf Blau. Nur HTML/CSS.
+     Export 1024 × 1024, daraus 512/192/180. Arcade-Variante: klirr-icon-arcade.html */
+  html, body { margin: 0; background: #0a84ff; }
+  .icon { position: relative; width: 1024px; height: 1024px; overflow: hidden; background: linear-gradient(160deg, #4aa6ff 0%, #0a84ff 55%, #0068d6 100%); }
+  .a, .b { position: absolute; border-radius: 50%; }
+  .a { width: 500px; height: 500px; left: 160px; top: 300px; background: rgba(255, 255, 255, 0.5); }
+  .b { width: 380px; height: 380px; left: 500px; top: 210px; background: #fff; box-shadow: 0 24px 60px rgba(0, 40, 100, 0.25); }
+  .p1, .p2 { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.85); }
+  .p1 { width: 64px; height: 64px; left: 820px; top: 160px; } .p2 { width: 34px; height: 34px; left: 890px; top: 100px; background: rgba(255, 255, 255, 0.6); }
 </style>
 </head>
-<body>
-<div class="icon" role="img" aria-label="Klirr">
-  <div class="lights top"></div>
-  <div class="k">K</div>
-  <div class="coin"><span>★</span></div>
-  <div class="lights bottom"></div>
-</div>
-</body>
+<body><div class="icon" role="img" aria-label="Klirr"><div class="a"></div><div class="b"></div><div class="p1"></div><div class="p2"></div></div></body>
 </html>
