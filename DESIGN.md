@@ -37,5 +37,5 @@ Röhrenbildschirm mit Nachthimmel und hellblauem Boden, dicke Umrissschrift für
 - „Bewegung reduzieren“ und den Schalter für Bildschirmzeilen respektieren; Sound standardmäßig aus.
 
 ## Don't
-- Keine Emoji in der Oberfläche, kein neues SVG, keine Dauerschleifen außer Mitmachen/Läuft/Uhr.
+- Keine Emoji in der Oberfläche; SVG nur für die eigenen Spiel-Icons (`public/icons/klirr-*.svg`, 24×24, gefüllt, als CSS-Maske); keine Dauerschleifen außer Mitmachen/Läuft/Uhr.
 - Keine Umrissschrift in kleinem Fließtext.
