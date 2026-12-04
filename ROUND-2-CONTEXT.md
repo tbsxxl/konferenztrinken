@@ -148,3 +148,9 @@ Arcade bleibt Markenstil (Umrissschrift, Verlauf in Titeln, LED-Zahlen, Lichtlei
   `klirr-fx-arcade.css`, `klirr-game-arcade.css`. Münz-Start und Röhren-Einschalten nur im Arcade-Skin.
 - Ein Skin-Lader im `<head>` jeder Seite setzt `data-skin` und lädt die passenden Dateien vor dem ersten Zeichnen.
 - Gemeinsam in beiden: Spielerfarben, Sound/Tastentöne, Bestenliste, Treffer-Sterne, Punkte-Hochzählen.
+
+## Standard-Skin „TV-Studio“ (Besitzer: Fernsehquiz, erwachsen statt verspielt; nach unslop)
+Studio-Grund (#0c1633 dunkel / #e9eef7 hell) mit einem Scheinwerfer oben, Pulte (#15224a/#1b2a58), Gold #ffcc4d für Uhr
+und Kategorie. TV-Schrift Barlow Condensed 700/800 für Titel, Namen, Zahlen; Systemschrift für Bedienung.
+Signatur: Bauchbinde (Hauptfarbe + weiß) für „Heute im Studio“ und „… ist dran“. Spieler als Kandidatenpulte mit
+Farbkante oben, Spiele als Programmliste mit Farbkante links, Bestenliste als Pulte. Keine Verläufe, kein Leuchten.

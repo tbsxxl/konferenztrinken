@@ -265,6 +265,8 @@
     </a>
   </div>
   <p class="hero-sub" id="heroSub">Spiele für deine Runde</p>
+  <p class="tv-bb" id="tvBB" hidden><b>Heute im Studio</b><span id="tvBBNames"></span></p>
+  <h2 class="shelf-title tv-only">Programm</h2>
   <div class="a-hud" aria-hidden="true">
     <div class="a-pl"><b>1P <i id="hud1">—</i></b><span class="a-bar"><span style="width:82%"></span></span><b>2P <i id="hud2">—</i></b><span class="a-bar"><span style="width:64%"></span></span></div>
     <p class="a-coin a-loud">Mitmachen<small>+ Spieler</small></p>
@@ -401,6 +403,8 @@
     });
     box.append(el('label', { className: 'prow add' }, el('span', { className: 'av', textContent: '+' }), input, el('span')));
     $('count').textContent = roster.length ? roster.length : '';
+    $('tvBB').hidden = !roster.length;
+    $('tvBBNames').textContent = roster.length > 4 ? `${roster.slice(0, 3).join(', ')} und ${roster.length - 3} weitere` : roster.join(', ').replace(/, ([^,]*)$/, ' und $1');
     $('hud1').textContent = roster[0] || '—';
     $('hud2').textContent = roster[1] || '—';
     $('hudCredit').textContent = roster.length;

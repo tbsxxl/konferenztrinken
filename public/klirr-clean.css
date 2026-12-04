@@ -291,3 +291,123 @@ html body .dp.now::before, html body .sc.pick::before { width: 28px !important; 
 
 /* Spielseiten: Titelzeile trägt die Farbe des Spiels */
 body:has(a.back-link) .lt .eyebrow { color: var(--game, var(--k-accent)) !important; }
+
+/* =====================================================================
+   TV-STUDIO – Charakter des Standard-Looks (Entwurf „Fernsehquiz“, nach unslop)
+   Studio-Grund mit einem Scheinwerfer, TV-Schrift (Barlow Condensed) für Titel, Namen
+   und Zahlen, Bauchbinde als Signatur, Spieler als Kandidatenpulte, Spiele als Programm.
+   ===================================================================== */
+@font-face { font-family: "Klirr TV"; src: url(/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Klirr TV"; src: url(/fonts/barlow-condensed-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+:root {
+  --tv: "Klirr TV", "SF Pro Display Condensed", -apple-system, system-ui, sans-serif;
+  --studio: #0c1633; --pult: #15224a; --pult-2: #1b2a58; --tvline: rgba(160, 190, 255, 0.18); --gold: #ffcc4d;
+  --bg: var(--studio); --night: var(--studio); --night-deep: var(--studio);
+  --cell: var(--pult); --cell2: var(--pult-2);
+  --label: #eef2ff; --secondary: rgba(220, 228, 255, 0.68); --tertiary: rgba(220, 228, 255, 0.5); --sep: var(--tvline); --fill: rgba(160, 190, 255, 0.12);
+}
+.list, .empty, .game, .ticker, .todo, .surface, .sheet, .qcard { --label: #eef2ff; --secondary: rgba(220, 228, 255, 0.68); --tertiary: rgba(220, 228, 255, 0.5); --sep: var(--tvline); --fill: rgba(160, 190, 255, 0.12); }
+@media (prefers-color-scheme: light) {
+  :root { --studio: #e9eef7; --pult: #ffffff; --pult-2: #f2f5fb; --tvline: rgba(12, 22, 51, 0.12); --gold: #a86f00;
+    --label: #0c1633; --secondary: rgba(12, 22, 51, 0.66); --tertiary: rgba(12, 22, 51, 0.5); --fill: rgba(12, 22, 51, 0.06); }
+  .list, .empty, .game, .ticker, .todo, .surface, .sheet, .qcard { --label: #0c1633; --secondary: rgba(12, 22, 51, 0.66); --tertiary: rgba(12, 22, 51, 0.5); --sep: var(--tvline); --fill: rgba(12, 22, 51, 0.06); }
+}
+html, body { background: radial-gradient(70% 280px at 50% 0, rgba(200, 220, 255, 0.2), transparent 75%) no-repeat, var(--studio) !important; }
+@media (prefers-color-scheme: light) { html, body { background: radial-gradient(70% 280px at 50% 0, #fff, transparent 75%) no-repeat, var(--studio) !important; } }
+
+/* TV-Schrift für laute Momente: Titel, Namen, Zahlen */
+.lt h1, .hero-title, .sec, .shelf-title, .turn b, .turnbox b, .verdict b, .winner b, .qv .res b, .dp b, .sc b, .board .t b, .wt, .wh, .cells b, .timer, #timer, #qtimer, .hof-row .n, .hof-row .nm,
+.shout .gm .name, .p .name, .team b, .bet b, .card .big, .score b {
+  font-family: var(--tv) !important; font-weight: 700 !important; letter-spacing: 0.005em !important; font-style: normal !important; }
+.hero-title { font-weight: 800 !important; font-size: 4rem !important; line-height: 0.85 !important; }
+.lt h1 { font-weight: 800 !important; font-size: clamp(2.2rem, 9vw, 2.8rem) !important; line-height: 0.95 !important; }
+.sec, .shelf-title { font-size: 1.3rem !important; color: var(--secondary) !important; }
+.lt .eyebrow { color: var(--game, var(--k-accent)) !important; }
+
+/* Hub: Logo, Bauchbinde, Programm */
+.brand { gap: 14px !important; }
+.hero-sub { display: none !important; }
+.tv-bb { display: inline-flex; margin: 14px 0 6px; }
+.tv-bb[hidden] { display: none !important; }
+.tv-bb b { background: var(--k-accent); color: var(--k-accent-ink); font: 700 1.1rem/1 var(--tv); padding: 7px 12px 6px; }
+.tv-bb span { background: #fff; color: #0c1633; font-weight: 600; font-size: 0.92rem; padding: 7px 12px 6px; line-height: 1.15; }
+.tv-only { display: block; }
+.shout { grid-template-columns: 1fr !important; gap: 8px !important; margin-top: 4px !important; }
+.shout .gm { min-height: 0 !important; padding: 14px 16px 13px 20px !important; border-radius: 8px !important; background: var(--pult) !important; border: 1px solid var(--tvline); overflow: hidden; justify-content: center !important; }
+.shout .gm::after { content: "" !important; left: 0 !important; top: 0 !important; bottom: 0; width: 5px !important; height: auto !important; border-radius: 0 !important; background: var(--g) !important; box-shadow: none !important; }
+.shout .gm .name { font-size: 1.55rem !important; line-height: 1 !important; padding-right: 0 !important; }
+.shout .gm .gsub { margin-top: 3px; }
+.shout .live { font: 700 0.85rem/1 var(--tv) !important; width: auto !important; height: auto !important; background: #ff3b30 !important; color: #fff !important; padding: 4px 8px 3px; border-radius: 3px; top: 50% !important; translate: 0 -50%; right: 14px !important; }
+.shout .live:not([hidden])::before { content: "Läuft"; font-size: 0.85rem; }
+.shout .gm:has(.live:not([hidden])) { padding: 20px 16px 18px 20px !important; background: var(--pult-2) !important; }
+.shout .gm:has(.live:not([hidden])) .name { font-size: 2rem !important; padding-right: 64px !important; }
+
+/* Kandidatenpulte: Spieler mit Farbkante oben, Wert groß */
+.dp, .sc, html body .board .t, .bet { background: var(--pult) !important; color: var(--label) !important; border-radius: 8px !important; box-shadow: none !important;
+  border: 1px solid var(--tvline) !important; border-top: 4px solid var(--c) !important; }
+.dp b, .sc small, html body .board .t small { color: var(--label) !important; -webkit-text-stroke: 0 !important; }
+.dp .meta, .sc b, html body .board .t b { color: var(--label) !important; opacity: 1 !important; }
+.sc small { font-family: var(--k-font) !important; font-weight: 600 !important; color: var(--secondary) !important; font-size: 0.8rem !important; }
+.sc b, html body .board .t b { font-size: 1.8rem !important; font-variant-numeric: tabular-nums; }
+.dp b { font-size: 1.4rem !important; }
+.dp.now, .sc.pick, html body .board .t.on { outline: 2px solid var(--gold) !important; outline-offset: 2px; }
+html body .dp.now::before, html body .sc.pick::before { display: none !important; }
+.dp.out { opacity: 0.45; }
+.dp .ini { display: none !important; }
+
+/* Bauchbinde: wer dran ist */
+html body .turn { display: flex !important; flex-wrap: wrap; align-items: stretch; gap: 0 !important; padding: 0 !important; background: none !important; box-shadow: none !important; margin-top: 16px !important; }
+html body .turn .ini { display: none !important; }
+html body .turn > div { display: contents; }
+html body .turn b { background: var(--c, var(--k-accent)); color: #fff !important; font-size: 1.5rem !important; padding: 6px 14px 4px !important; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
+html body .turn span { display: flex !important; align-items: center; background: #fff; color: #0c1633 !important; font-weight: 600; font-size: 0.9rem !important; padding: 6px 12px !important; margin: 0 !important; opacity: 1 !important; }
+
+/* Fragetafel, Uhr, Antwort */
+.qcard, .qv .qv-in > .qv-q { text-align: left; }
+.qcard { background: var(--pult-2) !important; border: 1px solid rgba(160, 190, 255, 0.32) !important; border-radius: 10px !important; }
+@media (prefers-color-scheme: light) { .qcard { border-color: var(--tvline) !important; } }
+.qcat, .qv .cat { background: none !important; color: var(--gold) !important; padding: 0 !important; font: 700 1.05rem/1 var(--tv) !important; box-shadow: none !important; }
+.timer, #timer, #qtimer { color: var(--gold) !important; font-weight: 800 !important; font-variant-numeric: tabular-nums; }
+.qanswer, .qv-a { background: #1f7a46 !important; color: #fff !important; border: 0 !important; border-radius: 10px !important; }
+.qanswer small, .qv-a small { color: rgba(255, 255, 255, 0.8) !important; }
+
+/* Bedienung */
+.btn { border-radius: 12px !important; }
+.btn.ghost, .cta-bar .btn.ghost { background: var(--pult-2) !important; color: var(--label) !important; border: 1px solid var(--tvline) !important; }
+.judge .no, .judge .wrong, .guess .no { background: var(--pult-2) !important; color: var(--label) !important; border: 1px solid var(--tvline) !important; }
+.judge .yes, .judge .right, .guess .yes { color: #062512 !important; }
+.judge button, .guess button { border-radius: 12px !important; }
+
+/* Ergebnis und Sieger: Bauchbinde groß */
+.verdict, .winner, .qv .res { background: var(--pult-2) !important; color: var(--label) !important; border-radius: 10px !important; border: 1px solid var(--tvline) !important; border-left: 6px solid var(--c, var(--k-accent)) !important; text-align: left !important; }
+.verdict b, .winner b, .qv .res b { font-size: 2rem !important; color: var(--label) !important; }
+.winner .ini { display: none !important; }
+
+/* Quizwand: Felder wie eine Studiowand */
+.wt { border-radius: 6px !important; font-weight: 800 !important; font-size: 1.5rem !important; }
+.wh { font-family: var(--k-font) !important; font-size: 0.7rem !important; }
+.qv { background: radial-gradient(70% 260px at 50% 0, rgba(200, 220, 255, 0.18), transparent 75%) no-repeat, var(--studio) !important; }
+
+/* Bestenliste als Pulte */
+.hof { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; padding: 0 !important; background: none !important; }
+.hof-row { display: block !important; border: 1px solid var(--tvline) !important; border-top: 4px solid var(--k-accent) !important; border-radius: 8px; background: var(--pult); padding: 8px 10px; min-height: 0 !important; }
+.hof-row .pl { display: none; }
+.hof-row .nm { display: block; font: 600 0.8rem/1.2 var(--k-font) !important; color: var(--secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hof-row .n { display: block; font-size: 1.7rem !important; color: var(--label) !important; }
+.hof-row.top { border-top-color: var(--gold) !important; }
+.tv-bb b { white-space: nowrap; }
+.tv-bb { max-width: 100%; }
+html body .turn { flex-wrap: nowrap !important; }
+html body .turn b { white-space: nowrap; }
+/* Zeig’s: Zug-Karte als Studio-Einblendung */
+html body .turnbox { background: var(--pult-2) !important; color: var(--label) !important; border: 1px solid var(--tvline) !important; border-top: 6px solid var(--c) !important; box-shadow: none !important; border-radius: 10px !important; }
+html body .turnbox b { color: var(--label) !important; font-size: 2.2rem !important; }
+html body .turnbox p { color: var(--secondary) !important; opacity: 1 !important; }
+html body .turnbox .mode { color: var(--c); }
+/* Imposter: verdeckte Karte als Studio-Tafel mit Hauptfarbe */
+html body #stage .card { background: var(--pult-2) !important; color: var(--label) !important; border: 1px solid var(--tvline) !important; border-top: 6px solid var(--k-accent) !important; }
+html body #stage .card .big { font-family: var(--tv) !important; font-weight: 800 !important; font-size: 3rem !important; }
+html body #stage .card .figure { background: var(--fill) !important; }
+html body #stage .card .figure svg { fill: var(--label) !important; }
+.tv-bb b { font-family: var(--tv) !important; font-weight: 700 !important; font-size: 1.15rem !important; }
+html body .turn, html body .turn b, html body .turn span { border-radius: 0 !important; }

@@ -42,3 +42,14 @@ body { letter-spacing: 0; -webkit-font-smoothing: antialiased; }
 .eyebrow, .group__header, .match-summary__title, .career-toggle, .board__label, .menuSec h3, .menuGroup__title, .endCard__label, .player__name small, .rank__live {
   text-transform: none !important; letter-spacing: 0 !important; }
 .topbar h1, .large-title, .brand h1, .board__name, .player__name, .pCard__name { font-weight: 600 !important; }
+
+/* TV-Studio für Wizard, Flip 7, Tic Tac Toe */
+@font-face { font-family: "Klirr TV"; src: url(/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Klirr TV"; src: url(/fonts/barlow-condensed-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+:root[data-theme="dark"] { --bg: #0c1633 !important; --surface: #15224a !important; --surface-2: #1b2a58 !important; --line: rgba(160, 190, 255, 0.18) !important; --separator: rgba(160, 190, 255, 0.18) !important;
+  --ink: #eef2ff !important; --label: #eef2ff !important; --sheet-bg: rgba(21, 34, 74, 0.97) !important; --glass: rgba(21, 34, 74, 0.82) !important; --glass-bg: rgba(21, 34, 74, 0.82) !important; }
+:root:not([data-theme="dark"]) { --bg: #e9eef7 !important; --ink: #0c1633 !important; --label: #0c1633 !important; }
+html[data-theme="dark"] body { background: radial-gradient(70% 280px at 50% 0, rgba(200, 220, 255, 0.2), transparent 75%) no-repeat, #0c1633 !important; }
+.topbar h1, .large-title, .brand h1, .board__name, .board__score, .player__name, .player__total b, .pCard__name, .roundCard__num, .scoreboard__score, .rank__name {
+  font-family: "Klirr TV", -apple-system, system-ui, sans-serif !important; font-weight: 700 !important; letter-spacing: 0.005em !important; }
+.topbar h1, .large-title, .brand h1 { font-weight: 800 !important; font-size: 2.4rem !important; }
