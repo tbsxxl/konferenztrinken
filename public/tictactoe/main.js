@@ -1002,6 +1002,10 @@ function showTransfermarktLink(show, name, id){
   }
 }
 
+function setUnverified(on){
+  document.querySelector(".modal-actions")?.classList.toggle("is-unverified", on);
+}
+
 function showManualConfirm(show){
   const row = document.getElementById("manualConfirmRow");
   const checkbox = document.getElementById("manualConfirm");
@@ -1012,6 +1016,7 @@ function showManualConfirm(show){
 
 function openNamePrompt(r, c, span, teamA, teamB){
   pending = { r, c, span, teamA, teamB, candidateName: null, candidatePhoto: null };
+  setUnverified(false);
 
   document.getElementById("modalTeamA").textContent = teamA;
   document.getElementById("modalTeamB").textContent = teamB;
@@ -1100,6 +1105,7 @@ async function checkAnswer(){
   }
 
   // Fallback-Link steht sofort bereit, auch während/falls die Auto-Prüfung scheitert
+  setUnverified(false);
   setModalFeedback("Prüfe automatisch über Transfermarkt …", "warn");
   showTransfermarktLink(true, raw);
   showManualConfirm(false);
@@ -1136,8 +1142,10 @@ async function checkAnswer(){
   } else {
     // not_found oder error (Timeout, CORS, API down)
     const reason = result.status === "not_found" ? "Kein Treffer gefunden" : "Automatische Prüfung nicht möglich";
-    setModalFeedback(`${reason}. Auf Transfermarkt nachschlagen und bei Einigkeit gemeinsam bestätigen.`, "warn");
-    showManualConfirm(true);
+    setModalFeedback(`${reason}. Auf Transfermarkt nachschlagen und bei Einigkeit direkt bestätigen.`, "warn");
+    // Ohne Historie gibt es nichts „laut Historie“ zu bestätigen: nur „Direkt bestätigen“ anbieten.
+    showManualConfirm(false);
+    setUnverified(true);
     showTransfermarktLink(true, raw);
     showTransferHistory([]);
     pending.candidateName = raw;

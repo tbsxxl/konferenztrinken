@@ -53,3 +53,10 @@ html[data-theme="dark"] body { background: radial-gradient(70% 280px at 50% 0, r
 .topbar h1, .large-title, .brand h1, .board__name, .board__score, .player__name, .player__total b, .pCard__name, .roundCard__num, .scoreboard__score, .rank__name {
   font-family: "Klirr TV", -apple-system, system-ui, sans-serif !important; font-weight: 700 !important; letter-spacing: 0.005em !important; }
 .topbar h1, .large-title, .brand h1 { font-weight: 800 !important; font-size: 2.4rem !important; }
+
+/* Tic Tac Toe „Spieler nennen“: Hauptfarbe, ruhiger deaktivierter Knopf, Link wie die Hinweiszeile */
+.back-link { color: var(--k-accent) !important; }
+.btn-primary:disabled { background: var(--fill) !important; color: var(--label-3) !important; opacity: 1 !important; }
+.modal-tm-link { padding: 10px 12px !important; gap: 10px !important; align-items: flex-start !important; }
+.modal-tm-link .icon { flex: none; margin-top: 2px; }
+.modal-actions.is-unverified #modalDirect { background: var(--k-accent) !important; color: var(--k-accent-ink) !important; }

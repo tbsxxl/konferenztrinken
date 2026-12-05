@@ -1006,3 +1006,4 @@ body.only-logos .team-fallback, body.compact .team-fallback{
 :root:not([data-theme="dark"]){ --tint: #137a40; }
 :root[data-theme="dark"]{ --tint: #30d158; }
 :root[data-theme="dark"] .btn-primary{ color: #04220f; }
+.modal-actions.is-unverified #modalConfirm{ display: none; }
