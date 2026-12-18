@@ -516,3 +516,24 @@ html.more-open, html.more-open body { overflow: hidden; }
 .shout { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 .shout li, .shout .gm { min-width: 0 !important; }
 .shout .gm .gsub { white-space: normal !important; display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+
+/* Spielesaal auf iPad und quer: mehr Spalten, Hauptkarten über zwei Spalten, Einstellungsblatt mittig */
+@media (min-width: 740px) and (min-height: 600px), (orientation: landscape) and (max-height: 500px) {
+  .shout { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; }
+  .shout li:nth-child(2) .gm, :root[data-drink="on"] .shout li:nth-child(1) .gm, :root[data-drink="on"] .shout li:nth-child(2) .gm { aspect-ratio: auto; height: 100%; }
+  .shout li:nth-child(2), :root[data-drink="on"] .shout li:nth-child(1), :root[data-drink="on"] .shout li:nth-child(2) { grid-column: span 2; }
+  :root[data-drink="on"] .shout li:nth-child(2) { grid-column: span 3; }
+  :root[data-drink="on"] .shout li:nth-child(2) .gm { aspect-ratio: 3.4 / 1; height: auto; }
+  .more { left: 50%; right: auto; width: min(620px, 100%); translate: -50% 105%; }
+  .more.is-open { translate: -50% 0; }
+}
+@media (min-width: 1000px) and (min-height: 600px), (orientation: landscape) and (max-height: 500px) and (min-width: 780px) {
+  .shout { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  :root[data-drink="on"] .shout li:nth-child(2) { grid-column: span 2; }
+  :root[data-drink="on"] .shout li:nth-child(2) .gm { aspect-ratio: auto; height: 100%; }
+}
+/* Mitspieler, Bestenliste neben den Spielen nicht zu breit */
+@media (min-width: 740px) and (min-height: 600px) {
+  #players, #hofBox, .foot { max-width: 620px; }
+  .shout .gm .name { font-size: 1.05rem !important; }
+}

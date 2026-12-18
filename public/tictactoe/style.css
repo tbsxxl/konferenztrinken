@@ -1007,3 +1007,19 @@ body.only-logos .team-fallback, body.compact .team-fallback{
 :root[data-theme="dark"]{ --tint: #30d158; }
 :root[data-theme="dark"] .btn-primary{ color: #04220f; }
 .modal-actions.is-unverified #modalConfirm{ display: none; }
+
+
+/* iPhone quer: links Kopf, Stand und Optionen, rechts das Raster in voller Höhe; Leiste unten links */
+@media (orientation: landscape) and (max-height: 500px){
+  body.ios{ display: grid; grid-template-columns: minmax(0, 1fr) min(56vw, calc(100dvh - 24px)); column-gap: 20px; align-items: start;
+    padding-left: max(16px, var(--safe-left)); padding-right: max(16px, var(--safe-right)); }
+  body.ios > .topbar{ grid-column: 1; max-width: none; }
+  body.ios > main.layout{ display: contents; }
+  body.ios > main.layout > *{ grid-column: 1; max-width: none; }
+  body.ios > main.layout > .board-card{ grid-column: 2; grid-row: 1 / span 20; position: sticky; top: 12px; height: calc(100dvh - 24px); margin: 12px 0 !important; }
+  body.ios > main.layout > :last-child{ margin-bottom: calc(var(--toolbar-h) + 24px); }
+  .toolbar{ left: max(16px, var(--safe-left)); transform: none; width: min(420px, calc(100% - 56vw - 52px)); }
+}
+
+/* iPad: alles eine Stufe größer (lesbar am Tisch und gespiegelt per AirPlay) */
+@media (min-width: 740px) and (min-height: 600px){ html{ font-size: 118.75%; } }

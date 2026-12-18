@@ -165,6 +165,8 @@
     .brand { gap: 12px; margin: 8px 4px 2px; }
     .brand .glass-btn { margin-left: auto; width: 44px; height: 44px; flex: none; }
     .more-done, .more-scrim { display: none; }
+    /* iPad und quer: Hub breiter, Spiele in drei oder vier Spalten */
+    @media (min-width: 740px) and (min-height: 600px), (orientation: landscape) and (max-height: 500px) { main { max-width: 1040px; } }
     .brand-mark { width: 44px; height: 44px; border-radius: 10px; }
     .wordmark { font-size: 2.125rem; }
     .hero-sub { margin: 4px 4px 24px; font-size: 0.94rem; }
@@ -300,7 +302,7 @@
   <div class="more-head"><h2 class="shelf-title">Mehr</h2><button type="button" class="more-done" id="moreDone">Fertig</button></div>
   <div class="list links" style="padding: 0 14px">
     <a class="prow" href="/datenschutz.html"><span class="ico" style="--t:#636366" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><span>Datenschutz</span><span class="chev" aria-hidden="true">›</span></a>
-    <a class="prow" href="/tv.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M8.5 20h7M12 16.5V20"/></svg></span><span>Am Fernseher anzeigen<small>Zweites Gerät, Code vom Spiel-Handy</small></span><span class="chev" aria-hidden="true">›</span></a>
+    <a class="prow" href="/tv.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M8.5 20h7M12 16.5V20"/></svg></span><span>Am Fernseher anzeigen<small>Zweites Gerät mit Code, oder per AirPlay spiegeln</small></span><span class="chev" aria-hidden="true">›</span></a>
     <div class="prow accent-row" id="accentRow"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path class="fillc" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></span><span>Hauptfarbe<small>Knöpfe und Hervorhebungen</small></span><div class="accent-dots" id="accentDots" role="group" aria-label="Hauptfarbe"></div></div>
     <label class="prow" id="soundRow"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span>Sound<small>8-Bit-Töne bei Treffern, Uhr und Sieg</small></span><input type="checkbox" class="switch" id="soundSwitch" /></label>
     <label class="prow" id="keysRow"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h1M10 10h1M13.5 10h1M17 10h.5M8 14h8"/></svg></span><span>Tastentöne<small>Leises Klicken bei jedem Knopf</small></span><input type="checkbox" class="switch" id="keysSwitch" /></label>

@@ -863,3 +863,6 @@ body.compact .board__meta { padding-left: 50px; font-size: 0.8235rem; }
 }
 
 @media (hover: hover) and (pointer: fine) { .cellBtn:hover { background: var(--fill); } }
+
+/* iPad: alles eine Stufe größer (lesbar am Tisch und gespiegelt per AirPlay) */
+@media (min-width: 740px) and (min-height: 600px){ html{ font-size: 118.75%; } }

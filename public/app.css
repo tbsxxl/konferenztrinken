@@ -473,3 +473,21 @@ h2.sec small { margin-left: auto; }
 .howto[open] > summary::after { rotate: 225deg; translate: 0 2px; }
 .howto > .mode-info { margin: 0 !important; padding: 0 0 14px !important; }
 @media (prefers-reduced-motion: reduce) { .howto > summary::after { transition: none; } }
+
+/* =====================================================================
+   Geräte (Dezember 2026): iPad, iPhone quer, AirPlay-Spiegelung
+   ===================================================================== */
+/* iPad (und große Fenster): breitere Spalte, größere Schrift – lesbar am Tisch und gespiegelt auf dem Fernseher */
+@media (min-width: 740px) and (min-height: 600px) {
+  html { font-size: 19px; }
+  main { max-width: 760px; padding-left: 28px; padding-right: 28px; }
+}
+@media (min-width: 1100px) and (min-height: 700px) {
+  html { font-size: 20px; }
+  main { max-width: 820px; }
+}
+/* iPhone quer: Knopfleiste läuft mit (sonst verdeckt sie den halben Bildschirm), Ränder neben der Notch */
+@media (orientation: landscape) and (max-height: 500px) {
+  main { max-width: 760px; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  .cta-bar { position: static !important; margin-top: 16px !important; padding-bottom: 0 !important; background: none !important; }
+}

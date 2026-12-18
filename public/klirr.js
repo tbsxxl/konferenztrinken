@@ -17,6 +17,15 @@
     const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/klirr-fx.css'; document.head.append(l);
   }
 
+  // Bildschirm bleibt im Spiel an (wichtig beim Spiegeln per AirPlay und wenn das Handy auf dem Tisch liegt).
+  // Nicht im Hub und nicht auf der Datenschutzseite; Safari verlangt dafür eine Berührung, daher beim ersten Tipp.
+  if ('wakeLock' in navigator && !/^\/(index\.html)?$|datenschutz/.test(location.pathname)) {
+    let lock = null;
+    const keepOn = () => { if (lock || document.visibilityState !== 'visible') return; navigator.wakeLock.request('screen').then((l) => { lock = l; l.addEventListener('release', () => { lock = null; }); }).catch(() => {}); };
+    addEventListener('pointerdown', keepOn, { passive: true });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && navigator.userActivation?.hasBeenActive) keepOn(); });
+  }
+
   // Kurzer Hinweis unten mit „Rückgängig“ (5 s), z. B. nach dem Entfernen eines Mitspielers.
   let undoTimer = null;
   function undoToast(text, onUndo) {

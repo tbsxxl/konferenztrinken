@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="darkreader-lock" />
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#051230" />
+  <meta name="theme-color" content="#000000" />
   <title>Fernseher · Klirr</title>
   <meta name="description" content="Fernseh-Ansicht für Klirr: Spielstand und Zeichnung groß auf dem Fernseher, ohne geheime Begriffe." />
   <link rel="icon" type="image/png" href="/icon-192.png" />
@@ -13,9 +13,9 @@
   <script src="/klirr.js" defer></script>
   <style>
     /* Fernseher: immer dunkel, groß, ohne Bedienelemente während des Spiels */
-    :root { --bg: #051230; --cell: #1c2743; --label: #f2f2f7; --secondary: rgba(235, 235, 245, 0.7); --fill: rgba(120, 120, 128, 0.24); --amber: #fcb315; color-scheme: dark; }
+    :root { --bg: #000000; --cell: #1c1c1e; --label: #f2f2f7; --secondary: rgba(235, 235, 245, 0.7); --fill: rgba(120, 120, 128, 0.24); --amber: var(--k-accent, #0a84ff); color-scheme: dark; }
     * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; background: radial-gradient(120% 70% at 50% -10%, #1a2550, transparent 60%), var(--bg); color: var(--label); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, system-ui, sans-serif; overflow: hidden; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--label); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, system-ui, sans-serif; overflow: hidden; }
     .screen { position: fixed; inset: 0; padding: 4vmin 5vmin; display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 26vw, 420px); gap: 4vmin; }
     .main { min-width: 0; display: grid; align-content: center; justify-items: center; text-align: center; gap: 2.4vmin; }
     .side { display: grid; align-content: center; gap: 1.6vmin; }
@@ -49,9 +49,12 @@
     .join { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; }
     .join form { width: min(440px, 100%); display: grid; gap: 16px; text-align: center; }
     .join input { width: 100%; min-height: 72px; border: 0; border-radius: 16px; background: var(--fill); color: var(--label); text-align: center; font: 600 2.6rem/1 -apple-system, ui-rounded, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; }
-    .join button { min-height: 52px; border: 0; border-radius: 14px; background: var(--amber); color: #051230; font: 600 1.1rem/1 inherit; font-family: inherit; }
+    .join button { min-height: 52px; border: 0; border-radius: 14px; background: var(--amber); color: var(--k-accent-ink, #fff); font: 600 1.15rem/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
     .join p { margin: 0; color: var(--secondary); line-height: 1.4; }
     .status { position: fixed; left: 5vmin; bottom: 3vmin; color: var(--secondary); font-size: clamp(12px, 1.6vmin, 18px); }
+    .join .airplay { font-size: 0.9rem; padding-top: 12px; border-top: 1px solid rgba(84, 84, 88, 0.6); }
+    /* Fernseher-Bildfläche: Inhalte weg vom Rand (Overscan), Schrift nie zu klein für 3 m Abstand */
+    @media (min-width: 1200px) { .screen { padding: 5vmin 6vmin; } }
     [hidden] { display: none !important; }
     @media (orientation: portrait) { .screen { grid-template-columns: 1fr; grid-template-rows: 1fr auto; } .side { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); } .goal { display: none; } }
   </style>
@@ -66,6 +69,7 @@
       <input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" aria-label="Code" />
       <button type="submit">Verbinden</button>
       <p>Den Code zeigt das Spiel-Handy unter „Fernseher“. Dieses Gerät zeigt nur, was alle sehen dürfen – geheime Begriffe nie.</p>
+      <p class="airplay">Ohne zweites Gerät: Spiel auf dem iPad oder iPhone öffnen und per AirPlay aufs Apple TV spiegeln (Kontrollzentrum → Bildschirmsynchronisierung), am besten im Querformat.</p>
       <p id="err" style="color:#f58e84"></p>
     </form>
   </div>

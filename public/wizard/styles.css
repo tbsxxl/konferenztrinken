@@ -456,3 +456,6 @@ dialog::backdrop { background: var(--backdrop); }
 }
 
 @media (hover: hover) and (pointer: fine) { .scoreTable tbody tr:hover td { background: var(--primary-soft); } }
+
+/* iPad: alles eine Stufe größer (lesbar am Tisch und gespiegelt per AirPlay) */
+@media (min-width: 740px) and (min-height: 600px){ html{ font-size: 118.75%; } }
