@@ -1,16 +1,10 @@
 /* Klirr Standard-Skin („Clean“) für Wizard, Flip 7, Tic Tac Toe: Apple-Look, Hell/Dunkel wie das System,
    Hauptfarbe aus dem Hub (--k-accent). Funktionale Farben (Karten, Spieler, X/O, Wappen) bleiben. */
 :root { --k-accent: #0a84ff; --k-accent-ink: #ffffff; --k-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, system-ui, sans-serif; }
-:root[data-theme="dark"] {
-  --bg: #000000 !important; --surface: #1c1c1e !important; --surface-2: #2c2c2e !important;
-  --ink: #ffffff !important; --label: #ffffff !important; --ink-2: rgba(235, 235, 245, 0.68) !important; --label-2: rgba(235, 235, 245, 0.68) !important;
-  --ink-3: rgba(235, 235, 245, 0.55) !important; --label-3: rgba(235, 235, 245, 0.55) !important;
-  --line: rgba(84, 84, 88, 0.6) !important; --separator: rgba(84, 84, 88, 0.6) !important; --fill: rgba(120, 120, 128, 0.24) !important;
-  --sheet-bg: rgba(28, 28, 30, 0.96) !important; --glass: rgba(28, 28, 30, 0.82) !important; --glass-bg: rgba(28, 28, 30, 0.82) !important; --glass-strong: rgba(28, 28, 30, 0.94) !important;
+:root[data-theme="dark"] { --ink-2: rgba(235, 235, 245, 0.68) !important; --label-2: rgba(235, 235, 245, 0.68) !important;
+  --ink-3: rgba(235, 235, 245, 0.55) !important; --label-3: rgba(235, 235, 245, 0.55) !important; --fill: rgba(120, 120, 128, 0.24) !important; --glass-strong: rgba(28, 28, 30, 0.94) !important;
 }
-:root:not([data-theme="dark"]) {
-  --bg: #f2f2f7 !important; --surface: #ffffff !important; --surface-2: #e5e5ea !important;
-  --ink: #000000 !important; --label: #000000 !important; --ink-2: rgba(60, 60, 67, 0.72) !important; --label-2: rgba(60, 60, 67, 0.72) !important;
+:root:not([data-theme="dark"]) { --surface: #ffffff !important; --surface-2: #e5e5ea !important; --ink-2: rgba(60, 60, 67, 0.72) !important; --label-2: rgba(60, 60, 67, 0.72) !important;
   --ink-3: rgba(60, 60, 67, 0.6) !important; --label-3: rgba(60, 60, 67, 0.6) !important;
   --line: rgba(60, 60, 67, 0.2) !important; --separator: rgba(60, 60, 67, 0.2) !important; --fill: rgba(120, 120, 128, 0.12) !important;
   --sheet-bg: rgba(255, 255, 255, 0.96) !important; --glass: rgba(255, 255, 255, 0.82) !important; --glass-bg: rgba(255, 255, 255, 0.82) !important; --glass-strong: rgba(255, 255, 255, 0.94) !important;
@@ -21,7 +15,6 @@
   --font: var(--k-font) !important; --font-display: var(--k-font) !important; --font-round: var(--k-font) !important; --font-rounded: var(--k-font) !important;
 }
 html, body, html[data-theme] body, :root body.ios { background: var(--bg) !important; }
-body { font-family: var(--k-font); }
 .klirr-back { color: var(--k-accent) !important; }
 /* Tic Tac Toe: Namen unter X/O */
 .scoreboard__side { position: relative; cursor: pointer; }
@@ -30,8 +23,7 @@ body { font-family: var(--k-font); }
 .status-row { margin-bottom: 16px; }
 
 /* Apple-Feinschliff: Druck-Reaktion sofort, Leisten aus Material, Typografie */
-body { letter-spacing: 0; -webkit-font-smoothing: antialiased; }
-.topbar h1, .large-title, .brand h1 { letter-spacing: -0.025em !important; }
+body { font-family: var(--k-font); letter-spacing: 0; -webkit-font-smoothing: antialiased; }
 .btn, .iconBtn, .cell, .player__btn, .seat, .chip, .toolbar__btn, .seg button, .segmented button { -webkit-tap-highlight-color: transparent; transition: transform 0.12s cubic-bezier(0.25, 0.1, 0.25, 1), background-color 0.2s; }
 .btn:active:not(:disabled), .iconBtn:active, .cell:active, .player__btn:active, .chip:active, .toolbar__btn:active { transform: scale(0.97) !important; }
 .toolbar, .bottombar__row, .glass, .topbar { -webkit-backdrop-filter: blur(28px) saturate(180%) !important; backdrop-filter: blur(28px) saturate(180%) !important; }
@@ -41,7 +33,6 @@ body { letter-spacing: 0; -webkit-font-smoothing: antialiased; }
 /* Unslop: Satzschreibung statt gesperrter Versalien, Titel 600 */
 .eyebrow, .group__header, .match-summary__title, .career-toggle, .board__label, .menuSec h3, .menuGroup__title, .endCard__label, .player__name small, .rank__live {
   text-transform: none !important; letter-spacing: 0 !important; }
-.topbar h1, .large-title, .brand h1, .board__name, .player__name, .pCard__name { font-weight: 600 !important; }
 
 /* TV-Studio für Wizard, Flip 7, Tic Tac Toe */
 @font-face { font-family: "Klirr TV"; src: url(/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
