@@ -232,7 +232,7 @@ main { max-width: 720px; margin: 0 auto; padding: 14px calc(16px + var(--safe-r)
   border: 0; border-radius: 9px; background: transparent;
   font-weight: 650; font-size: 1rem; text-overflow: ellipsis;
 }
-.setupPlayer__name:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); }
+@media (hover: hover) and (pointer: fine) { .setupPlayer__name:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); } }
 .setupPlayer__name:focus { outline: none; background: var(--surface); box-shadow: 0 0 0 2px var(--primary); }
 .emptyHint { padding: 14px; border-radius: 14px; border: 1.5px dashed var(--line-strong); color: var(--ink-3); text-align: center; font-size: 0.9375rem; }
 .card__head h2 .muted { font-size: 0.875rem; margin-left: 4px; }
@@ -435,7 +435,7 @@ dialog::backdrop { background: var(--backdrop); }
 .scoreTable small.good { color: var(--good); }
 .scoreTable small.bad { color: var(--bad); }
 .scoreTable tbody tr { cursor: pointer; }
-.scoreTable tbody tr:hover td, .scoreTable tbody tr:focus-visible td { background: var(--primary-soft); }
+.scoreTable tbody tr:focus-visible td { background: var(--primary-soft); }
 .scoreTable tbody tr.editing td { background: var(--gold-soft); }
 .scoreTable tfoot .lead b { color: var(--gold-ink); }
 
@@ -454,3 +454,5 @@ dialog::backdrop { background: var(--backdrop); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+@media (hover: hover) and (pointer: fine) { .scoreTable tbody tr:hover td { background: var(--primary-soft); } }

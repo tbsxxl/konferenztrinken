@@ -535,7 +535,7 @@ main {
 .historyTable td.is-bust { color: var(--danger); }
 .historyTable td:has(.cellBtn) { padding: 0; }
 .cellBtn { width: 100%; min-height: 44px; padding: 9px 12px; border: 0; background: none; text-align: right; color: inherit; font: inherit; border-radius: 10px; }
-.cellBtn:hover, .cellBtn:active { background: var(--fill); }
+.cellBtn:active { background: var(--fill); }
 .historyTable small { color: var(--ink-2); }
 .tag {
   display: inline-grid; place-items: center; width: 17px; height: 17px; margin-left: 4px;
@@ -861,3 +861,5 @@ body.compact .board__meta { padding-left: 50px; font-size: 0.8235rem; }
   content: ""; position: absolute; left: 50%; top: 50%;
   width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
 }
+
+@media (hover: hover) and (pointer: fine) { .cellBtn:hover { background: var(--fill); } }

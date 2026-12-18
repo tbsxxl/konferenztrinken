@@ -4,6 +4,31 @@
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 
+// Offline: immer zuerst das Netz (neue Versionen sofort sichtbar), bei fehlendem Netz die zuletzt
+// geladene Fassung aus dem Cache. Nur eigene Dateien, keine /api/-Antworten (Live-Daten bleiben live).
+const CACHE = 'klirr-offline-v1';
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/') || url.pathname === '/sw.js') return;
+  const nav = req.mode === 'navigate';
+  e.respondWith((async () => {
+    const net = fetch(req);
+    net.catch(() => {});
+    try {
+      const res = nav ? await Promise.race([net, new Promise((_, rej) => setTimeout(() => rej(new Error('langsam')), 4000))]) : await net;
+      if (res.ok && res.type === 'basic') { const copy = res.clone(); e.waitUntil(caches.open(CACHE).then((c) => c.put(req, copy))); }
+      return res;
+    } catch (err) {
+      const hit = await caches.match(req, { ignoreSearch: nav });
+      if (hit) return hit;
+      if (nav) { const home = await caches.match('/'); if (home) return home; }
+      return net; // kein Cache: auf das langsame Netz warten (oder dessen Fehler zeigen)
+    }
+  })());
+});
+
 function idbGet(key) {
   return new Promise((resolve) => {
     const req = indexedDB.open('kt', 1);

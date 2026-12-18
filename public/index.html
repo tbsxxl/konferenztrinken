@@ -218,7 +218,7 @@
   .shout li { font: 900 clamp(3rem, 14.5vw, 6.5rem)/0.82 var(--g-loud); text-transform: uppercase; letter-spacing: -0.035em; hyphens: manual; overflow-wrap: break-word; }
   :root[data-drink="on"] .shout li:nth-child(even), :root:not([data-drink="on"]) .shout li:nth-child(even of :not(.drink-only)) { margin-left: 18vw; }
   .shout a.gm { display: inline-block; padding: 0.05em 0; color: var(--label); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: color 0.15s; }
-  .shout a.gm:active, .shout a.gm:hover { color: var(--person); }
+  .shout a.gm:active { color: var(--person); } @media (hover: hover) and (pointer: fine) { .shout a.gm:hover { color: var(--person); } }
   .shout .live { font-size: 0.3em; vertical-align: 0.95em; margin-left: 0.15em; letter-spacing: 0; text-transform: none; }
   #games li { animation: kl-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
   @media (prefers-reduced-motion: reduce) { #games li { animation: none; } }

@@ -62,7 +62,7 @@ html { font-size: 17px; }
 [hidden] { display: none !important; }
 html { background: var(--bg); }
 body {
-  margin: 0; min-height: 100vh; color: var(--label); font: 1rem/1.35 var(--font); letter-spacing: -0.01em;
+  margin: 0; min-height: 100vh; min-height: 100dvh; color: var(--label); font: 1rem/1.35 var(--font); letter-spacing: -0.01em;
   background:
     radial-gradient(120% 50% at 0% 0%, color-mix(in srgb, var(--accent) var(--glow), transparent), transparent 60%),
     radial-gradient(90% 40% at 100% 0%, color-mix(in srgb, var(--blue) 10%, transparent), transparent 60%),
@@ -464,3 +464,12 @@ h2.sec small { margin-left: auto; }
 .seg { display: flex; gap: 4px; background: var(--fill); border-radius: 14px; padding: 3px; }
 .seg button { flex: 1; min-width: 44px; min-height: 44px; border: 0; border-radius: 11px; background: transparent; color: var(--label); font: inherit; font-weight: 600; font-size: 0.9rem; }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+/* Spielregeln eingeklappt: Einstellungen stehen oben, die Regeln sind einen Tipp entfernt */
+.howto { padding: 0 16px !important; }
+.howto > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-weight: 600; cursor: pointer; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+.howto > summary::-webkit-details-marker { display: none; }
+.howto > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; opacity: 0.45; rotate: 45deg; translate: 0 -2px; transition: rotate 0.2s cubic-bezier(0.32, 0.72, 0, 1); }
+.howto[open] > summary::after { rotate: 225deg; translate: 0 2px; }
+.howto > .mode-info { margin: 0 !important; padding: 0 0 14px !important; }
+@media (prefers-reduced-motion: reduce) { .howto > summary::after { transition: none; } }

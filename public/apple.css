@@ -54,7 +54,7 @@
 }
 
 html { background: var(--night-deep); }
-body { background: linear-gradient(var(--night), var(--night-deep) 420px) var(--night-deep) no-repeat; min-height: 100vh; }
+body { background: linear-gradient(var(--night), var(--night-deep) 420px) var(--night-deep) no-repeat; min-height: 100vh; min-height: 100dvh; }
 ::selection { background: color-mix(in srgb, var(--w-orange-yellow) 45%, transparent); }
 :focus-visible { outline: 3px solid var(--focus) !important; outline-offset: 2px; }
 html { accent-color: var(--accent); caret-color: var(--w-orange-yellow); }

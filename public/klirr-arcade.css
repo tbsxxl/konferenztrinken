@@ -53,7 +53,7 @@
 html { background: var(--a-sky) !important; }
 body { font-family: var(--a-loud) !important; font-weight: 600; color: var(--a-ink);
   background: linear-gradient(180deg, var(--a-night) 0 var(--a-sky-top), var(--a-blue) var(--a-sky-top) calc(var(--a-sky-top) + 14px), var(--a-sky) calc(var(--a-sky-top) + 14px)) !important;
-  min-height: 100vh; }
+  min-height: 100vh; min-height: 100dvh; }
 body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none;
   background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.09) 0 1px, transparent 1px 3px); }
 /* Lichtleisten oben und unten, schwarzer Gehäuserand seitlich */
