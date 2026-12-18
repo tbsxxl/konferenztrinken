@@ -164,7 +164,7 @@
     /* ---------- Apple-Music-Gefühl: ruhiger Kopf, 3er-Raster, freie Listen ---------- */
     .brand { gap: 12px; margin: 8px 4px 2px; }
     .brand .glass-btn { margin-left: auto; width: 44px; height: 44px; flex: none; }
-    .more-done, .more-scrim { display: none; }
+    .more-done, .more-scrim, .studio { display: none; }
     /* iPad und quer: Hub breiter, Spiele in drei oder vier Spalten */
     @media (min-width: 740px) and (min-height: 600px), (orientation: landscape) and (max-height: 500px) { main { max-width: 1040px; } }
     .brand-mark { width: 44px; height: 44px; border-radius: 10px; }
@@ -268,6 +268,13 @@
     </a>
   </div>
   <p class="hero-sub" id="heroSub">Spiele für deine Runde</p>
+  <section class="studio" id="studio" aria-label="Eure Runde">
+    <p class="studio-greet" id="studioGreet">Hallo</p>
+    <div class="studio-row">
+      <button type="button" class="studio-avatars" id="studioAvatars" aria-label="Mitspieler bearbeiten"></button>
+      <p class="studio-sub" id="studioSub"></p>
+    </div>
+  </section>
   <p class="tv-bb" id="tvBB" hidden><b>Heute im Studio</b><span id="tvBBNames"></span></p>
   <h2 class="shelf-title tv-only">Spiele</h2>
   <div class="a-hud" aria-hidden="true">
@@ -390,6 +397,26 @@
   // Mitspieler (gemeinsame Liste aller Spiele)
   let roster = String(read('kt-names', '') || '').split('\n').map((s) => s.trim()).filter(Boolean);
   function save() { write('kt-names', roster.join('\n')); render(); }
+  // Persönlicher Kopf (Standard-Skin): Begrüßung nach Tageszeit, Avatare der Runde, wer am häufigsten gewonnen hat
+  function renderStudio() {
+    const h = new Date().getHours();
+    $('studioGreet').textContent = h >= 5 && h < 11 ? 'Guten Morgen' : h < 17 && h >= 11 ? 'Hallo' : h >= 17 && h < 23 ? 'Guten Abend' : 'Späte Runde';
+    const av = $('studioAvatars');
+    if (!roster.length) {
+      av.replaceChildren(el('span', { className: 'studio-add', textContent: '+' }));
+      av.setAttribute('aria-label', 'Mitspieler hinzufügen');
+      $('studioSub').textContent = 'Wer spielt mit?';
+      return;
+    }
+    const shown = roster.slice(0, 5);
+    av.replaceChildren(...shown.map((n, i) => el('span', { className: 'studio-av', textContent: n.slice(0, 1).toUpperCase(), style: `--c: ${PALETTE[i % PALETTE.length]}; --i: ${i}` })),
+      ...(roster.length > 5 ? [el('span', { className: 'studio-av more', textContent: `+${roster.length - 5}`, style: `--i: 5` })] : []));
+    av.setAttribute('aria-label', `${roster.length} Mitspieler bearbeiten`);
+    let wins = {}; try { wins = JSON.parse(localStorage.getItem('klirr-wins') || '{}'); } catch {}
+    const best = Object.entries(wins).filter(([n]) => roster.includes(n)).sort((a, b) => b[1] - a[1])[0];
+    const who = roster.length === 1 ? roster[0] : `${roster.length} im Studio`;
+    $('studioSub').replaceChildren(el('b', { textContent: who }), best ? el('span', { textContent: ` · ${best[0]} führt mit ${best[1]} ${best[1] === 1 ? 'Sieg' : 'Siegen'}` }) : el('span', { textContent: ' · Bereit für die erste Runde' }));
+  }
   function render() {
     const box = $('players');
     box.replaceChildren(...roster.map((name, i) => {
@@ -411,6 +438,7 @@
     $('count').textContent = roster.length ? roster.length : '';
     $('tvBB').hidden = !roster.length;
     $('tvBBNames').textContent = roster.length > 4 ? `${roster.slice(0, 3).join(', ')} und ${roster.length - 3} weitere` : roster.join(', ').replace(/, ([^,]*)$/, ' und $1');
+    renderStudio();
     $('hud1').textContent = roster[0] || '—';
     $('hud2').textContent = roster[1] || '—';
     $('hudCredit').textContent = roster.length;
@@ -432,7 +460,7 @@
   $('drinkMark').addEventListener('click', () => {
     const on = !drinkAll();
     try { localStorage.setItem('klirr-drink:all', on ? '1' : '0'); } catch {}
-    showDrink(on);
+    showDrink(on); requestAnimationFrame(() => setHero());
     const m = $('drinkMark');
     if (document.documentElement.dataset.skin === 'arcade') {
       if (on) { setTimeout(() => window.Klirr?.moment(), 250); window.Klirr?.note('Trinkmodus an'); }
@@ -442,6 +470,18 @@
       setTimeout(() => window.Klirr?.note(on ? 'Trinkmodus an' : 'Trinkmodus aus'), 650);
     }
   });
+
+  $('studioAvatars').addEventListener('click', () => {
+    const t = $('players'); t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(() => t.querySelector('input')?.focus({ preventScroll: true }), 450);
+  });
+  function setHero() {
+    const live = [...document.querySelectorAll('#games .live')].find((x) => !x.hidden);
+    const card = live ? live.closest('.gm') : [...document.querySelectorAll('#games .gm')].find((a) => a.offsetParent);
+    const c = card && getComputedStyle(card).getPropertyValue('--g').trim();
+    if (c) document.documentElement.style.setProperty('--hero', c);
+  }
+  setHero(); addEventListener('pageshow', setHero); document.addEventListener('klirr-drink', setHero);
 
   // Standard-Skin: Einstellungen als Blatt hinter dem Knopf oben rechts (Arcade: Liste bleibt unten im Hub)
   (function () {

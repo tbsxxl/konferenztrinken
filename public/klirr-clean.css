@@ -537,3 +537,59 @@ html.more-open, html.more-open body { overflow: hidden; }
   #players, #hofBox, .foot { max-width: 620px; }
   .shout .gm .name { font-size: 1.05rem !important; }
 }
+
+/* =====================================================================
+   SPIELESAAL MIT CHARAKTER (Dezember 2026)
+   Schrift: Bricolage Grotesque (OFL, variabel: Stärke, Breite, optische Größe) für Logo, Titel, Zahlen.
+   Hintergrund nimmt die Farbe des obersten oder laufenden Spiels auf (--hero). Kopf mit Begrüßung und Runde.
+   Karten kommen gestaffelt rein, Motive bewegen sich beim Scrollen leicht mit.
+   ===================================================================== */
+@font-face { font-family: "Klirr Display"; src: url(/fonts/bricolage-grotesque-latin.woff2) format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+:root { --tv: "Klirr Display", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif; --hero: var(--k-accent); }
+.hero-title, .topbar h1, .large-title, h1.title, .brand h1, .shout .gm .name, .shelf-title {
+  font-family: var(--tv) !important; font-optical-sizing: auto; font-variation-settings: "wdth" 88; }
+.brand .hero-title { font-weight: 800 !important; font-size: 2.6rem !important; letter-spacing: -0.045em !important; }
+.topbar h1, .large-title, h1.title { font-weight: 800 !important; letter-spacing: -0.04em !important; }
+.shout .gm .name { font-weight: 750 !important; letter-spacing: -0.025em !important; font-size: 1.2rem !important; }
+.shout li:nth-child(2) .gm .name, :root[data-drink="on"] .shout li:nth-child(1) .gm .name, :root[data-drink="on"] .shout li:nth-child(2) .gm .name { font-size: 1.7rem !important; letter-spacing: -0.035em !important; }
+.shelf-title { font-weight: 750 !important; letter-spacing: -0.03em !important; }
+
+/* Hintergrund in der Farbe des Spiels: weiches Licht von oben, nur im Hub */
+html:has(#games) body { background: radial-gradient(130% 520px at 50% -120px, color-mix(in srgb, var(--hero) 38%, transparent), transparent 72%) no-repeat, var(--studio) !important;
+  transition: background 0.6s ease; }
+@media (prefers-color-scheme: light) { html:has(#games) body { background: radial-gradient(130% 520px at 50% -120px, color-mix(in srgb, var(--hero) 22%, transparent), transparent 72%) no-repeat, var(--studio) !important; } }
+
+/* Persönlicher Kopf */
+.hero-sub, .tv-bb { display: none !important; }
+.studio { display: block; margin: 22px 4px 4px; }
+.studio-greet { margin: 0; font: 750 2.1rem/1.05 var(--tv); letter-spacing: -0.04em; font-variation-settings: "wdth" 85; color: var(--label); }
+.studio-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.studio-avatars { display: inline-flex; padding: 0; border: 0; background: none; cursor: pointer; min-height: 44px; align-items: center; -webkit-tap-highlight-color: transparent; }
+.studio-av, .studio-add { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; margin-left: -10px; background: var(--c, var(--fill)); color: #111;
+  font: 750 1rem/1 var(--tv); box-shadow: 0 0 0 3px var(--studio); }
+.studio-av:first-child, .studio-add { margin-left: 0; }
+.studio-av.more { background: var(--pult-2); color: var(--label); font-size: 0.8rem; }
+.studio-add { background: var(--k-accent); color: var(--k-accent-ink); font-size: 1.4rem; font-weight: 500; }
+.studio-avatars:active { transform: scale(0.96); }
+.studio-sub { margin: 0; color: var(--secondary); font-size: 0.95rem; line-height: 1.3; }
+.studio-sub b { color: var(--label); font-weight: 600; }
+.brand { margin-bottom: 0 !important; }
+h2.shelf-title.tv-only { margin-top: 28px !important; }
+
+/* Bewegung: Avatare und Karten kommen gestaffelt, Karten federn beim Antippen */
+@media (prefers-reduced-motion: no-preference) {
+  .studio-av { animation: kl-pop 0.5s calc(var(--i) * 45ms + 80ms) cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+  .shout li { animation: kl-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .shout li:nth-child(1) { animation-delay: 0.04s; } .shout li:nth-child(2) { animation-delay: 0.08s; } .shout li:nth-child(3) { animation-delay: 0.13s; }
+  .shout li:nth-child(4) { animation-delay: 0.18s; } .shout li:nth-child(5) { animation-delay: 0.23s; } .shout li:nth-child(6) { animation-delay: 0.28s; }
+  .shout li:nth-child(7) { animation-delay: 0.33s; } .shout li:nth-child(8) { animation-delay: 0.38s; }
+  .shout .gm { transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) !important; }
+  .shout .gm:active { transform: scale(0.96) !important; transition-duration: 0.12s !important; }
+  /* Motiv wandert beim Scrollen ein Stück (nur wo Scroll-Animationen gehen) */
+  @supports (animation-timeline: view()) {
+    .shout .gm::before { animation: kl-drift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+  }
+}
+@keyframes kl-pop { from { opacity: 0; transform: scale(0.4); } }
+@keyframes kl-rise { from { opacity: 0; transform: translateY(18px) scale(0.97); } }
+@keyframes kl-drift { from { transform: translateY(14px) rotate(-3deg); } to { transform: translateY(-14px) rotate(3deg); } }
