@@ -164,6 +164,7 @@
     /* ---------- Apple-Music-Gefühl: ruhiger Kopf, 3er-Raster, freie Listen ---------- */
     .brand { gap: 12px; margin: 8px 4px 2px; }
     .brand .glass-btn { margin-left: auto; width: 44px; height: 44px; flex: none; }
+    .more-done, .more-scrim { display: none; }
     .brand-mark { width: 44px; height: 44px; border-radius: 10px; }
     .wordmark { font-size: 2.125rem; }
     .hero-sub { margin: 4px 4px 24px; font-size: 0.94rem; }
@@ -260,13 +261,13 @@
       </svg>
     </button>
     <h1 class="hero-title wordmark">Klirr<span class="perl" aria-hidden="true"></span></h1>
-    <a class="glass-btn glass" href="/datenschutz.html" aria-label="Datenschutz und Infos">
+    <a class="glass-btn glass" id="moreBtn" href="/datenschutz.html" aria-label="Einstellungen und Infos" aria-controls="more">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg>
     </a>
   </div>
   <p class="hero-sub" id="heroSub">Spiele für deine Runde</p>
   <p class="tv-bb" id="tvBB" hidden><b>Heute im Studio</b><span id="tvBBNames"></span></p>
-  <h2 class="shelf-title tv-only">Programm</h2>
+  <h2 class="shelf-title tv-only">Spiele</h2>
   <div class="a-hud" aria-hidden="true">
     <div class="a-pl"><b>1P <i id="hud1">—</i></b><span class="a-bar"><span style="width:82%"></span></span><b>2P <i id="hud2">—</i></b><span class="a-bar"><span style="width:64%"></span></span></div>
     <p class="a-coin a-loud">Mitmachen<small>+ Spieler</small></p>
@@ -295,7 +296,8 @@
     <ol class="list hof" id="hof"></ol>
     <button type="button" class="hof-reset" id="hofReset">Bestenliste zurücksetzen</button>
   </section>
-  <h2 class="shelf-title">Mehr</h2>
+  <section class="more" id="more" aria-label="Einstellungen">
+  <div class="more-head"><h2 class="shelf-title">Mehr</h2><button type="button" class="more-done" id="moreDone">Fertig</button></div>
   <div class="list links" style="padding: 0 14px">
     <a class="prow" href="/datenschutz.html"><span class="ico" style="--t:#636366" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><span>Datenschutz</span><span class="chev" aria-hidden="true">›</span></a>
     <a class="prow" href="/tv.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M8.5 20h7M12 16.5V20"/></svg></span><span>Am Fernseher anzeigen<small>Zweites Gerät, Code vom Spiel-Handy</small></span><span class="chev" aria-hidden="true">›</span></a>
@@ -305,6 +307,8 @@
     <label class="prow" id="scanRow"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M6.5 9h11M6.5 12h11M6.5 15h11"/></svg></span><span>Bildschirmzeilen<small>Feine Querlinien wie auf alten Röhren</small></span><input type="checkbox" class="switch" id="scanSwitch" /></label>
     <div class="prow" id="installRow"><span class="ico" style="--t:#0a84ff" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M7 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg></span><span>Zum Home-Bildschirm<small>In Safari über „Teilen“</small></span><span></span></div>
   </div>
+  </section>
+  <div class="more-scrim" id="moreScrim" hidden></div>
 
   <div class="a-foot" aria-hidden="true"><p class="a-loud a-gold"><span id="hudCredit">0</span> Spieler</p><p class="a-credits">Credits: <span id="hudCredit2">0</span></p></div>
   <footer class="drink-only">Trinkt verantwortungsvoll · Wasser zwischendurch · Alkoholfrei zählt auch.</footer>
@@ -436,6 +440,22 @@
       setTimeout(() => window.Klirr?.note(on ? 'Trinkmodus an' : 'Trinkmodus aus'), 650);
     }
   });
+
+  // Standard-Skin: Einstellungen als Blatt hinter dem Knopf oben rechts (Arcade: Liste bleibt unten im Hub)
+  (function () {
+    if (document.documentElement.dataset.skin === 'arcade') return;
+    const more = $('more'), scrim = $('moreScrim'), btn = $('moreBtn');
+    const set = (open) => {
+      more.classList.toggle('is-open', open); scrim.hidden = !open;
+      document.documentElement.classList.toggle('more-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) $('moreDone').focus({ preventScroll: true }); else btn.focus({ preventScroll: true });
+    };
+    btn.addEventListener('click', (e) => { e.preventDefault(); set(true); });
+    $('moreDone').addEventListener('click', () => set(false));
+    scrim.addEventListener('click', () => set(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && more.classList.contains('is-open')) set(false); });
+  })();
 
   // Sound, Tastentöne und Bestenliste (klirr-arcade.js)
   const lsGet = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
