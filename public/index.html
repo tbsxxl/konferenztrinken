@@ -471,6 +471,14 @@
     }
   });
 
+  // Karte → Spielkopf: nur die angetippte Karte bekommt den Namen für den Seitenübergang
+  document.getElementById('games').addEventListener('click', (e) => {
+    const a = e.target.closest('a.gm'); if (!a) return;
+    document.querySelectorAll('#games .gm').forEach((x) => { x.style.viewTransitionName = ''; });
+    a.style.viewTransitionName = 'klirr-game';
+  });
+  addEventListener('pageshow', () => document.querySelectorAll('#games .gm').forEach((x) => { x.style.viewTransitionName = ''; }));
+
   $('studioAvatars').addEventListener('click', () => {
     const t = $('players'); t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
     setTimeout(() => t.querySelector('input')?.focus({ preventScroll: true }), 450);

@@ -562,7 +562,7 @@ html:has(#games) body { background: radial-gradient(130% 520px at 50% -120px, co
 /* Persönlicher Kopf */
 .hero-sub, .tv-bb { display: none !important; }
 .studio { display: block; margin: 22px 4px 4px; }
-.studio-greet { margin: 0; font: 750 2.1rem/1.05 var(--tv); letter-spacing: -0.04em; font-variation-settings: "wdth" 85; color: var(--label); }
+.studio-greet { margin: 0; font: 750 clamp(2.4rem, 11vw, 3.1rem)/0.95 var(--tv); letter-spacing: -0.04em; font-variation-settings: "wdth" 85; color: var(--label); }
 .studio-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
 .studio-avatars { display: inline-flex; padding: 0; border: 0; background: none; cursor: pointer; min-height: 44px; align-items: center; -webkit-tap-highlight-color: transparent; }
 .studio-av, .studio-add { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; margin-left: -10px; background: var(--c, var(--fill)); color: #111;
@@ -578,12 +578,12 @@ h2.shelf-title.tv-only { margin-top: 28px !important; }
 
 /* Bewegung: Avatare und Karten kommen gestaffelt, Karten federn beim Antippen */
 @media (prefers-reduced-motion: no-preference) {
-  .studio-av { animation: kl-pop 0.5s calc(var(--i) * 45ms + 80ms) cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+  .studio-av { animation: kl-pop 0.5s calc(var(--i) * 45ms + 80ms) cubic-bezier(0.22, 1, 0.36, 1) both; }
   .shout li { animation: kl-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
   .shout li:nth-child(1) { animation-delay: 0.04s; } .shout li:nth-child(2) { animation-delay: 0.08s; } .shout li:nth-child(3) { animation-delay: 0.13s; }
   .shout li:nth-child(4) { animation-delay: 0.18s; } .shout li:nth-child(5) { animation-delay: 0.23s; } .shout li:nth-child(6) { animation-delay: 0.28s; }
   .shout li:nth-child(7) { animation-delay: 0.33s; } .shout li:nth-child(8) { animation-delay: 0.38s; }
-  .shout .gm { transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) !important; }
+  .shout .gm { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important; }
   .shout .gm:active { transform: scale(0.96) !important; transition-duration: 0.12s !important; }
   /* Motiv wandert beim Scrollen ein Stück (nur wo Scroll-Animationen gehen) */
   @supports (animation-timeline: view()) {
@@ -593,3 +593,38 @@ h2.shelf-title.tv-only { margin-top: 28px !important; }
 @keyframes kl-pop { from { opacity: 0; transform: scale(0.4); } }
 @keyframes kl-rise { from { opacity: 0; transform: translateY(18px) scale(0.97); } }
 @keyframes kl-drift { from { transform: translateY(14px) rotate(-3deg); } to { transform: translateY(-14px) rotate(3deg); } }
+
+/* =====================================================================
+   SPIELKOPF (Dezember 2026): Die Karte aus dem Spielesaal öffnet sich zur Spielseite.
+   Gleiche Farbe, gleiches Motiv, gleiche Schrift; Titel oben, Untertitel darunter wie auf der Karte.
+   ===================================================================== */
+body:has(a.back-link) .lt > div { flex-direction: column-reverse !important; gap: 6px !important; }
+body:has(a.back-link) .lt h1 { font-family: var(--tv) !important; font-weight: 750 !important; letter-spacing: -0.035em !important; font-variation-settings: "wdth" 88; }
+body:has(a.back-link) .lt .eyebrow:empty { display: none; }
+/* Licht in der Spielfarbe von oben, wie im Saal */
+html:has(a.back-link) body { background: radial-gradient(130% 420px at 50% -140px, color-mix(in srgb, var(--game) 30%, transparent), transparent 72%) no-repeat, var(--studio, var(--bg)) !important; }
+@media (prefers-color-scheme: light) { html:has(a.back-link) body { background: radial-gradient(130% 420px at 50% -140px, color-mix(in srgb, var(--game) 16%, transparent), transparent 72%) no-repeat, var(--studio, var(--bg)) !important; } }
+
+/* Die Tafel: nur auf dem ersten Bildschirm eines Spiels */
+:is(#setup, #auslosung) > .lt { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end;
+  min-height: 176px; margin: 12px 0 20px !important; padding: 20px !important; border-radius: var(--card-r, 22px);
+  background: radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.16), transparent 55%), linear-gradient(170deg, color-mix(in srgb, var(--game) 92%, #000) 0%, color-mix(in srgb, var(--game) 62%, #000) 100%);
+  box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--game) 70%, #000); view-transition-name: klirr-game; }
+:is(#setup, #auslosung) > .lt::before { content: ""; position: absolute; z-index: -1; right: -6%; bottom: 8%; width: 46%; aspect-ratio: 1;
+  background: rgba(255, 255, 255, 0.14); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; rotate: -8deg; }
+:is(#setup, #auslosung) > .lt::after { content: ""; position: absolute; left: 20px; top: 20px; width: 28px; height: 28px;
+  background: #fff; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+:is(#setup, #auslosung) > .lt h1 { color: #fff !important; font-size: clamp(2.2rem, 10vw, 3rem) !important; line-height: 0.95 !important; text-wrap: balance; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.18); }
+html body :is(#setup, #auslosung) > .lt .eyebrow { color: rgba(255, 255, 255, 0.82) !important; font-weight: 500 !important; }
+:is(#setup, #auslosung) > .lt > div { max-width: 78%; }
+/* Zurück-Link sitzt über der Tafel, nicht in ihr */
+body:has(#setup:not([hidden]), #auslosung:not([hidden])) .back-link { color: var(--label) !important; }
+
+/* Übergang Karte → Tafel (Safari 18.2+, Chrome 126+); ohne Unterstützung einfach ein normaler Seitenwechsel */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(klirr-game) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  ::view-transition-old(klirr-game), ::view-transition-new(klirr-game) { height: 100%; object-fit: cover; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }
+  :is(#setup, #auslosung) > .lt ~ * { animation: kl-rise 0.5s 0.12s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+}

@@ -54,3 +54,12 @@ html[data-theme="dark"] body { background: #000000 !important; }
 .topbar h1, .large-title, .brand h1, .board__name, .board__score, .player__name, .player__total b, .pCard__name, .roundCard__num, .scoreboard__score, .rank__name {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, system-ui, sans-serif !important; letter-spacing: -0.02em !important; }
 .topbar h1, .large-title, .brand h1 { font-weight: 800 !important; font-size: 2.1rem !important; letter-spacing: -0.035em !important; }
+
+/* Spielkopf (Dezember 2026): wie die Klirr-Spiele – Titel in Bricolage Grotesque, Licht in der Spielfarbe von oben */
+@font-face { font-family: "Klirr Display"; src: url(/fonts/bricolage-grotesque-latin.woff2) format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+.topbar h1, .large-title, .brand h1 { font-family: "Klirr Display", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif !important; font-weight: 750 !important;
+  font-size: clamp(2.2rem, 10vw, 2.8rem) !important; line-height: 0.95 !important; font-variation-settings: "wdth" 88; }
+html body, html[data-theme] body, :root body.ios, html[data-theme="dark"] body {
+  background: radial-gradient(130% 420px at 50% -140px, color-mix(in srgb, var(--game, transparent) 30%, transparent), transparent 72%) no-repeat, var(--bg) !important; }
+html:not([data-theme="dark"]) body, html:not([data-theme="dark"]) body.ios {
+  background: radial-gradient(130% 420px at 50% -140px, color-mix(in srgb, var(--game, transparent) 16%, transparent), transparent 72%) no-repeat, var(--bg) !important; }
