@@ -631,3 +631,41 @@ body:has(#setup:not([hidden]), #auslosung:not([hidden])) .back-link { color: var
 
 /* Hauptknöpfe in der Spielfarbe (helle Spielfarben mit dunkler Schrift, sonst abgedunkelt mit weißer – beides AA) */
 body:has(a.back-link) .btn:not(.ghost):not(:disabled) { background: var(--game-btn, var(--k-accent)) !important; color: var(--game-ink, var(--k-accent-ink)) !important; }
+
+/* =====================================================================
+   SPIELFARBE ALS ATMOSPHÄRE (Dezember 2026): jede Spielseite gehört ihrem Spiel.
+   Flächen tragen einen Hauch der Spielfarbe, gewählte Optionen sind in Spielfarbe,
+   Abschnittstitel sprechen in der Display-Schrift statt als graue Etiketten.
+   ===================================================================== */
+body:has(a.back-link), body:has(a.back-link) :is(.list, .empty, .game, .ticker, .todo, .surface, .sheet, .qcard) {
+  --pult: color-mix(in srgb, var(--game) 12%, #161618); --pult-2: color-mix(in srgb, var(--game) 20%, #202022);
+  --cell: var(--pult); --cell2: var(--pult-2); --fill: color-mix(in srgb, var(--game) 20%, rgba(120, 120, 128, 0.2));
+  --sep: color-mix(in srgb, var(--game) 22%, rgba(84, 84, 88, 0.5)); --tvline: var(--sep); }
+@media (prefers-color-scheme: light) {
+  body:has(a.back-link), body:has(a.back-link) :is(.list, .empty, .game, .ticker, .todo, .surface, .sheet, .qcard) {
+    --pult: color-mix(in srgb, var(--game) 4%, #ffffff); --pult-2: color-mix(in srgb, var(--game) 8%, #ffffff);
+    --fill: color-mix(in srgb, var(--game) 12%, rgba(12, 22, 51, 0.04)); --sep: color-mix(in srgb, var(--game) 14%, rgba(0, 0, 0, 0.06)); }
+  html:has(a.back-link) body { --studio: color-mix(in srgb, var(--game) 6%, #f5f5f7); --bg: var(--studio); }
+}
+/* Gewählt = Spielfarbe (gleiche kontrastsichere Paare wie die Hauptknöpfe) */
+body:has(a.back-link) :is(.seg, .mini, .cats, .levels) button[aria-pressed="true"] { background: var(--game-btn) !important; color: var(--game-ink) !important; box-shadow: 0 4px 14px -6px var(--game) !important; }
+body:has(a.back-link) :is(.seg, .mini, .levels) button[aria-pressed="true"] small { color: inherit !important; opacity: 1 !important; }
+@media (prefers-reduced-motion: no-preference) {
+  body:has(a.back-link) :is(.seg, .mini, .cats, .levels) button { transition: background-color 0.25s ease, color 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important; }
+  body:has(a.back-link) :is(.seg, .mini, .cats, .levels) button:active { transform: scale(0.95); transition-duration: 0.1s !important; }
+}
+/* Abschnittstitel: Stimme statt Etikett */
+body:has(a.back-link) h2.sec { font: 750 1.3rem/1.1 var(--tv) !important; letter-spacing: -0.025em !important; color: var(--label) !important; font-variation-settings: "wdth" 90; margin: 28px 4px 10px !important; }
+body:has(a.back-link) h2.sec small { font: 500 0.85rem/1 var(--k-font) !important; color: var(--secondary) !important; letter-spacing: 0 !important; }
+body:has(a.back-link) h2.sec::before { display: none !important; }
+/* „So geht’s“ und Links in Spielfarbe statt Systemblau, wo sie lesbar bleibt */
+body:has(a.back-link) .howto summary::marker, body:has(a.back-link) .howto summary::after { color: var(--game) !important; }
+/* Textaktionen auf getönten Flächen: aufgehellt (dunkel) bzw. abgedunkelt (hell), damit sie AA halten */
+body:has(a.back-link) :is(.cell.action, .edit-teams > summary) { color: color-mix(in srgb, var(--k-accent) 72%, #fff) !important; }
+body:has(a.back-link) .cell.danger { color: #ff6961 !important; }
+@media (prefers-color-scheme: light) {
+  body:has(a.back-link) :is(.cell.action, .edit-teams > summary) { color: color-mix(in srgb, var(--k-accent) 78%, #000) !important; }
+  body:has(a.back-link) .cell.danger { color: #d70015 !important; }
+}
+@media (prefers-color-scheme: dark) { body:has(a.back-link) :is(.judge .no, .judge .wrong, .guess .no) { background: color-mix(in srgb, #ff453a 16%, #141416) !important; } }
+@media (prefers-color-scheme: light) { body:has(a.back-link) .qcat { color: color-mix(in srgb, var(--game) 68%, #000) !important; } }
