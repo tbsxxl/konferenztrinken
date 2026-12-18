@@ -33,7 +33,7 @@ body *:not(.wt):not(.cells *):not(code) { font-family: inherit; }
 .btn:not(.ghost) { background: var(--k-accent) !important; color: var(--k-accent-ink) !important; box-shadow: none !important; }
 .btn.ghost, .cta-bar .btn.ghost { box-shadow: none !important; }
 .seg button[aria-pressed="true"] { background: var(--cell) !important; color: var(--label) !important; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18) !important; }
-@media (prefers-color-scheme: dark) { .seg button[aria-pressed="true"] { background: #636366 !important; } }
+@media (prefers-color-scheme: dark) { .seg button[aria-pressed="true"] { background: #636366 !important; } .seg button[aria-pressed="true"] small { color: rgba(255, 255, 255, 0.92) !important; opacity: 1 !important; } }
 .switch:checked, input.switch:checked { background: var(--k-ok) !important; }
 
 /* Richtig / Falsch */
@@ -254,7 +254,7 @@ html body .turn span { align-items: center; font-size: 0.9rem !important; margin
 /* Quizwand: Felder wie eine Studiowand */
 .wt { border-radius: 6px !important; font-weight: 800 !important; font-size: 1.5rem !important; }
 .wh { font-family: var(--k-font) !important; font-size: 0.7rem !important; }
-.qv { background: radial-gradient(70% 260px at 50% 0, rgba(200, 220, 255, 0.18), transparent 75%) no-repeat, var(--studio) !important; }
+.qv { background: var(--studio) !important; }
 
 /* Bestenliste als Pulte */
 .hof { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; padding: 0 !important; background: none !important; }
@@ -294,9 +294,9 @@ html body .turn, html body .turn b, html body .turn span { border-radius: 0 !imp
   --ok: var(--k-ok); --bad: var(--k-bad); --red: #ff453a; --green: #30d158;
   color-scheme: dark;
   --bg: var(--studio); --night: var(--studio); --night-deep: var(--studio);
-  --cell: var(--pult); --cell2: var(--pult-2); --sep: var(--tvline); --fill: rgba(160, 190, 255, 0.12); --studio: #0b1020; --pult: #141a2e; --pult-2: #1a2138; --tvline: rgba(255, 255, 255, 0.08); --gold: #e8c46a;
-  --label: #f2f3f7; --secondary: rgba(235, 238, 245, 0.62); --tertiary: rgba(235, 238, 245, 0.42); }
-.list, .empty, .game, .ticker, .todo, .surface, .sheet, .qcard { --fill: rgba(160, 190, 255, 0.12); --label: #f2f3f7; --secondary: rgba(235, 238, 245, 0.62); --tertiary: rgba(235, 238, 245, 0.42); --sep: rgba(255, 255, 255, 0.08); }
+  --cell: var(--pult); --cell2: var(--pult-2); --sep: var(--tvline); --fill: rgba(120, 120, 128, 0.24); --studio: #000000; --pult: #1c1c1e; --pult-2: #2c2c2e; --tvline: rgba(84, 84, 88, 0.6); --gold: #e8c46a;
+  --label: #f5f5f7; --secondary: rgba(235, 235, 245, 0.62); --tertiary: rgba(235, 235, 245, 0.4); }
+.list, .empty, .game, .ticker, .todo, .surface, .sheet, .qcard { --fill: rgba(120, 120, 128, 0.24); --label: #f5f5f7; --secondary: rgba(235, 235, 245, 0.62); --tertiary: rgba(235, 235, 245, 0.4); --sep: rgba(84, 84, 88, 0.6); }
 @media (prefers-color-scheme: light) {
   :root {
     --g-naples: #000000; --person: var(--label);
@@ -308,7 +308,7 @@ html body .turn, html body .turn b, html body .turn span { border-radius: 0 !imp
     --label: #111216; --secondary: rgba(17, 18, 22, 0.6); --tertiary: rgba(17, 18, 22, 0.42); }
   .list, .empty, .game, .ticker, .todo, .surface, .sheet, .qcard { --fill: rgba(12, 22, 51, 0.06); --label: #111216; --secondary: rgba(17, 18, 22, 0.6); --tertiary: rgba(17, 18, 22, 0.42); --sep: rgba(0, 0, 0, 0.07); }
 }
-html, body { background: radial-gradient(80% 240px at 50% 0, rgba(255, 255, 255, 0.06), transparent 80%) no-repeat, var(--studio) !important; }
+html, body { background: var(--studio) !important; }
 @media (prefers-color-scheme: light) { html, body { background: var(--studio) !important; } }
 
 /* Schrift: TV-Schrift nur für Logo, Seitentitel und Zahlen; alles andere System, 600 */
@@ -337,6 +337,7 @@ html, body { background: radial-gradient(80% 240px at 50% 0, rgba(255, 255, 255,
 
 /* Pulte: neutral, Farbe als Punkt vor dem Namen */
 .dp, .sc, html body .board .t, .bet { border: 1px solid var(--tvline) !important; border-top: 1px solid var(--tvline) !important; background: var(--pult) !important; border-radius: 12px !important; }
+.bet small { color: var(--secondary) !important; opacity: 1 !important; }
 .dp b::before, .sc small::before, html body .board .t small::before, .bet b::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-right: 7px; vertical-align: 2px; }
 html body .board .t small::before { display: inline-block !important; }
 .hof-row { border-top: 1px solid var(--tvline) !important; border-radius: 12px !important; }
