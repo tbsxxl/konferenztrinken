@@ -63,3 +63,6 @@ html body, html[data-theme] body, :root body.ios, html[data-theme="dark"] body {
   background: radial-gradient(130% 420px at 50% -140px, color-mix(in srgb, var(--game, transparent) 30%, transparent), transparent 72%) no-repeat, var(--bg) !important; }
 html:not([data-theme="dark"]) body, html:not([data-theme="dark"]) body.ios {
   background: radial-gradient(130% 420px at 50% -140px, color-mix(in srgb, var(--game, transparent) 16%, transparent), transparent 72%) no-repeat, var(--bg) !important; }
+
+/* Hauptknöpfe in der Spielfarbe */
+.btn--primary:not(:disabled), .btn-primary:not(:disabled), #primaryBtn:not(:disabled) { background: var(--game-btn, var(--k-accent)) !important; color: var(--game-ink, var(--k-accent-ink)) !important; }

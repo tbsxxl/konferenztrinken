@@ -628,3 +628,6 @@ body:has(#setup:not([hidden]), #auslosung:not([hidden])) .back-link { color: var
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }
   :is(#setup, #auslosung) > .lt ~ * { animation: kl-rise 0.5s 0.12s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 }
+
+/* Hauptknöpfe in der Spielfarbe (helle Spielfarben mit dunkler Schrift, sonst abgedunkelt mit weißer – beides AA) */
+body:has(a.back-link) .btn:not(.ghost):not(:disabled) { background: var(--game-btn, var(--k-accent)) !important; color: var(--game-ink, var(--k-accent-ink)) !important; }
