@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="darkreader-lock" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#051230" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#051230" media="(prefers-color-scheme: light)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <title>Hausnummer · Klirr</title>
+  <meta name="description" content="Schätzen, setzen, bluffen: Wer am nächsten an der Zahl liegt oder als Letzter übrig bleibt, holt den Pot." />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <link rel="stylesheet" href="/app.css" />
+  <link rel="stylesheet" href="/apple.css" />
+  <script src="/klirr.js" defer></script>
+  <style>
+    :root { --accent: #8a6a43; --accent-fill: #8a6a43; --accent-ink: #fff; }
+    :root[data-drink="off"] .drink-only { display: none !important; }
+    .cell .sub { display: block; color: var(--secondary); font-size: 0.8rem; margin-top: 2px; }
+    .mode-info { padding: 0 16px 16px; color: var(--secondary); font-size: 0.9rem; line-height: 1.4; }
+    .cell.wrap .seg { flex: 1 1 100%; }
+    .seg { display: flex; gap: 4px; background: var(--fill); border-radius: 14px; padding: 3px; }
+    .seg button { flex: 1; min-width: 44px; min-height: 44px; border: 0; border-radius: 11px; background: transparent; color: var(--label); font: inherit; font-weight: 600; font-size: 0.9rem; }
+    .seg.big button { min-height: 58px; font-size: 1rem; }
+    .seg.big button small { display: block; font-weight: 500; font-size: 0.75rem; opacity: 0.8; margin-top: 2px; }
+    .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+    .cats { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px; }
+    .cats button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--fill); color: var(--label); font: inherit; font-weight: 600; font-size: 0.9rem; }
+    .cats button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+    .cta-bar { position: sticky; bottom: 0; z-index: 5; margin: 16px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(5, 18, 48, 0.85) 30%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    @media (prefers-color-scheme: light) { .cta-bar { background: linear-gradient(rgba(242, 242, 247, 0), rgba(242, 242, 247, 0.9) 30%); } }
+    .cta-bar .btn { margin-top: 0; }
+    .cta-bar .btn + .btn { margin-top: 8px; }
+    .mini { display: flex; gap: 8px; margin-top: 12px; }
+    .mini button { flex: 1; min-height: 44px; border: 0; border-radius: 999px; background: var(--fill); color: var(--label); font: inherit; font-weight: 600; }
+
+    /* Frage */
+    .hq { position: relative; margin-top: 8px; border-radius: 24px; padding: 20px; color: #fff; overflow: hidden;
+      background: radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.14), transparent 55%), linear-gradient(170deg, #7d6545, #4a3a26); box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.5); }
+    .hq .cat { font-weight: 600; font-size: 0.85rem; opacity: 0.85; }
+    .hq .q { margin: 6px 0 0; font: 700 1.45rem/1.2 var(--tv, -apple-system, sans-serif); letter-spacing: -0.015em; text-wrap: balance; }
+    .hq .pot { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+    .hq .pot span { font-weight: 600; opacity: 0.85; }
+    .hq .pot b { font: 750 2rem/1 var(--tv, -apple-system, sans-serif); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .hints { display: grid; gap: 8px; margin-top: 12px; }
+    .hint { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; background: var(--cell, var(--fill)); }
+    .hint .n { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--fill); font-weight: 700; font-size: 0.85rem; }
+    .hint.open .n { background: var(--game-btn, var(--accent)); color: var(--game-ink, #fff); }
+    .hint b { font-weight: 650; font-variant-numeric: tabular-nums; }
+    .hint.locked { color: var(--secondary); }
+    @keyframes hintIn { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+    .hint.fresh { animation: hintIn 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Tisch */
+    .table { margin-top: 12px; }
+    .seat { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 16px; position: relative; }
+    .seat + .seat::before { content: ""; position: absolute; top: 0; left: 60px; right: 0; border-top: 0.5px solid var(--sep); }
+    .seat .ini { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #111; font-weight: 750; }
+    .seat .nm { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .seat .sst { display: block; color: var(--secondary); font-size: 0.8rem; font-weight: 500; margin-top: 1px; }
+    .seat .ch { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .seat .ch small { display: block; color: var(--secondary); font-size: 0.75rem; font-weight: 500; }
+    .seat.now { background: color-mix(in srgb, var(--c) 16%, transparent); }
+    .seat.now .nm::after { content: " ist dran"; color: var(--secondary); font-weight: 500; }
+    .seat.gone { opacity: 0.45; }
+
+    /* Aktionen */
+    .actbox { margin-top: 12px; border-radius: 22px; padding: 16px; background: color-mix(in srgb, var(--c) 18%, var(--cell, transparent)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent); }
+    .actbox .who { font: 750 1.3rem/1.1 var(--tv, -apple-system, sans-serif); letter-spacing: -0.02em; }
+    .actbox .info { margin-top: 4px; color: var(--secondary); font-size: 0.9rem; }
+    .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .acts button { min-height: 52px; border: 0; border-radius: 16px; font: inherit; font-weight: 650; font-size: 1rem; background: var(--fill); color: var(--label); }
+    .acts .main { background: var(--game-btn, var(--accent)); color: var(--game-ink, #fff); }
+    .acts .wide { grid-column: 1 / -1; }
+    .raise { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; gap: 8px; margin-top: 8px; }
+    .raise button { min-height: 52px; border: 0; border-radius: 16px; background: var(--fill); color: var(--label); font-size: 1.4rem; font-weight: 600; }
+    .raise output { text-align: center; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .raise output small { display: block; color: var(--secondary); font-size: 0.75rem; font-weight: 500; }
+
+    /* Schätzung */
+    .est { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 12px; }
+    .est input { min-width: 0; min-height: 56px; padding: 0 16px; border: 0; border-radius: 16px; background: var(--fill); color: var(--label); font-family: inherit; font-weight: 650; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+    .est .btn { margin: 0; min-height: 56px; }
+    .mine { margin-top: 12px; padding: 12px 16px; border-radius: 16px; background: var(--fill); font-weight: 600; text-align: center; }
+    .showrow { display: grid; grid-template-columns: auto minmax(0, 1fr) 9.5rem; align-items: center; gap: 12px; padding: 8px 16px; }
+    .showrow .sini { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #111; font-weight: 750; }
+    .showrow input { width: 100%; min-height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--fill); color: var(--label); font-family: inherit; font-weight: 600; font-size: 1.1rem; text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Auflösung */
+    .answer { margin-top: 8px; border-radius: 24px; padding: 20px; text-align: center; color: #fff;
+      background: radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.16), transparent 60%), linear-gradient(170deg, #7d6545, #4a3a26); }
+    .answer small { font-weight: 600; opacity: 0.85; }
+    .answer b { display: block; margin-top: 4px; font: 750 clamp(2.4rem, 12vw, 3.4rem)/1 var(--tv, -apple-system, sans-serif); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    @keyframes ansIn { from { opacity: 0; transform: scale(0.92); filter: blur(6px); } }
+    .answer b { animation: ansIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .res { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 16px; position: relative; }
+    .res + .res::before { content: ""; position: absolute; top: 0; left: 60px; right: 0; border-top: 0.5px solid var(--sep); }
+    .res .ini { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #111; font-weight: 750; }
+    .res .d { display: block; color: var(--secondary); font-size: 0.8rem; }
+    .res .w { font-weight: 700; color: var(--ok, #30d158); font-variant-numeric: tabular-nums; }
+    .res.win { background: color-mix(in srgb, var(--c) 14%, transparent); }
+    .verdict { margin-top: 12px; border-radius: 20px; padding: 16px 20px; color: #fff; background: var(--c, #7d6545); }
+    .verdict b { display: block; font: 700 1.4rem/1.15 var(--tv, -apple-system, sans-serif); }
+    .verdict p { margin: 6px 0 0; font-weight: 600; }
+    @media (prefers-reduced-motion: reduce) { .hint.fresh, .answer b { animation: none; } }
+
+    /* Mehrere Handys */
+    .room { padding: 16px; border-radius: var(--r); text-align: center; }
+    .room .code { font: 600 3.4rem/1 var(--display); margin: 8px 0 4px; }
+    .room .hint2 { color: var(--secondary); font-size: 0.9rem; overflow-wrap: anywhere; }
+    .room .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+    .room .btns button { min-height: 48px; border: 0; border-radius: 999px; background: var(--fill); color: var(--label); font: inherit; font-weight: 600; }
+    .code-input { width: 100%; min-height: 64px; margin-top: 8px; border: 0; border-radius: 16px; background: var(--fill); color: var(--label); text-align: center; font: 600 2.6rem/1 var(--display); }
+    .room .code, .code-input { text-transform: uppercase; letter-spacing: 0.18em; }
+    .netpill { display: inline-flex; align-items: center; gap: 8px; }
+    .netpill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #70727c; }
+    .netpill.on::before { background: #00b49b; }
+    .netpill.off::before { background: #f58e84; }
+    .you { margin: 0 0 8px; padding: 8px 16px; border-radius: 14px; background: var(--fill); font-weight: 600; text-align: center; }
+    .wait { margin-top: 12px; padding: 16px; border-radius: var(--r); text-align: center; color: var(--secondary); font-weight: 600; }
+  </style>
+  <link rel="stylesheet" href="/klirr-g4.css" />
+  <script>/* Klirr-Skin: Standard (Apple) oder Arcade (Easter Egg) – vor dem ersten Zeichnen */(function(){var d=document.documentElement,g=function(k,v){try{return localStorage.getItem(k)||v}catch(e){return v}};var s=g("klirr-skin","clean")==="arcade"?"arcade":"clean";d.dataset.skin=s;d.dataset.scanlines=g("klirr-scanlines","on");var a=g("klirr-accent","");if(a){d.style.setProperty("--k-accent",a);d.style.setProperty("--k-accent-ink",g("klirr-accent-ink","#fff"))}var f=s==="arcade"?["/klirr-arcade.css","/klirr-fx-arcade.css"]:["/klirr-clean.css"];for(var i=0;i<f.length;i++)document.write('<link rel="stylesheet" href="'+f[i]+'">');var m=document.querySelectorAll('meta[name="theme-color"]');for(var j=0;j<m.length;j++){var md=m[j].getAttribute("media")||"";m[j].setAttribute("content",s==="arcade"?"#12354e":(md.indexOf("light")>-1?"#f2f2f7":"#000000"))}})();</script>
+</head>
+<body style="--game: #a2845e; --game-btn: color-mix(in srgb, var(--game) 80%, #000); --game-ink: #fff; --icon: url(/icons/klirr-hausnummer.svg)">
+<main>
+  <a class="back-link" href="/">‹ Alle Spiele</a>
+
+  <!-- EINRICHTEN -->
+  <section id="setup" hidden>
+    <header class="lt"><div><div class="eyebrow">Schätzen, setzen, bluffen</div><h1>Hausnummer</h1></div></header>
+    <details class="list howto"><summary>So geht’s</summary><p class="mode-info">Jede Frage hat eine Zahl als Antwort. Alle schätzen geheim, dann wird mit Chips gesetzt: mitgehen, erhöhen oder aussteigen. Nach jeder Setzrunde kommt ein Hinweis. Den Pot holt, wer am Ende am nächsten dran liegt – oder wer als Letzter übrig bleibt, weil alle anderen ausgestiegen sind. Wer keine Chips mehr hat, ist raus.</p></details>
+
+    <h2 class="sec">Gespielt wird</h2>
+    <div class="list">
+      <div class="cell wrap"><div class="seg big" id="playSeg" role="group" aria-label="Gespielt wird"></div></div>
+      <div class="mode-info" id="playInfo"></div>
+    </div>
+
+    <div id="localPlayers">
+      <h2 class="sec">Mitspieler <small id="rosterCount"></small></h2>
+      <div class="list">
+        <div class="add-row">
+          <input type="text" id="rosterInput" placeholder="Name eingeben …" aria-label="Mitspieler hinzufügen" autocomplete="off" enterkeyhint="done" />
+          <button class="btn small" id="rosterAdd">Hinzufügen</button>
+        </div>
+        <div class="roster" id="roster"></div>
+      </div>
+      <p class="foot">Die Liste gilt für alle Spiele. Die Reihenfolge ist die Sitzreihenfolge am Tisch.</p>
+    </div>
+
+    <div id="onlinePlayers" hidden>
+      <h2 class="sec">Raum <small class="netpill" id="hostNet"></small></h2>
+      <div class="list room" id="roomBox">
+        <button class="btn" id="createRoom" style="margin:0">Raum erstellen</button>
+        <p class="hint2" style="margin:10px 0 0">Alle anderen öffnen den Link auf ihrem Handy und tragen ihren Namen ein.</p>
+      </div>
+      <h2 class="sec">Du</h2>
+      <div class="list"><div class="add-row"><input type="text" id="hostName" placeholder="Dein Name" aria-label="Dein Name" autocomplete="off" /></div></div>
+      <h2 class="sec">Im Raum <small id="lobbyCount"></small></h2>
+      <div class="list"><div class="roster" id="lobby"></div></div>
+    </div>
+
+    <h2 class="sec">Regeln</h2>
+    <div class="list">
+      <label class="cell drink-only"><span>Trinkmodus<small class="sub">Ausschalten geht auch über das Logo im Hub.</small></span><input type="checkbox" class="switch" data-klirr-drink /></label>
+      <div class="cell wrap"><span>Startchips</span><div class="seg" id="chipSeg" role="group" aria-label="Startchips"></div></div>
+      <div class="cell wrap"><span>Fragen</span><div class="seg" id="roundSeg" role="group" aria-label="Anzahl Fragen"></div></div>
+      <label class="cell"><span>Einsatz steigt<small class="sub">Alle vier Fragen verdoppelt sich der Grundeinsatz.</small></span><input type="checkbox" class="switch" id="optRise" /></label>
+      <div class="mode-info drink-only" style="padding-top:10px">Trinken: Wer bei der Auflösung am weitesten danebenliegt, trinkt 2. Wer alle Chips verliert, trinkt 3.</div>
+    </div>
+
+    <h2 class="sec">Kategorien <small id="qCount"></small></h2>
+    <div class="list"><div class="cats" id="cats"></div></div>
+
+    <div class="cta-bar">
+      <button class="btn" id="start">Spiel starten</button>
+      <button class="btn ghost" id="resume" hidden>Laufendes Spiel fortsetzen</button>
+    </div>
+    <button class="btn ghost" id="joinOther">Einem Raum beitreten</button>
+    <div class="error" id="setupError" role="alert"></div>
+  </section>
+
+  <!-- BEITRETEN (Gast) -->
+  <section id="join" hidden>
+    <header class="lt"><div><div class="eyebrow">Mehrere Handys</div><h1>Raum beitreten</h1></div></header>
+    <div class="list room">
+      <div class="hint2">Raumcode</div>
+      <input type="text" id="joinCode" class="code-input" maxlength="4" autocapitalize="characters" autocomplete="off" aria-label="Raumcode" />
+    </div>
+    <h2 class="sec">Dein Name</h2>
+    <div class="list"><div class="add-row"><input type="text" id="joinName" placeholder="Name" aria-label="Dein Name" autocomplete="off" enterkeyhint="go" /></div></div>
+    <button class="btn" id="joinBtn">Beitreten</button>
+    <button class="btn ghost" id="joinBack">Selbst ein Spiel starten</button>
+    <div class="error" id="joinError" role="alert"></div>
+  </section>
+
+  <!-- SPIEL -->
+  <section id="game" hidden>
+    <header class="lt"><div><div class="eyebrow" id="roundLabel"></div><h1 id="stageTitle">Hausnummer</h1></div><span class="pill netpill" id="gameNet" hidden></span></header>
+    <div class="you" id="youBox" hidden></div>
+    <div id="stage" aria-live="polite"></div>
+    <div class="mini" id="hostMini"><button id="quit">Spiel unterbrechen</button></div>
+  </section>
+</main>
+
+<script src="/hausnummer-fragen.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, props = {}, ...children) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) { if (k.includes('-')) n.setAttribute(k, v); else n[k] = v; }
+    n.append(...children.filter((c) => c !== null && c !== undefined && c !== false));
+    return n;
+  };
+  const store = {
+    get(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; } },
+    set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} },
+  };
+  const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const PALETTE = ['#ff4040', '#3b8cff', '#2fd85a', '#ff8c1a', '#ffe100', '#b36bff', '#26d9ff', '#ff5cc8', '#b4f03c', '#f0f0f0'];
+  const lines = (text) => String(text || '').split('\n').map((s) => s.trim()).filter(Boolean);
+  const initial = (name) => [...name][0] || '?';
+  const RUNNING = ['estimate', 'bet', 'show', 'result'];
+  const fmt = (n) => Number(n).toLocaleString('de-DE');
+  const fmtNum = (n, u) => `${Number(n).toLocaleString('de-DE', { maximumFractionDigits: 3 })}${u ? ` ${u}` : ''}`;
+  // Deutsche Zahlen lesen: „1.234,5“, „1234,5“, „1 234“, „1234.5“
+  function parseNum(s) {
+    let t = String(s || '').replace(/[\s\u00a0']/g, '');
+    if (!t) return NaN;
+    if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+    return Number(t);
+  }
+
+  // ---------- Einstellungen ----------
+  const CATS = [...new Set(FRAGEN.map((f) => f.k))];
+  const DEFAULTS = { start: 1000, rounds: 10, rise: true, cats: CATS, play: 'local' };
+  const settings = { ...DEFAULTS, ...store.get('hn-settings', {}) };
+  settings.cats = (settings.cats || []).filter((c) => CATS.includes(c));
+  if (!settings.cats.length) settings.cats = CATS;
+  const saveSettings = () => { store.set('hn-settings', settings); renderSetup(); pushLobby(); };
+
+  // ---------- Rollen ----------
+  // role: 'local' (ein Handy), 'host' (Gastgeber mit Raum), 'guest' (Mitspieler im Raum).
+  // Der Gastgeber rechnet. Schätzungen der Gäste gehen nur an ihn; öffentlich werden sie erst bei der Auflösung.
+  let role = 'local';
+  let S = null;
+  let P = null;
+  let net = null;
+  let raiseTo = 0;
+  let myEst = store.get('hn-myest', null);   // { hand, value } (Gast)
+  let lastHints = 0;
+  const host = store.get('hn-host', null);
+  let guest = store.get('hn-guest', null);
+  let lobby = store.get('hn-lobby', []);
+  const view = () => (role === 'guest' ? P : S);
+  const myName = () => (role === 'guest' ? guest?.name : role === 'host' ? $('hostName').value.trim() : null);
+
+  // ---------- Mitspieler ----------
+  let roster = lines(store.get('kt-names', ''));
+  const colorOf = (name) => {
+    const list = view()?.players || (role === 'local' ? roster : lobbyNames());
+    return PALETTE[Math.max(0, list.indexOf(name)) % PALETTE.length];
+  };
+  function saveRoster() { store.set('kt-names', roster.join('\n')); renderSetup(); }
+  function addRoster() {
+    const name = $('rosterInput').value.trim().slice(0, 24);
+    $('rosterInput').value = '';
+    if (name && !roster.some((n) => norm(n) === norm(name))) { roster.push(name); saveRoster(); }
+    $('rosterInput').focus();
+  }
+  $('rosterAdd').addEventListener('click', addRoster);
+  $('rosterInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') addRoster(); });
+  const chip = (name, color, onRemove) => {
+    const node = el('span', { className: 'rchip', style: `--c: ${color}` }, el('span', { className: 'ini', textContent: initial(name) }), name);
+    if (onRemove) { const x = el('button', { textContent: '✕', onclick: onRemove }); x.setAttribute('aria-label', `${name} entfernen`); node.append(x); }
+    return node;
+  };
+  const segButtons = (box, options, current, onPick) => box.replaceChildren(...options.map(([v, label, sub]) => {
+    const b = el('button', { onclick: () => onPick(v) }, label, sub ? el('small', { textContent: sub }) : null);
+    b.setAttribute('aria-pressed', String(current === v));
+    return b;
+  }));
+
+  function renderSetup() {
+    segButtons($('playSeg'), [['local', 'Ein Handy', 'Zettel und Stift'], ['online', 'Mehrere Handys', 'jeder setzt am eigenen']], settings.play, (v) => {
+      settings.play = v; saveSettings();
+      if (v === 'local' && role === 'host') location.reload();
+      if (v === 'online' && host && role !== 'host') location.reload();
+    });
+    $('playInfo').textContent = settings.play === 'online'
+      ? 'Jede Person tippt ihre Schätzung geheim ins eigene Handy und setzt dort. Du startest die Fragen.'
+      : 'Alle schreiben ihre Schätzung verdeckt auf einen Zettel. Das Handy liegt in der Mitte oder geht an die Person, die dran ist.';
+    $('localPlayers').hidden = settings.play !== 'local';
+    $('onlinePlayers').hidden = settings.play !== 'online';
+    $('roster').replaceChildren(...roster.map((name, i) => chip(name, PALETTE[i % PALETTE.length], () => {
+      roster.splice(i, 1); saveRoster();
+      window.Klirr?.undoToast(`${name} entfernt`, () => { roster.splice(Math.min(i, roster.length), 0, name); saveRoster(); });
+    })));
+    $('rosterCount').textContent = roster.length ? `${roster.length} dabei` : '';
+    segButtons($('chipSeg'), [[500, '500'], [1000, '1.000'], [2000, '2.000']], settings.start, (v) => { settings.start = v; saveSettings(); });
+    segButtons($('roundSeg'), [[5, '5'], [10, '10'], [15, '15'], [0, 'Bis zum Ende']], settings.rounds, (v) => { settings.rounds = v; saveSettings(); });
+    $('optRise').checked = settings.rise;
+    $('cats').replaceChildren(...CATS.map((c) => {
+      const b = el('button', { textContent: c, onclick: () => {
+        settings.cats = settings.cats.includes(c) ? settings.cats.filter((x) => x !== c) : [...settings.cats, c];
+        if (!settings.cats.length) settings.cats = [c];
+        saveSettings();
+      } });
+      b.setAttribute('aria-pressed', String(settings.cats.includes(c)));
+      return b;
+    }));
+    $('qCount').textContent = `${FRAGEN.filter((f) => settings.cats.includes(f.k)).length} Fragen`;
+    $('resume').hidden = !(S && RUNNING.includes(S.phase));
+    $('joinOther').hidden = role === 'host';
+    if (settings.play === 'online') renderLobby();
+  }
+  $('optRise').addEventListener('change', (e) => { settings.rise = e.target.checked; saveSettings(); });
+
+  // ---------- Verbindung ----------
+  function connect(code, onMessage, onStatus) {
+    let ws, tries = 0, closed = false;
+    const conn = { send: (msg) => { if (ws?.readyState === 1) ws.send(JSON.stringify(msg)); }, close: () => { closed = true; ws?.close(); }, onopen: null };
+    const open = () => {
+      ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/api/room/${code}/ws`);
+      ws.onopen = () => { tries = 0; onStatus(true); conn.onopen?.(); };
+      ws.onmessage = (e) => { try { onMessage(JSON.parse(e.data)); } catch {} };
+      ws.onclose = () => { onStatus(false); if (!closed) setTimeout(open, Math.min(8000, 500 * 2 ** tries++)); };
+    };
+    open();
+    return conn;
+  }
+  function setNet(on) {
+    for (const id of ['hostNet', 'gameNet']) {
+      const pill = $(id);
+      pill.classList.toggle('on', on); pill.classList.toggle('off', !on);
+      pill.textContent = on ? 'verbunden' : 'getrennt';
+    }
+    $('gameNet').hidden = role === 'local';
+  }
+  function lobbyNames() {
+    const names = [...lobby];
+    const me = $('hostName').value.trim();
+    if (me && !names.some((n) => norm(n) === norm(me))) names.unshift(me);
+    return names;
+  }
+  function renderLobby() {
+    if (host && role === 'host') {
+      const link = `${location.origin}/hausnummer.html?raum=${host.code}`;
+      $('roomBox').replaceChildren(
+        el('div', { className: 'hint2', textContent: 'Raumcode' }),
+        el('div', { className: 'code', textContent: host.code }),
+        el('div', { className: 'hint2', textContent: link.replace(/^https?:\/\//, '') }),
+        el('div', { className: 'btns' },
+          el('button', { textContent: 'Link teilen', onclick: async () => {
+            try { if (navigator.share) await navigator.share({ title: 'Hausnummer', text: `Komm in meinen Raum ${host.code}`, url: link }); else { await navigator.clipboard.writeText(link); window.Klirr?.note('Link kopiert'); } } catch {}
+          } }),
+          el('button', { textContent: 'Neuer Raum', onclick: () => createRoom(true) })));
+    }
+    const names = lobbyNames();
+    $('lobby').replaceChildren(...names.map((n, i) => chip(n, PALETTE[i % PALETTE.length], lobby.includes(n) ? () => { lobby = lobby.filter((x) => x !== n); store.set('hn-lobby', lobby); pushLobby(); renderLobby(); } : null)));
+    $('lobbyCount').textContent = names.length ? `${names.length} dabei` : '';
+  }
+  async function createRoom(force = false) {
+    if (host && role === 'host' && !force) return;
+    $('setupError').textContent = '';
+    const res = await fetch('/api/room/new', { method: 'POST' }).catch(() => null);
+    const data = res?.ok ? await res.json() : null;
+    if (!data?.code) { $('setupError').textContent = 'Raum konnte nicht erstellt werden. Ist Mehrspieler auf dem Server eingerichtet?'; return; }
+    store.set('hn-host', data); store.set('hn-lobby', []); store.set('hn-state', null);
+    location.reload();
+  }
+  $('createRoom').addEventListener('click', () => createRoom());
+  $('hostName').value = store.get('hn-hostname', store.get('imp-hostname', store.get('dumm-hostname', '')));
+  $('hostName').addEventListener('input', () => { store.set('hn-hostname', $('hostName').value.trim()); renderLobby(); pushLobby(); });
+  function pushLobby() {
+    if (role !== 'host' || (S && RUNNING.includes(S.phase))) return;
+    net?.send({ t: 'state', state: S && S.phase === 'end' ? publicState() : { phase: 'lobby', code: host.code, lobby: lobbyNames() } });
+  }
+  // Gäste schicken alles als „vote“ mit kurzem Ziel: „e:1234,5“ (Schätzung) oder „a:f|c|r:500|all“ (Aktion)
+  function hostMessage(msg) {
+    if (msg.t === 'host-ok') { if (S && S.phase !== 'setup') broadcast(); else pushLobby(); return; }
+    if (msg.t === 'join') {
+      const name = msg.name;
+      if (!lobby.some((n) => norm(n) === norm(name))) { lobby.push(name); store.set('hn-lobby', lobby); renderLobby(); }
+      if (S && S.phase !== 'setup') broadcast(); else pushLobby();
+      return;
+    }
+    if (msg.t !== 'vote' || !S) return;
+    const t = String(msg.target || '');
+    if (t.startsWith('e:')) submitEstimate(msg.name, parseNum(t.slice(2)));
+    else if (t.startsWith('a:')) {
+      const [, kind, amt] = t.split(':');
+      act(msg.name, kind, Number(amt));
+    }
+    render();
+  }
+  function publicState() {
+    const done = S.phase === 'result' || S.phase === 'end';
+    const { estimates, Q, ...rest } = S;
+    return { ...rest, Q: { q: Q.q, k: Q.k, u: Q.u, a: done ? Q.a : null }, estDone: Object.keys(estimates || {}) };
+  }
+  function broadcast() { if (role === 'host' && S) net?.send({ t: 'state', state: publicState() }); }
+
+  // --- Gast ---
+  function guestMessage(msg) {
+    if (msg.t !== 'state') return;
+    const prev = P;
+    P = msg.state;
+    if (P.phase === 'result' && P.drink && prev?.phase !== 'result') setTimeout(() => window.Klirr?.moment(), 300);
+    render();
+  }
+  function startGuest() {
+    role = 'guest';
+    net = connect(guest.code, guestMessage, setNet);
+    net.onopen = () => net.send({ t: 'join', name: guest.name, id: guest.id });
+    render();
+  }
+
+  // ---------- Hinweise: zwei Spannen, die immer stimmen ----------
+  function niceStep(w) { const p = 10 ** Math.floor(Math.log10(w)); return [1, 2, 5, 10].map((m) => m * p).find((s) => w / s <= 6) || p * 10; }
+  function span(a, width, isYear) {
+    const step = isYear ? (width > 60 ? 10 : 5) : niceStep(width / 2);
+    const off = width * (0.15 + Math.random() * 0.7);   // Antwort nie genau in der Mitte
+    let lo = Math.floor((a - off) / step) * step;
+    let hi = Math.ceil((a - off + width) / step) * step;
+    if (a >= 0 && lo < 0) lo = 0;
+    if (hi <= a) hi = Math.ceil((a + step / 2) / step) * step;
+    if (lo >= a) lo = Math.floor((a - step / 2) / step) * step;
+    const round = (x) => Math.round(x * 1000) / 1000;
+    return [round(lo), round(hi)];
+  }
+  function makeHints(Q) {
+    const a = Q.a;
+    const isYear = /in welchem jahr/i.test(Q.q);
+    let w2, w1;
+    if (isYear) { w2 = 20 + Math.random() * 20; w1 = 100 + Math.random() * 120; }
+    else if (Number.isInteger(a) && a <= 12) { w2 = 3; w1 = 8 + Math.random() * 6; }
+    else { w2 = Math.abs(a) * (0.25 + Math.random() * 0.2); w1 = Math.abs(a) * (1 + Math.random() * 0.8); }
+    let h2 = span(a, w2, isYear);
+    let h1 = span(a, w1, isYear);
+    h1 = [Math.min(h1[0], h2[0]), Math.max(h1[1], h2[1])];
+    if (Number.isInteger(a) && a <= 12 && !isYear) { h2 = [Math.max(0, Math.round(h2[0])), Math.round(h2[1])]; h1 = [Math.max(0, Math.round(h1[0])), Math.round(h1[1])]; }
+    const txt = ([lo, hi]) => `Zwischen ${fmtNum(lo)} und ${fmtNum(hi, Q.u)}`;
+    return [txt(h1), txt(h2)];
+  }
+
+  // ---------- Spiel (ein Handy / Gastgeber) ----------
+  const save = () => { store.set('hn-state', S); broadcast(); };
+  const show = (id) => { ['setup', 'join', 'game'].forEach((s) => { $(s).hidden = s !== id; }); };
+  const anteFor = (G) => Math.max(5, Math.round(G.cfg.start / 50)) * (G.cfg.rise ? 2 ** Math.floor((G.qn - 1) / 4) : 1);
+  const potOf = (G) => Object.values(G.total || {}).reduce((s, x) => s + x, 0);
+  const highest = (G) => Math.max(0, ...Object.values(G.bet || {}));
+  const live = (G) => G.hand.filter((n) => !G.folded.includes(n));
+  const canAct = (G) => live(G).filter((n) => G.chips[n] > 0);
+
+  function pickQuestion() {
+    const pool = FRAGEN.filter((f) => settings.cats.includes(f.k));
+    let used = store.get('hn-used', []);
+    let fresh = pool.filter((f) => !used.includes(f.q));
+    if (!fresh.length) { used = []; fresh = pool; }
+    const f = fresh[Math.floor(Math.random() * fresh.length)];
+    store.set('hn-used', [...used, f.q].slice(-400));
+    return f;
+  }
+  function startGame() {
+    $('setupError').textContent = '';
+    if (role === 'host' && !$('hostName').value.trim()) { $('setupError').textContent = 'Trag oben deinen Namen ein – du spielst mit'; window.scrollTo(0, 0); return; }
+    if (settings.play === 'online' && role !== 'host') { $('setupError').textContent = 'Erst oben einen Raum erstellen'; return; }
+    const names = role === 'host' ? lobbyNames() : roster.slice();
+    if (names.length < 2) { $('setupError').textContent = 'Es braucht mindestens zwei Personen.'; return; }
+    const chips = {};
+    names.forEach((n) => { chips[n] = settings.start; });
+    S = { phase: 'setup', code: host?.code, players: names, chips, dealer: Math.floor(Math.random() * names.length) - 1, qn: 0,
+      cfg: { start: settings.start, rounds: settings.rounds, rise: settings.rise }, drink: !!window.Klirr?.drink(), log: [] };
+    nextHand();
+  }
+  function nextHand() {
+    const alive = S.players.filter((n) => S.chips[n] > 0);
+    if (alive.length <= 1 || (S.cfg.rounds && S.qn >= S.cfg.rounds)) { endGame(); return; }
+    // Geber rückt weiter zur nächsten Person mit Chips
+    let d = S.dealer;
+    do { d = (d + 1) % S.players.length; } while (S.chips[S.players[d]] <= 0);
+    const Q = pickQuestion();
+    S.dealer = d; S.qn += 1; S.Q = Q; S.hints = makeHints(Q); S.street = 0;
+    S.hand = alive; S.folded = []; S.bet = {}; S.total = {}; S.acted = []; S.estimates = {}; S.result = null; S.toAct = null;
+    S.ante = anteFor(S); S.minRaise = S.ante;
+    alive.forEach((n) => { const x = Math.min(S.ante, S.chips[n]); S.chips[n] -= x; S.total[n] = x; });
+    S.phase = 'estimate';
+    raiseTo = 0;
+    save(); render();
+  }
+  function endGame() {
+    S.phase = 'end';
+    const ranked = S.players.slice().sort((a, b) => S.chips[b] - S.chips[a]);
+    const top = ranked.filter((n) => S.chips[n] === S.chips[ranked[0]]);
+    if (top.length === 1) window.Klirr?.win?.('hausnummer', [top[0]], ranked.map((n) => `${n}:${S.chips[n]}`).join('|'));
+    save(); render();
+    if (role === 'host') pushLobby();
+  }
+  function submitEstimate(name, value) {
+    if (!S || S.phase !== 'estimate' || !S.hand.includes(name) || !Number.isFinite(value)) return;
+    S.estimates[name] = value;
+    if (S.hand.every((n) => n in S.estimates)) startBetting(); else save();
+  }
+  function startBetting() {
+    // Mehrere Handys: Wer nicht geschätzt hat, steigt aus (der Grundeinsatz bleibt im Pot)
+    if (role === 'host') S.hand.forEach((n) => { if (!(n in S.estimates) && !S.folded.includes(n)) S.folded.push(n); });
+    if (live(S).length <= 1) { foldWin(); return; }
+    S.phase = 'bet'; S.street = 0; S.bet = {}; S.acted = []; S.minRaise = S.ante;
+    S.toAct = nextActor(S.players[S.dealer]);
+    if (!S.toAct) { toShowdown(); return; }
+    save();
+  }
+  function nextActor(after) {
+    const n = S.players.length;
+    let i = S.players.indexOf(after);
+    const top = highest(S);
+    for (let k = 0; k < n; k++) {
+      i = (i + 1) % n;
+      const p = S.players[i];
+      if (!S.hand.includes(p) || S.folded.includes(p) || S.chips[p] <= 0) continue;
+      if (!S.acted.includes(p) || (S.bet[p] || 0) < top) return p;
+    }
+    return null;
+  }
+  function pay(p, x) {
+    const v = Math.max(0, Math.min(Math.round(x), S.chips[p]));
+    S.chips[p] -= v; S.bet[p] = (S.bet[p] || 0) + v; S.total[p] = (S.total[p] || 0) + v;
+  }
+  function act(p, kind, amount) {
+    if (!S || S.phase !== 'bet' || p !== S.toAct) return;
+    const top = highest(S);
+    const mine = S.bet[p] || 0;
+    if (kind === 'f') S.folded.push(p);
+    else if (kind === 'c') pay(p, top - mine);
+    else if (kind === 'r' || kind === 'all') {
+      const max = mine + S.chips[p];
+      let target = kind === 'all' ? max : Math.min(Math.round(amount) || 0, max);
+      if (target <= top) pay(p, top - mine);
+      else {
+        if (target < top + S.minRaise && target < max) target = Math.min(top + S.minRaise, max);
+        pay(p, target - mine);
+        if (S.bet[p] > top) { S.minRaise = Math.max(S.minRaise, S.bet[p] - top); S.acted = []; }
+      }
+    } else return;
+    if (!S.acted.includes(p)) S.acted.push(p);
+    S.log.push({ q: S.qn, p, kind, bet: S.bet[p] || 0 });
+    S.log = S.log.slice(-40);
+    raiseTo = 0;
+    if (live(S).length === 1) { foldWin(); return; }
+    const next = nextActor(p);
+    if (next) { S.toAct = next; save(); return; }
+    nextStreet();
+  }
+  function nextStreet() {
+    S.street += 1; S.bet = {}; S.acted = []; S.minRaise = S.ante; S.toAct = null;
+    if (S.street >= 3) { toShowdown(); return; }
+    // Nur noch eine Person kann setzen (andere sind all-in): Hinweise aufdecken, dann Auflösung
+    if (canAct(S).length < 2) { S.street = 3; toShowdown(); return; }
+    S.toAct = nextActor(S.players[S.dealer]);
+    if (!S.toAct) { nextStreet(); return; }
+    save();
+  }
+  function toShowdown() {
+    S.street = 3; S.toAct = null;
+    if (role === 'host') { resolve(S.estimates); return; }
+    S.phase = 'show'; save();
+  }
+  function foldWin() {
+    const w = live(S)[0];
+    const pot = potOf(S);
+    S.chips[w] += pot;
+    S.result = { fold: true, winners: [w], won: { [w]: pot }, rows: [], far: null, busted: [] };
+    finishHand();
+  }
+  // Auflösung mit Nebentöpfen: Jede Stufe des Einsatzes gewinnt, wer von den Beteiligten am nächsten liegt
+  function resolve(est) {
+    const a = S.Q.a;
+    const contenders = live(S).filter((n) => Number.isFinite(est[n]));
+    if (!contenders.length) { foldWin(); return; }
+    const dist = (n) => Math.abs(est[n] - a);
+    const levels = [...new Set(Object.values(S.total))].filter((x) => x > 0).sort((x, y) => x - y);
+    const won = {};
+    let prev = 0;
+    for (const L of levels) {
+      let part = 0;
+      for (const n of Object.keys(S.total)) part += Math.max(0, Math.min(S.total[n], L) - prev);
+      prev = L;
+      if (!part) continue;
+      let elig = contenders.filter((n) => S.total[n] >= L);
+      if (!elig.length) elig = contenders;
+      const best = Math.min(...elig.map(dist));
+      const ws = elig.filter((n) => dist(n) === best);
+      const share = Math.floor(part / ws.length);
+      ws.forEach((n, i) => { won[n] = (won[n] || 0) + share + (i === 0 ? part - share * ws.length : 0); });
+    }
+    Object.entries(won).forEach(([n, x]) => { S.chips[n] += x; });
+    const rows = contenders.map((n) => ({ n, e: est[n], d: dist(n) })).sort((x, y) => x.d - y.d);
+    const far = rows.length > 1 ? rows[rows.length - 1].n : null;
+    S.result = { fold: false, winners: Object.keys(won), won, rows, far, busted: [] };
+    finishHand();
+  }
+  function finishHand() {
+    S.result.busted = S.hand.filter((n) => S.chips[n] <= 0);
+    S.phase = 'result'; S.toAct = null;
+    if (S.drink) setTimeout(() => window.Klirr?.moment(), 300);
+    save(); render();
+  }
+
+  $('start').addEventListener('click', startGame);
+  $('resume').addEventListener('click', () => render());
+  $('quit').addEventListener('click', () => {
+    if (role === 'guest') return;
+    show('setup'); renderSetup();
+    $('resume').hidden = !(S && RUNNING.includes(S.phase));
+  });
+
+  // ---------- Anzeige ----------
+  function render() {
+    const V = view();
+    if (role === 'guest') {
+      if (!V || V.phase === 'lobby' || V.phase === 'setup') {
+        show('game');
+        $('roundLabel').textContent = `Raum ${guest.code}`;
+        $('stageTitle').textContent = 'Warten auf den Start';
+        $('youBox').hidden = false; $('youBox').textContent = `Du spielst als ${guest.name}`;
+        $('hostMini').hidden = true;
+        const names = V?.lobby || [];
+        $('stage').replaceChildren(el('div', { className: 'list' }, el('div', { className: 'roster', style: 'padding:14px' }, ...names.map((n, i) => chip(n, PALETTE[i % PALETTE.length])))),
+          el('div', { className: 'wait', textContent: names.length ? `${names.length} im Raum – gleich geht's los.` : 'Verbinde …' }));
+        return;
+      }
+    } else if (!V || V.phase === 'setup') { show('setup'); renderSetup(); return; }
+    show('game');
+    $('youBox').hidden = role !== 'guest';
+    if (role === 'guest') $('youBox').textContent = V.players.includes(guest.name) ? `Du spielst als ${guest.name}` : `Du schaust zu (${guest.name})`;
+    $('hostMini').hidden = role === 'guest' || V.phase === 'end';
+    $('roundLabel').textContent = V.phase === 'end' ? 'Spielende' : `Frage ${V.qn}${V.cfg.rounds ? ` von ${V.cfg.rounds}` : ''} · Grundeinsatz ${fmt(V.ante)}`;
+    const stage = { estimate: stageEstimate, bet: stageBet, show: stageShow, result: stageResult, end: stageEnd }[V.phase]();
+    $('stage').replaceChildren(...stage);
+  }
+
+  function qcard(V) {
+    return el('div', { className: 'hq' },
+      el('div', { className: 'cat', textContent: V.Q.k }),
+      el('p', { className: 'q', textContent: V.Q.q }),
+      el('div', { className: 'pot' }, el('span', { textContent: 'Im Pot' }), el('b', { textContent: fmt(potOf(V)) })));
+  }
+  function hintList(V) {
+    const open = Math.min(2, V.street);
+    const fresh = open > lastHints;
+    lastHints = open;
+    const hints = V.hints || [];
+    return el('div', { className: 'hints' }, ...[0, 1].map((i) => {
+      const isOpen = i < open;
+      return el('div', { className: `hint ${isOpen ? 'open' : 'locked'}${isOpen && fresh && i === open - 1 ? ' fresh' : ''}` },
+        el('span', { className: 'n', textContent: String(i + 1) }),
+        isOpen ? el('b', { textContent: hints[i] }) : el('span', { textContent: i === 0 ? 'Hinweis nach der ersten Setzrunde' : 'Hinweis nach der zweiten Setzrunde' }));
+    }));
+  }
+  function seatStatus(V, n) {
+    if (!V.hand.includes(n)) return V.chips[n] > 0 ? 'setzt aus' : 'raus';
+    if (V.folded.includes(n)) return 'ausgestiegen';
+    if (V.chips[n] <= 0) return 'all-in';
+    return '';
+  }
+  function table(V) {
+    const dealer = V.players[V.dealer];
+    return el('div', { className: 'list table' }, ...V.players.map((n) => {
+      const st = [seatStatus(V, n), n === dealer ? 'Geber' : '', V.phase === 'estimate' && role !== 'local' && V.hand.includes(n) ? ((V.estDone || Object.keys(V.estimates || {})).includes(n) ? 'hat geschätzt' : 'schätzt noch …') : ''].filter(Boolean).join(' · ');
+      const bet = V.bet?.[n] || 0;
+      return el('div', { className: `seat${V.toAct === n ? ' now' : ''}${st.startsWith('ausgestiegen') || st.startsWith('raus') ? ' gone' : ''}`, style: `--c: ${colorOf(n)}` },
+        el('span', { className: 'ini', textContent: initial(n) }),
+        el('span', {}, el('span', { className: 'nm', textContent: n }), st ? el('span', { className: 'sst', textContent: st }) : null),
+        el('span', { className: 'ch', textContent: fmt(V.chips[n]) }, bet ? el('small', { textContent: `setzt ${fmt(bet)}` }) : null));
+    }));
+  }
+
+  function stageEstimate() {
+    const V = view();
+    $('stageTitle').textContent = 'Schätzen';
+    const parts = [qcard(V)];
+    if (role === 'local') {
+      parts.push(el('div', { className: 'list' }, el('div', { className: 'mode-info', style: 'padding-top:14px', textContent: `Alle schreiben ihre Schätzung verdeckt auf. Grundeinsatz ${fmt(V.ante)} ist schon im Pot.` })),
+        el('button', { className: 'btn', textContent: 'Alle haben geschätzt – setzen', onclick: () => { startBetting(); render(); } }));
+    } else {
+      const me = myName();
+      const mineVal = role === 'host' ? S.estimates[me] : (myEst && myEst.hand === `${V.code}:${V.qn}` ? myEst.value : undefined);
+      if (V.hand.includes(me)) {
+        if (mineVal === undefined) {
+          const inp = el('input', { type: 'text', inputMode: 'decimal', placeholder: V.Q.u ? `Deine Schätzung in ${V.Q.u}` : 'Deine Schätzung', 'aria-label': 'Deine Schätzung', autocomplete: 'off', enterKeyHint: 'send' });
+          const send = () => {
+            const v = parseNum(inp.value);
+            if (!Number.isFinite(v)) { inp.focus(); return; }
+            if (role === 'host') submitEstimate(me, v);
+            else { myEst = { hand: `${V.code}:${V.qn}`, value: v }; store.set('hn-myest', myEst); net?.send({ t: 'vote', name: guest.name, id: guest.id, target: `e:${String(v).slice(0, 20)}` }); }
+            render();
+          };
+          inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
+          parts.push(el('div', { className: 'est' }, inp, el('button', { className: 'btn', textContent: 'Abgeben', onclick: send })));
+          setTimeout(() => inp.focus({ preventScroll: true }), 50);
+        } else parts.push(el('div', { className: 'mine', textContent: `Deine Schätzung: ${fmtNum(mineVal, V.Q.u)}` }));
+      }
+      const done = (V.estDone || Object.keys(V.estimates || {})).length;
+      parts.push(el('div', { className: 'wait', textContent: `${done} von ${V.hand.length} haben geschätzt` }));
+      if (role === 'host') parts.push(el('button', { className: 'btn ghost', textContent: 'Weiter – wer nicht geschätzt hat, steigt aus', disabled: done < 1, onclick: () => { startBetting(); render(); } }));
+    }
+    parts.push(table(V));
+    return parts;
+  }
+
+  function actionBox(V, p) {
+    const top = highest(V);
+    const mine = V.bet?.[p] || 0;
+    const toCall = Math.min(top - mine, V.chips[p]);
+    const max = mine + V.chips[p];
+    const minTarget = Math.min(top + V.minRaise, max);
+    if (!raiseTo || raiseTo < minTarget || raiseTo > max) raiseTo = minTarget;
+    const doAct = (kind, amt) => {
+      if (role === 'guest') { net?.send({ t: 'vote', name: guest.name, id: guest.id, target: `a:${kind}${amt ? `:${amt}` : ''}` }); raiseTo = 0; return; }
+      act(p, kind, amt); render();
+    };
+    const step = V.ante;
+    const verb = top > 0 ? 'Erhöhen auf' : 'Setzen:';
+    const out = el('output', {}, `${verb} ${fmt(raiseTo)}`, el('small', { textContent: `du legst ${fmt(raiseTo - mine)} nach` }));
+    const upd = () => { out.firstChild.textContent = `${verb} ${fmt(raiseTo)}`; out.lastChild.textContent = `du legst ${fmt(raiseTo - mine)} nach`; };
+    const canRaise = V.chips[p] > toCall;
+    const box = el('div', { className: 'actbox', style: `--c: ${colorOf(p)}` },
+      el('div', { className: 'who', textContent: role === 'local' ? `${p} ist dran` : 'Du bist dran' }),
+      el('div', { className: 'info', textContent: toCall > 0 ? `${fmt(toCall)} zum Mitgehen · du hast ${fmt(V.chips[p])}` : `Niemand hat erhöht · du hast ${fmt(V.chips[p])}` }),
+      el('div', { className: 'acts' },
+        el('button', { textContent: 'Aussteigen', onclick: () => doAct('f') }),
+        el('button', { className: 'main', textContent: toCall > 0 ? (toCall >= V.chips[p] ? `Mitgehen (all-in)` : `Mitgehen ${fmt(toCall)}`) : 'Schieben', onclick: () => doAct('c') })),
+      canRaise ? el('div', { className: 'raise' },
+        el('button', { textContent: '−', 'aria-label': 'weniger', onclick: () => { raiseTo = Math.max(minTarget, raiseTo - step); upd(); } }),
+        out,
+        el('button', { textContent: '+', 'aria-label': 'mehr', onclick: () => { raiseTo = Math.min(max, raiseTo + step); upd(); } })) : null,
+      canRaise ? el('div', { className: 'acts' },
+        el('button', { textContent: top > 0 ? 'Erhöhen' : 'Setzen', onclick: () => doAct('r', raiseTo) }),
+        el('button', { textContent: `All-in ${fmt(max)}`, onclick: () => doAct('all') })) : null);
+    return box;
+  }
+
+  function stageBet() {
+    const V = view();
+    $('stageTitle').textContent = ['Setzrunde 1', 'Setzrunde 2', 'Letzte Runde'][V.street] || 'Setzen';
+    const parts = [qcard(V), hintList(V)];
+    const me = myName();
+    if (role !== 'local' && V.hand.includes(me)) {
+      const mineVal = role === 'host' ? S.estimates[me] : (myEst && myEst.hand === `${V.code}:${V.qn}` ? myEst.value : undefined);
+      if (mineVal !== undefined) parts.push(el('div', { className: 'mine', textContent: `Deine Schätzung: ${fmtNum(mineVal, V.Q.u)}` }));
+    }
+    if (V.toAct && (role === 'local' || V.toAct === me)) parts.push(actionBox(V, V.toAct));
+    else if (V.toAct) parts.push(el('div', { className: 'wait', textContent: `${V.toAct} ist dran …` }));
+    parts.push(table(V));
+    return parts;
+  }
+
+  function stageShow() {
+    // Nur ein Handy: Schätzungen der Übriggebliebenen eintragen
+    const V = view();
+    $('stageTitle').textContent = 'Zettel auf den Tisch';
+    lastHints = 2;
+    const contenders = live(V);
+    const inputs = {};
+    const rows = contenders.map((n) => {
+      const inp = el('input', { type: 'text', inputMode: 'decimal', placeholder: 'Schätzung', 'aria-label': `Schätzung von ${n}`, autocomplete: 'off' });
+      inputs[n] = inp;
+      return el('div', { className: 'showrow', style: `--c: ${colorOf(n)}` }, el('span', { className: 'sini', textContent: initial(n) }), el('b', { textContent: n }), inp);
+    });
+    const err = el('div', { className: 'error', role: 'alert' });
+    return [qcard(V), hintList(V),
+      el('h2', { className: 'sec', textContent: 'Schätzungen' }),
+      el('div', { className: 'list' }, el('div', { className: 'mode-info', style: 'padding-top:14px', textContent: 'Alle, die noch dabei sind, decken ihren Zettel auf. Tragt die Zahlen ein – die App rechnet aus, wer am nächsten liegt.' }), ...rows),
+      el('button', { className: 'btn', textContent: 'Auflösen', onclick: () => {
+        const est = {};
+        for (const n of contenders) { const v = parseNum(inputs[n].value); if (!Number.isFinite(v)) { err.textContent = `Schätzung von ${n} fehlt`; inputs[n].focus(); return; } est[n] = v; }
+        resolve(est);
+      } }), err];
+  }
+
+  function stageResult() {
+    const V = view();
+    const R = V.result;
+    $('stageTitle').textContent = R.fold ? `${R.winners[0]} holt den Pot` : 'Auflösung';
+    const parts = [el('div', { className: 'answer' }, el('small', { textContent: V.Q.q }), el('b', { textContent: fmtNum(V.Q.a, V.Q.u) }))];
+    if (R.fold) parts.push(el('div', { className: 'verdict', style: `--c: ${colorOf(R.winners[0])}; color:#111` }, el('b', { textContent: `${R.winners[0]} gewinnt ${fmt(R.won[R.winners[0]])}` }), el('p', { textContent: 'Alle anderen sind ausgestiegen – die Schätzung bleibt geheim.' })));
+    else {
+      parts.push(el('div', { className: 'list', style: 'margin-top:12px' }, ...R.rows.map((r) => el('div', { className: `res${R.won[r.n] ? ' win' : ''}`, style: `--c: ${colorOf(r.n)}` },
+        el('span', { className: 'ini', textContent: initial(r.n) }),
+        el('span', {}, el('b', { textContent: r.n }), el('span', { className: 'd', textContent: `${fmtNum(r.e, V.Q.u)} · ${r.d === 0 ? 'genau richtig' : `${fmtNum(Math.round(r.d * 1000) / 1000)} daneben`}` })),
+        R.won[r.n] ? el('span', { className: 'w', textContent: `+${fmt(R.won[r.n])}` }) : el('span')))));
+    }
+    if (V.drink) {
+      const drinks = [];
+      if (R.far) drinks.push(`${R.far} lag am weitesten weg und trinkt 2.`);
+      R.busted.forEach((n) => drinks.push(`${n} ist pleite und trinkt 3.`));
+      if (drinks.length) parts.push(el('div', { className: 'list', style: 'margin-top:12px' }, el('div', { className: 'mode-info', style: 'padding-top:14px;color:var(--label);font-weight:600', textContent: drinks.join(' ') })));
+    } else if (R.busted.length) parts.push(el('div', { className: 'wait', textContent: `${R.busted.join(', ')} ${R.busted.length === 1 ? 'hat' : 'haben'} keine Chips mehr und ${R.busted.length === 1 ? 'ist' : 'sind'} raus.` }));
+    parts.push(table(V));
+    if (role === 'guest') parts.push(el('div', { className: 'wait', textContent: 'Gleich kommt die nächste Frage' }));
+    else {
+      const alive = V.players.filter((n) => V.chips[n] > 0).length;
+      const last = alive <= 1 || (V.cfg.rounds && V.qn >= V.cfg.rounds);
+      parts.push(el('button', { className: 'btn', textContent: last ? 'Zum Ergebnis' : 'Nächste Frage', onclick: () => { lastHints = 0; nextHand(); } }));
+    }
+    return parts;
+  }
+
+  function stageEnd() {
+    const V = view();
+    const ranked = V.players.slice().sort((a, b) => V.chips[b] - V.chips[a]);
+    const top = ranked.filter((n) => V.chips[n] === V.chips[ranked[0]]);
+    $('stageTitle').textContent = top.length === 1 ? `${top[0]} gewinnt` : 'Unentschieden';
+    const parts = [el('div', { className: 'verdict', style: `--c: ${colorOf(top[0])}; color:#111` }, el('b', { textContent: top.length === 1 ? `${top[0]} räumt ab` : `${top.join(' & ')} teilen sich den Sieg` }), el('p', { textContent: `${fmt(V.chips[top[0]])} Chips nach ${V.qn} ${V.qn === 1 ? 'Frage' : 'Fragen'}` })),
+      el('h2', { className: 'sec', textContent: 'Endstand' }),
+      el('div', { className: 'list' }, ...ranked.map((n, i) => el('div', { className: 'seat', style: `--c: ${colorOf(n)}` }, el('span', { className: 'ini', textContent: String(i + 1) }), el('span', { className: 'nm', textContent: n }), el('span', { className: 'ch', textContent: fmt(V.chips[n]) }))))];
+    if (role === 'guest') parts.push(el('div', { className: 'wait', textContent: 'Danke fürs Mitspielen' }));
+    else parts.push(el('button', { className: 'btn', textContent: 'Neues Spiel', onclick: () => { lastHints = 0; startGame(); } }),
+      el('button', { className: 'btn ghost', textContent: 'Einstellungen', onclick: () => { S.phase = 'setup'; store.set('hn-state', S); pushLobby(); render(); } }));
+    return parts;
+  }
+
+  // ---------- Beitreten ----------
+  $('joinOther').addEventListener('click', () => { show('join'); $('joinName').value = store.get('hn-myname', store.get('imp-myname', '')); });
+  $('joinBack').addEventListener('click', () => { history.replaceState(null, '', '/hausnummer.html'); show('setup'); renderSetup(); });
+  $('joinBtn').addEventListener('click', () => {
+    const code = $('joinCode').value.trim().toUpperCase();
+    const name = $('joinName').value.trim().slice(0, 24);
+    $('joinError').textContent = '';
+    if (!/^[A-Z0-9]{4}$/.test(code)) { $('joinError').textContent = 'Der Raumcode hat 4 Zeichen'; return; }
+    if (!name) { $('joinError').textContent = 'Bitte deinen Namen eintragen'; return; }
+    store.set('hn-myname', name);
+    guest = { code, name, id: guest?.code === code && guest?.name === name ? guest.id : (crypto.randomUUID?.() || String(Math.random())) };
+    store.set('hn-guest', guest);
+    history.replaceState(null, '', `/hausnummer.html?raum=${code}`);
+    startGuest();
+  });
+  $('joinName').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('joinBtn').click(); });
+
+  // ---------- Start ----------
+  window.addEventListener('DOMContentLoaded', () => { window.Klirr?.moreMenu?.(document.querySelector('#game .lt'), $('hostMini'), [{ label: 'Datenschutz', href: '/datenschutz.html' }]); if ($('join').hidden) render(); });
+  const roomParam = (new URLSearchParams(location.search).get('raum') || '').toUpperCase();
+  if (roomParam && !(host && host.code === roomParam && settings.play === 'online')) {
+    if (guest && guest.code === roomParam) startGuest();
+    else { show('join'); $('joinCode').value = roomParam; $('joinName').value = store.get('hn-myname', store.get('imp-myname', '')); }
+  } else if (settings.play === 'online' && host) {
+    role = 'host';
+    const saved = store.get('hn-state', null);
+    S = saved && saved.code === host.code ? saved : null;
+    net = connect(host.code, hostMessage, setNet);
+    net.onopen = () => net.send({ t: 'host', hostKey: host.hostKey });
+    render();
+  } else {
+    const saved = store.get('hn-state', null);
+    S = saved && !saved.code ? saved : null;
+    render();
+  }
+</script>
+</body>
+</html>

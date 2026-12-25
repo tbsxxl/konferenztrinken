@@ -654,7 +654,7 @@
   $('joinName').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('joinBtn').click(); });
 
   // ---------- Start ----------
-  window.addEventListener('DOMContentLoaded', () => { window.Klirr?.moreMenu(document.querySelector('#game .lt'), $('hostMini'), [{ label: 'Datenschutz', href: '/datenschutz.html' }]); render(); });
+  window.addEventListener('DOMContentLoaded', () => { window.Klirr?.moreMenu(document.querySelector('#game .lt'), $('hostMini'), [{ label: 'Datenschutz', href: '/datenschutz.html' }]); if ($('join').hidden) render(); });
   const roomParam = (new URLSearchParams(location.search).get('raum') || '').toUpperCase();
   if (roomParam && !(host && host.code === roomParam && settings.play === 'online')) {
     if (guest && guest.code === roomParam) startGuest();

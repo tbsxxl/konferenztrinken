@@ -18,7 +18,7 @@ gedimmtem Licht, mit Ablenkung und wechselnder Aufmerksamkeit. Sprache: Deutsch.
 
 ## Product Purpose
 
-Klirr ist ein Hub für Partyspiele ohne Anmeldung: Der Dümmste fliegt, Quizwand, Imposter,
+Klirr ist ein Hub für Partyspiele ohne Anmeldung: Der Dümmste fliegt, Quizwand, Imposter, Hausnummer (Schätz-Poker),
 Zeig’s!, Tic Tac Toe (Bundesliga), Wizard- und Flip-7-Punktezähler, Konferenztrinken.
 Die Mitspieler werden einmal im Hub eingetragen und gelten für alle Spiele.
 Erfolg: Eine Runde startet in Sekunden, alle verstehen sofort, wer dran ist und was passiert.

@@ -83,6 +83,7 @@
     .imp .pa svg { display: block; width: 100%; height: auto; margin-top: 38%; }
     .imp .pq { background: rgba(0, 0, 0, 0.32); color: #fff; font: 600 18cqw/1 -apple-system, "SF Pro Rounded", ui-rounded, Inter, sans-serif; translate: 0 -8%; box-shadow: 0 2cqw 6cqw rgba(0, 0, 0, 0.3); }
     /* Zeig’s!: Sprechblase und Stift (erklären, zeichnen) */
+    .art-haus { background: #a2845e; }
     .art-zeigs { background: #d6b43e; } /* Wada 148: Olive Ocher · Orange Yellow · Cerulian Blue */
     .art-zeigs .zg { position: relative; width: 72%; filter: drop-shadow(0 2cqw 4cqw rgba(0, 0, 0, 0.25)); }
     .art-zeigs .zg .bubble { fill: #fff; }
@@ -290,6 +291,7 @@
     <li class=""><a class="gm" href="/quizwand.html"><span class="name">Quizwand</span><small class="gsub">5 Kategorien · 25 Felder</small> <span class="live g-person" id="liveWand" hidden>Läuft</span></a></li>
     <li class=""><a class="gm" href="/imposter.html"><span class="name">Imposter</span><small class="gsub">Wer gehört nicht dazu?</small> <span class="live g-person" id="liveImp" hidden>Läuft</span></a></li>
     <li class=""><a class="gm" href="/zeigs.html"><span class="name">Zeig’s!</span><small class="gsub">Erklären · Zeichnen · Vormachen</small> <span class="live g-person" id="liveZeigs" hidden>Läuft</span></a></li>
+    <li class=""><a class="gm" href="/hausnummer.html"><span class="name">Hausnummer</span><small class="gsub">Schätzen, setzen, bluffen</small> <span class="live g-person" id="liveHaus" hidden>Läuft</span></a></li>
     <li class=""><a class="gm" href="/tictactoe/"><span class="name">Tic Tac Toe</span><small class="gsub">Bundesliga-Raster</small> <span class="live g-person" id="liveTtt" hidden>Läuft</span></a></li>
     <li class=""><a class="gm" href="/wizard/"><span class="name">Wizard</span><small class="gsub">Stiche ansagen, Punkte zählen</small> <span class="live g-person" id="liveWizard" hidden>Läuft</span></a></li>
     <li class=""><a class="gm" href="/flip7/"><span class="name">Flip 7</span><small class="gsub">Punkte zählen bis 200</small> <span class="live g-person" id="liveFlip" hidden>Läuft</span></a></li>
@@ -350,6 +352,8 @@
   const zgRunning = !!(zg && zg.phase && zg.phase !== 'end');
   const wand = read('wand-state');
   const wandRunning = !!(wand && !wand.aborted && wand.phase && wand.phase !== 'end');
+  const hn = read('hn-state');
+  const hnRunning = !!(hn && ['estimate', 'bet', 'show', 'result'].includes(hn.phase));
   const flip = read('flip7_game_v2');
   const flipRunning = !!(flip && flip.game && Array.isArray(flip.game.rounds) && flip.game.rounds.length);
   $('liveKonferenz').hidden = !ktRunning;
@@ -360,6 +364,7 @@
   $('liveWizard').hidden = !wizRunning;
   $('liveFlip').hidden = !flipRunning;
   $('liveWand').hidden = !wandRunning;
+  $('liveHaus').hidden = !hnRunning;
 
   // Glas-Kapsel „Läuft gerade“ (bevorzugt das zuletzt aktive Quiz, sonst die Konferenz)
   const np = $('nowPlaying');
@@ -368,6 +373,7 @@
     [wandRunning, '/quizwand.html', 'Quizwand', 'Spiel läuft', 'art-wand', '▦'],
     [impRunning, '/imposter.html', 'Imposter', 'Runde läuft', 'art-imp', '?'],
     [zgRunning, '/zeigs.html', 'Zeig’s!', 'Spiel läuft', 'art-zeigs', '✎'],
+    [hnRunning, '/hausnummer.html', 'Hausnummer', 'Spiel läuft', 'art-haus', '≈'],
     [tttRunning, '/tictactoe/', 'Tic Tac Toe', 'Spiel läuft', 'art-ttt', '#'],
     [wizRunning, '/wizard/', 'Wizard', 'Spiel läuft', 'art-wiz', '✦'],
     [flipRunning, '/flip7/', 'Flip 7', 'Spiel läuft', 'art-flip', '7'],

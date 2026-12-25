@@ -372,6 +372,7 @@ html body #stage .card .big { font-family: var(--k-font) !important; font-weight
 .shout a[href="/quizwand.html"] { --g: #0a84ff; --glyph: "25"; --icon: url(/icons/klirr-quizwand.svg); }
 .shout a[href="/imposter.html"] { --g: #bf5af2; --glyph: "≠"; --icon: url(/icons/klirr-imposter.svg); }
 .shout a[href="/zeigs.html"] { --g: #ff9f0a; --glyph: "✎"; --icon: url(/icons/klirr-zeigs.svg); }
+.shout a[href="/hausnummer.html"] { --g: #a2845e; --glyph: "≈"; --icon: url(/icons/klirr-hausnummer.svg); }
 .shout a[href="/tictactoe/"] { --g: #30d158; --glyph: "×○"; --icon: url(/icons/klirr-ttt.svg); }
 .shout a[href="/wizard/"] { --g: #5e5ce6; --glyph: "♠"; --icon: url(/icons/klirr-wizard.svg); }
 .shout a[href="/flip7/"] { --g: #ff375f; --glyph: "7"; --icon: url(/icons/klirr-flip7.svg); }
@@ -669,3 +670,15 @@ body:has(a.back-link) .cell.danger { color: #ff6961 !important; }
 }
 @media (prefers-color-scheme: dark) { body:has(a.back-link) :is(.judge .no, .judge .wrong, .guess .no) { background: color-mix(in srgb, #ff453a 16%, #141416) !important; } }
 @media (prefers-color-scheme: light) { body:has(a.back-link) .qcat { color: color-mix(in srgb, var(--game) 68%, #000) !important; } }
+
+/* Neun Spiele: die letzte Karte füllt die Reihe (Handy 2 Spalten, große iPads 4 Spalten) */
+@media not all and (min-width: 740px) and (min-height: 600px) {
+  @media not all and (orientation: landscape) and (max-height: 500px) {
+    .shout li:last-child { grid-column: 1 / -1; }
+    .shout li:last-child .gm { aspect-ratio: 2.1 / 1; }
+  }
+}
+@media (min-width: 1000px) and (min-height: 600px) {
+  :root:not([data-drink="on"]) .shout li:last-child { grid-column: 1 / -1; }
+  :root:not([data-drink="on"]) .shout li:last-child .gm { aspect-ratio: 4.4 / 1; height: auto; }
+}

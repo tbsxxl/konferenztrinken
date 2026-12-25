@@ -177,7 +177,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; poin
 .shout .live { position: absolute; top: 8px; right: 8px; font-family: var(--a-mono) !important; font-style: normal !important; font-weight: 400 !important; font-size: 0.68rem !important; letter-spacing: 0.1em !important;
   padding: 3px 6px; background: var(--a-red); color: #fff !important; border-radius: 4px; box-shadow: 0 0 0 2px var(--a-ink); text-transform: uppercase; animation: a-blink 1s steps(1) infinite; }
 .shout a[href="/dumm.html"] { --c: #fff200; } .shout a[href="/quizwand.html"] { --c: #78cdd0; } .shout a[href="/imposter.html"] { --c: #f37f94; }
-.shout a[href="/zeigs.html"] { --c: #87c540; } .shout a[href="/tictactoe/"] { --c: #f99d1b; } .shout a[href="/wizard/"] { --c: #b5b1d8; }
+.shout a[href="/zeigs.html"] { --c: #87c540; } .shout a[href="/hausnummer.html"] { --c: #f99d1b; } .shout a[href="/tictactoe/"] { --c: #f99d1b; } .shout a[href="/wizard/"] { --c: #b5b1d8; }
 .shout a[href="/flip7/"] { --c: #e31f26; } .shout a[href="/konferenz.html"] { --c: #fdc57e; }
 
 /* Mitspieler als Spielerkarten */
