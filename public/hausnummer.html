@@ -33,6 +33,7 @@
     .cats button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
     .cta-bar { position: sticky; bottom: 0; z-index: 5; margin: 16px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(5, 18, 48, 0.85) 30%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
     @media (prefers-color-scheme: light) { .cta-bar { background: linear-gradient(rgba(242, 242, 247, 0), rgba(242, 242, 247, 0.9) 30%); } }
+    .numin { width: 7.5rem; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--fill); color: var(--label); text-align: right; font-family: inherit; font-weight: 600; font-size: 1rem; font-variant-numeric: tabular-nums; }
     .cta-bar .btn { margin-top: 0; }
     .cta-bar .btn + .btn { margin-top: 8px; }
     .mini { display: flex; gap: 8px; margin-top: 12px; }
@@ -46,6 +47,9 @@
     .hq .pot { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.2); }
     .hq .pot span { font-weight: 600; opacity: 0.85; }
     .hq .pot b { font: 750 2rem/1 var(--tv, -apple-system, sans-serif); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .hq .ans { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.25); animation: hintIn 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .hq .ans span { font-weight: 600; opacity: 0.85; }
+    .hq .ans b { font: 750 1.7rem/1 var(--tv, -apple-system, sans-serif); font-variant-numeric: tabular-nums; }
     .hints { display: grid; gap: 8px; margin-top: 12px; }
     .hint { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; background: var(--cell, var(--fill)); }
     .hint .n { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--fill); font-weight: 700; font-size: 0.85rem; }
@@ -78,8 +82,12 @@
     .acts .wide { grid-column: 1 / -1; }
     .raise { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; gap: 8px; margin-top: 8px; }
     .raise button { min-height: 52px; border: 0; border-radius: 16px; background: var(--fill); color: var(--label); font-size: 1.4rem; font-weight: 600; }
-    .raise output { text-align: center; font-weight: 650; font-variant-numeric: tabular-nums; }
-    .raise output small { display: block; color: var(--secondary); font-size: 0.75rem; font-weight: 500; }
+    .raise .amt { display: grid; justify-items: center; gap: 2px; text-align: center; }
+    .raise .amt span { color: var(--secondary); font-size: 0.8rem; font-weight: 600; }
+    .raise .amt input { width: 100%; min-height: 44px; border: 0; border-radius: 12px; background: var(--fill); color: var(--label); text-align: center; font-family: inherit; font-weight: 700; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+    .raise .amt small { color: var(--secondary); font-size: 0.75rem; font-weight: 500; }
+    .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+    .quick button { min-height: 44px; border: 0; border-radius: 12px; background: var(--fill); color: var(--label); font: inherit; font-weight: 600; font-size: 0.85rem; }
 
     /* Schätzung */
     .est { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 12px; }
@@ -133,7 +141,7 @@
   <!-- EINRICHTEN -->
   <section id="setup" hidden>
     <header class="lt"><div><div class="eyebrow">Schätzen, setzen, bluffen</div><h1>Hausnummer</h1></div></header>
-    <details class="list howto"><summary>So geht’s</summary><p class="mode-info">Jede Frage hat eine Zahl als Antwort. Alle schätzen geheim, dann wird mit Chips gesetzt: mitgehen, erhöhen oder aussteigen. Nach jeder Setzrunde kommt ein Hinweis. Den Pot holt, wer am Ende am nächsten dran liegt – oder wer als Letzter übrig bleibt, weil alle anderen ausgestiegen sind. Wer keine Chips mehr hat, ist raus.</p></details>
+    <details class="list howto"><summary>So geht’s</summary><p class="mode-info">Jede Frage hat eine Zahl als Antwort. Alle schätzen geheim, dann wird mit Chips gesetzt: Check, Bet, Call, Raise oder Fold. Nach der ersten und zweiten Setzrunde kommt je ein Hinweis, nach der dritten wird die Antwort aufgedeckt – und dann wird ein letztes Mal gesetzt, bevor die Zettel auf den Tisch kommen. Den Pot holt, wer am Ende am nächsten dran liegt – oder wer als Letzter übrig bleibt, weil alle anderen gefoldet haben. Wer keine Chips mehr hat, ist raus.</p></details>
 
     <h2 class="sec">Gespielt wird</h2>
     <div class="list">
@@ -168,7 +176,8 @@
     <h2 class="sec">Regeln</h2>
     <div class="list">
       <label class="cell drink-only"><span>Trinkmodus<small class="sub">Ausschalten geht auch über das Logo im Hub.</small></span><input type="checkbox" class="switch" data-klirr-drink /></label>
-      <div class="cell wrap"><span>Startchips</span><div class="seg" id="chipSeg" role="group" aria-label="Startchips"></div></div>
+      <label class="cell"><span>Startchips<small class="sub">Für jede Person zu Beginn.</small></span><input type="text" inputmode="numeric" class="numin" id="optStart" autocomplete="off" /></label>
+      <label class="cell"><span>Grundeinsatz<small class="sub" id="anteSub">Zahlt jede Person pro Frage in den Pot. Leer = automatisch.</small></span><input type="text" inputmode="numeric" class="numin" id="optAnte" autocomplete="off" /></label>
       <div class="cell wrap"><span>Fragen</span><div class="seg" id="roundSeg" role="group" aria-label="Anzahl Fragen"></div></div>
       <label class="cell"><span>Einsatz steigt<small class="sub">Alle vier Fragen verdoppelt sich der Grundeinsatz.</small></span><input type="checkbox" class="switch" id="optRise" /></label>
       <div class="mode-info drink-only" style="padding-top:10px">Trinken: Wer bei der Auflösung am weitesten danebenliegt, trinkt 2. Wer alle Chips verliert, trinkt 3.</div>
@@ -209,6 +218,7 @@
 </main>
 
 <script src="/hausnummer-fragen.js"></script>
+<script src="/hausnummer-fragen-2.js"></script>
 <script>
   const $ = (id) => document.getElementById(id);
   const el = (tag, props = {}, ...children) => {
@@ -240,8 +250,11 @@
 
   // ---------- Einstellungen ----------
   const CATS = [...new Set(FRAGEN.map((f) => f.k))];
-  const DEFAULTS = { start: 1000, rounds: 10, rise: true, cats: CATS, play: 'local' };
+  const DEFAULTS = { start: 1000, ante: 0, rounds: 10, rise: true, cats: CATS, play: 'local' };
   const settings = { ...DEFAULTS, ...store.get('hn-settings', {}) };
+  // Neu hinzugekommene Kategorien automatisch einschalten
+  { const known = settings.known || ['Geografie', 'Geschichte', 'Natur', 'Weltall', 'Körper', 'Sport', 'Technik', 'Alltag', 'Kultur'];
+    settings.cats = [...settings.cats, ...CATS.filter((c) => !known.includes(c) && !settings.cats.includes(c))]; settings.known = CATS; }
   settings.cats = (settings.cats || []).filter((c) => CATS.includes(c));
   if (!settings.cats.length) settings.cats = CATS;
   const saveSettings = () => { store.set('hn-settings', settings); renderSetup(); pushLobby(); };
@@ -304,7 +317,9 @@
       window.Klirr?.undoToast(`${name} entfernt`, () => { roster.splice(Math.min(i, roster.length), 0, name); saveRoster(); });
     })));
     $('rosterCount').textContent = roster.length ? `${roster.length} dabei` : '';
-    segButtons($('chipSeg'), [[500, '500'], [1000, '1.000'], [2000, '2.000']], settings.start, (v) => { settings.start = v; saveSettings(); });
+    if (document.activeElement !== $('optStart')) $('optStart').value = fmt(settings.start);
+    if (document.activeElement !== $('optAnte')) $('optAnte').value = settings.ante ? fmt(settings.ante) : '';
+    $('optAnte').placeholder = fmt(autoAnte(settings.start));
     segButtons($('roundSeg'), [[5, '5'], [10, '10'], [15, '15'], [0, 'Bis zum Ende']], settings.rounds, (v) => { settings.rounds = v; saveSettings(); });
     $('optRise').checked = settings.rise;
     $('cats').replaceChildren(...CATS.map((c) => {
@@ -322,6 +337,9 @@
     if (settings.play === 'online') renderLobby();
   }
   $('optRise').addEventListener('change', (e) => { settings.rise = e.target.checked; saveSettings(); });
+  $('optStart').addEventListener('change', (e) => { const v = Math.round(parseNum(e.target.value)); settings.start = Number.isFinite(v) && v >= 10 ? Math.min(v, 10000000) : DEFAULTS.start; saveSettings(); });
+  $('optAnte').addEventListener('change', (e) => { const v = Math.round(parseNum(e.target.value)); settings.ante = Number.isFinite(v) && v >= 1 ? v : 0; saveSettings(); });
+  const autoAnte = (start) => Math.max(5, Math.round(start / 50));
 
   // ---------- Verbindung ----------
   function connect(code, onMessage, onStatus) {
@@ -404,7 +422,7 @@
   function publicState() {
     const done = S.phase === 'result' || S.phase === 'end';
     const { estimates, Q, ...rest } = S;
-    return { ...rest, Q: { q: Q.q, k: Q.k, u: Q.u, a: done ? Q.a : null }, estDone: Object.keys(estimates || {}) };
+    return { ...rest, Q: { q: Q.q, k: Q.k, u: Q.u, a: done || S.street >= 3 ? Q.a : null }, estDone: Object.keys(estimates || {}) };
   }
   function broadcast() { if (role === 'host' && S) net?.send({ t: 'state', state: publicState() }); }
 
@@ -454,7 +472,7 @@
   // ---------- Spiel (ein Handy / Gastgeber) ----------
   const save = () => { store.set('hn-state', S); broadcast(); };
   const show = (id) => { ['setup', 'join', 'game'].forEach((s) => { $(s).hidden = s !== id; }); };
-  const anteFor = (G) => Math.max(5, Math.round(G.cfg.start / 50)) * (G.cfg.rise ? 2 ** Math.floor((G.qn - 1) / 4) : 1);
+  const anteFor = (G) => (G.cfg.ante || Math.max(5, Math.round(G.cfg.start / 50))) * (G.cfg.rise ? 2 ** Math.floor((G.qn - 1) / 4) : 1);
   const potOf = (G) => Object.values(G.total || {}).reduce((s, x) => s + x, 0);
   const highest = (G) => Math.max(0, ...Object.values(G.bet || {}));
   const live = (G) => G.hand.filter((n) => !G.folded.includes(n));
@@ -478,7 +496,7 @@
     const chips = {};
     names.forEach((n) => { chips[n] = settings.start; });
     S = { phase: 'setup', code: host?.code, players: names, chips, dealer: Math.floor(Math.random() * names.length) - 1, qn: 0,
-      cfg: { start: settings.start, rounds: settings.rounds, rise: settings.rise }, drink: !!window.Klirr?.drink(), log: [] };
+      cfg: { start: settings.start, ante: settings.ante, rounds: settings.rounds, rise: settings.rise }, drink: !!window.Klirr?.drink(), log: [] };
     nextHand();
   }
   function nextHand() {
@@ -510,7 +528,7 @@
     if (S.hand.every((n) => n in S.estimates)) startBetting(); else save();
   }
   function startBetting() {
-    // Mehrere Handys: Wer nicht geschätzt hat, steigt aus (der Grundeinsatz bleibt im Pot)
+    // Mehrere Handys: Wer nicht geschätzt hat, foldet (der Grundeinsatz bleibt im Pot)
     if (role === 'host') S.hand.forEach((n) => { if (!(n in S.estimates) && !S.folded.includes(n)) S.folded.push(n); });
     if (live(S).length <= 1) { foldWin(); return; }
     S.phase = 'bet'; S.street = 0; S.bet = {}; S.acted = []; S.minRaise = S.ante;
@@ -561,15 +579,15 @@
   }
   function nextStreet() {
     S.street += 1; S.bet = {}; S.acted = []; S.minRaise = S.ante; S.toAct = null;
-    if (S.street >= 3) { toShowdown(); return; }
-    // Nur noch eine Person kann setzen (andere sind all-in): Hinweise aufdecken, dann Auflösung
-    if (canAct(S).length < 2) { S.street = 3; toShowdown(); return; }
+    if (S.street >= 4) { toShowdown(); return; }
+    // Nur noch eine Person kann setzen (andere sind all-in): alles aufdecken, dann Auflösung
+    if (canAct(S).length < 2) { toShowdown(); return; }
     S.toAct = nextActor(S.players[S.dealer]);
     if (!S.toAct) { nextStreet(); return; }
     save();
   }
   function toShowdown() {
-    S.street = 3; S.toAct = null;
+    S.street = 4; S.toAct = null;
     if (role === 'host') { resolve(S.estimates); return; }
     S.phase = 'show'; save();
   }
@@ -651,6 +669,7 @@
     return el('div', { className: 'hq' },
       el('div', { className: 'cat', textContent: V.Q.k }),
       el('p', { className: 'q', textContent: V.Q.q }),
+      V.street >= 3 && V.Q.a !== null && V.Q.a !== undefined ? el('div', { className: 'ans' }, el('span', { textContent: 'Antwort' }), el('b', { textContent: fmtNum(V.Q.a, V.Q.u) })) : null,
       el('div', { className: 'pot' }, el('span', { textContent: 'Im Pot' }), el('b', { textContent: fmt(potOf(V)) })));
   }
   function hintList(V) {
@@ -663,11 +682,11 @@
       return el('div', { className: `hint ${isOpen ? 'open' : 'locked'}${isOpen && fresh && i === open - 1 ? ' fresh' : ''}` },
         el('span', { className: 'n', textContent: String(i + 1) }),
         isOpen ? el('b', { textContent: hints[i] }) : el('span', { textContent: i === 0 ? 'Hinweis nach der ersten Setzrunde' : 'Hinweis nach der zweiten Setzrunde' }));
-    }));
+    }), V.street < 3 ? el('div', { className: 'hint locked' }, el('span', { className: 'n', textContent: '!' }), el('span', { textContent: 'Antwort nach der dritten Setzrunde – dann wird ein letztes Mal gesetzt' })) : null);
   }
   function seatStatus(V, n) {
     if (!V.hand.includes(n)) return V.chips[n] > 0 ? 'setzt aus' : 'raus';
-    if (V.folded.includes(n)) return 'ausgestiegen';
+    if (V.folded.includes(n)) return 'Fold';
     if (V.chips[n] <= 0) return 'all-in';
     return '';
   }
@@ -676,7 +695,7 @@
     return el('div', { className: 'list table' }, ...V.players.map((n) => {
       const st = [seatStatus(V, n), n === dealer ? 'Geber' : '', V.phase === 'estimate' && role !== 'local' && V.hand.includes(n) ? ((V.estDone || Object.keys(V.estimates || {})).includes(n) ? 'hat geschätzt' : 'schätzt noch …') : ''].filter(Boolean).join(' · ');
       const bet = V.bet?.[n] || 0;
-      return el('div', { className: `seat${V.toAct === n ? ' now' : ''}${st.startsWith('ausgestiegen') || st.startsWith('raus') ? ' gone' : ''}`, style: `--c: ${colorOf(n)}` },
+      return el('div', { className: `seat${V.toAct === n ? ' now' : ''}${st.startsWith('Fold') || st.startsWith('raus') ? ' gone' : ''}`, style: `--c: ${colorOf(n)}` },
         el('span', { className: 'ini', textContent: initial(n) }),
         el('span', {}, el('span', { className: 'nm', textContent: n }), st ? el('span', { className: 'sst', textContent: st }) : null),
         el('span', { className: 'ch', textContent: fmt(V.chips[n]) }, bet ? el('small', { textContent: `setzt ${fmt(bet)}` }) : null));
@@ -710,7 +729,7 @@
       }
       const done = (V.estDone || Object.keys(V.estimates || {})).length;
       parts.push(el('div', { className: 'wait', textContent: `${done} von ${V.hand.length} haben geschätzt` }));
-      if (role === 'host') parts.push(el('button', { className: 'btn ghost', textContent: 'Weiter – wer nicht geschätzt hat, steigt aus', disabled: done < 1, onclick: () => { startBetting(); render(); } }));
+      if (role === 'host') parts.push(el('button', { className: 'btn ghost', textContent: 'Weiter – wer nicht geschätzt hat, foldet', disabled: done < 1, onclick: () => { startBetting(); render(); } }));
     }
     parts.push(table(V));
     return parts;
@@ -728,29 +747,44 @@
       act(p, kind, amt); render();
     };
     const step = V.ante;
-    const verb = top > 0 ? 'Erhöhen auf' : 'Setzen:';
-    const out = el('output', {}, `${verb} ${fmt(raiseTo)}`, el('small', { textContent: `du legst ${fmt(raiseTo - mine)} nach` }));
-    const upd = () => { out.firstChild.textContent = `${verb} ${fmt(raiseTo)}`; out.lastChild.textContent = `du legst ${fmt(raiseTo - mine)} nach`; };
+    const word = top > 0 ? 'Raise' : 'Bet';
+    const pot = potOf(V);
+    // Betrag frei eintippen oder mit −/+ und Schnellwahl einstellen; gemeint ist immer der eigene Gesamteinsatz dieser Runde
+    const amt = el('input', { type: 'text', inputMode: 'numeric', value: String(raiseTo), 'aria-label': top > 0 ? 'Raise auf Betrag' : 'Bet-Betrag', autocomplete: 'off' });
+    const sub = el('small', {});
+    const go = el('button', { className: 'main' });
+    const clamp = (v) => Math.max(minTarget, Math.min(max, Math.round(v) || minTarget));
+    const upd = (fromInput) => {
+      if (!fromInput) amt.value = String(raiseTo);
+      const extra = raiseTo - mine;
+      sub.textContent = raiseTo >= max ? 'das ist all-in' : `du legst ${fmt(extra)} nach · min. ${fmt(minTarget)}`;
+      go.textContent = raiseTo >= max ? `All-in ${fmt(max)}` : top > 0 ? `Raise auf ${fmt(raiseTo)}` : `Bet ${fmt(raiseTo)}`;
+    };
+    amt.addEventListener('input', () => { const v = parseNum(amt.value); if (Number.isFinite(v)) { raiseTo = Math.min(max, Math.max(0, Math.round(v))); upd(true); } });
+    amt.addEventListener('change', () => { raiseTo = clamp(parseNum(amt.value)); upd(); });
+    amt.addEventListener('focus', () => amt.select());
+    go.onclick = () => { raiseTo = clamp(parseNum(amt.value)); if (raiseTo >= max) doAct('all'); else doAct('r', raiseTo); };
+    const quick = (label, v) => el('button', { textContent: label, onclick: () => { raiseTo = clamp(v); upd(); } });
     const canRaise = V.chips[p] > toCall;
     const box = el('div', { className: 'actbox', style: `--c: ${colorOf(p)}` },
       el('div', { className: 'who', textContent: role === 'local' ? `${p} ist dran` : 'Du bist dran' }),
-      el('div', { className: 'info', textContent: toCall > 0 ? `${fmt(toCall)} zum Mitgehen · du hast ${fmt(V.chips[p])}` : `Niemand hat erhöht · du hast ${fmt(V.chips[p])}` }),
+      el('div', { className: 'info', textContent: toCall > 0 ? `${fmt(toCall)} zum Callen · du hast ${fmt(V.chips[p])}` : `Check möglich · du hast ${fmt(V.chips[p])}` }),
       el('div', { className: 'acts' },
-        el('button', { textContent: 'Aussteigen', onclick: () => doAct('f') }),
-        el('button', { className: 'main', textContent: toCall > 0 ? (toCall >= V.chips[p] ? `Mitgehen (all-in)` : `Mitgehen ${fmt(toCall)}`) : 'Schieben', onclick: () => doAct('c') })),
+        el('button', { textContent: 'Fold', onclick: () => doAct('f') }),
+        el('button', { className: canRaise ? '' : 'main', textContent: toCall > 0 ? (toCall >= V.chips[p] ? 'Call (all-in)' : `Call ${fmt(toCall)}`) : 'Check', onclick: () => doAct('c') })),
       canRaise ? el('div', { className: 'raise' },
-        el('button', { textContent: '−', 'aria-label': 'weniger', onclick: () => { raiseTo = Math.max(minTarget, raiseTo - step); upd(); } }),
-        out,
-        el('button', { textContent: '+', 'aria-label': 'mehr', onclick: () => { raiseTo = Math.min(max, raiseTo + step); upd(); } })) : null,
-      canRaise ? el('div', { className: 'acts' },
-        el('button', { textContent: top > 0 ? 'Erhöhen' : 'Setzen', onclick: () => doAct('r', raiseTo) }),
-        el('button', { textContent: `All-in ${fmt(max)}`, onclick: () => doAct('all') })) : null);
+        el('button', { textContent: '−', 'aria-label': 'weniger', onclick: () => { raiseTo = clamp(raiseTo - step); upd(); } }),
+        el('label', { className: 'amt' }, el('span', { textContent: top > 0 ? 'Raise auf' : 'Bet' }), amt, sub),
+        el('button', { textContent: '+', 'aria-label': 'mehr', onclick: () => { raiseTo = clamp(raiseTo + step); upd(); } })) : null,
+      canRaise ? el('div', { className: 'quick' }, quick('Min', minTarget), quick('½ Pot', top + Math.round(pot / 2)), quick('Pot', top + pot), quick('All-in', max)) : null,
+      canRaise ? el('div', { className: 'acts' }, go) : null);
+    if (canRaise) { go.classList.add('wide'); upd(); }
     return box;
   }
 
   function stageBet() {
     const V = view();
-    $('stageTitle').textContent = ['Setzrunde 1', 'Setzrunde 2', 'Letzte Runde'][V.street] || 'Setzen';
+    $('stageTitle').textContent = ['Setzrunde 1', 'Setzrunde 2', 'Setzrunde 3', 'Finale'][V.street] || 'Setzen';
     const parts = [qcard(V), hintList(V)];
     const me = myName();
     if (role !== 'local' && V.hand.includes(me)) {
@@ -791,7 +825,7 @@
     const R = V.result;
     $('stageTitle').textContent = R.fold ? `${R.winners[0]} holt den Pot` : 'Auflösung';
     const parts = [el('div', { className: 'answer' }, el('small', { textContent: V.Q.q }), el('b', { textContent: fmtNum(V.Q.a, V.Q.u) }))];
-    if (R.fold) parts.push(el('div', { className: 'verdict', style: `--c: ${colorOf(R.winners[0])}; color:#111` }, el('b', { textContent: `${R.winners[0]} gewinnt ${fmt(R.won[R.winners[0]])}` }), el('p', { textContent: 'Alle anderen sind ausgestiegen – die Schätzung bleibt geheim.' })));
+    if (R.fold) parts.push(el('div', { className: 'verdict', style: `--c: ${colorOf(R.winners[0])}; color:#111` }, el('b', { textContent: `${R.winners[0]} gewinnt ${fmt(R.won[R.winners[0]])}` }), el('p', { textContent: 'Alle anderen haben gefoldet – die Schätzung bleibt geheim.' })));
     else {
       parts.push(el('div', { className: 'list', style: 'margin-top:12px' }, ...R.rows.map((r) => el('div', { className: `res${R.won[r.n] ? ' win' : ''}`, style: `--c: ${colorOf(r.n)}` },
         el('span', { className: 'ini', textContent: initial(r.n) }),
