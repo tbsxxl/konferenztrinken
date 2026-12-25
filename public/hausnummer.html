@@ -54,7 +54,7 @@
     .hint { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; background: var(--cell, var(--fill)); }
     .hint .n { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--fill); font-weight: 700; font-size: 0.85rem; }
     .hint.open .n { background: var(--game-btn, var(--accent)); color: var(--game-ink, #fff); }
-    .hint b { font-weight: 650; font-variant-numeric: tabular-nums; }
+    .hint b { font-weight: 600; line-height: 1.35; text-wrap: pretty; font-variant-numeric: tabular-nums; }
     .hint.locked { color: var(--secondary); }
     @keyframes hintIn { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
     .hint.fresh { animation: hintIn 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -218,7 +218,6 @@
 </main>
 
 <script src="/hausnummer-fragen.js"></script>
-<script src="/hausnummer-fragen-2.js"></script>
 <script>
   const $ = (id) => document.getElementById(id);
   const el = (tag, props = {}, ...children) => {
@@ -421,8 +420,8 @@
   }
   function publicState() {
     const done = S.phase === 'result' || S.phase === 'end';
-    const { estimates, Q, ...rest } = S;
-    return { ...rest, Q: { q: Q.q, k: Q.k, u: Q.u, a: done || S.street >= 3 ? Q.a : null }, estDone: Object.keys(estimates || {}) };
+    const { estimates, Q, hints, ...rest } = S;
+    return { ...rest, hints: done ? hints : (hints || []).slice(0, Math.min(2, S.street || 0)), Q: { q: Q.q, k: Q.k, u: Q.u, a: done || S.street >= 3 ? Q.a : null }, estDone: Object.keys(estimates || {}) };
   }
   function broadcast() { if (role === 'host' && S) net?.send({ t: 'state', state: publicState() }); }
 
@@ -455,6 +454,8 @@
     return [round(lo), round(hi)];
   }
   function makeHints(Q) {
+    // Eigene Hinweise aus dem Fragenkatalog (wie in der Show: Fakten zum Herantasten); sonst Zahlenbereiche
+    if (Array.isArray(Q.h) && Q.h.length >= 2) return Q.h.slice(0, 2);
     const a = Q.a;
     const isYear = /in welchem jahr/i.test(Q.q);
     let w2, w1;
